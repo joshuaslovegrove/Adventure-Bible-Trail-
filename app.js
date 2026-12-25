@@ -34,7 +34,7 @@ function radarUrl(ref, milestone) {
 function radarPill(ref, milestone) {
   return '<a class="pill primary radar-link" href="' + esc(radarUrl(ref, milestone)) +
     '">◎ Open in Radar — ' + esc(ref) +
-    '<small>opens in Kid mode · Back to Trail pill returns here</small></a>';
+    '<small>opens in Kid mode with focus guard · Back to Trail pill returns here</small></a>';
 }
 /* Return road: Radar's Back to Trail pill lands here with
    ?milestone=N — restore that exact milestone (16 = Genesis
@@ -259,7 +259,7 @@ function guidePopup() {
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
     ['Solo or family', 'Family mode turns journal prompts into talk-together questions. Solo mode keeps them as quiet reflection. Switch any time with the mode pill.'],
     ['Your journal', 'Notes save on this device as you write. No account, no ads, nothing leaves the phone.'],
-    ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit — your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
+    ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit with a focus guard on — verse, story, Listen, and word taps stay, while tabs, Settings, and other roads rest so kids stay with the verse; a grown-up can hold the exit pill in Radar to lift it. Your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];
   const p = openPopup('Guide — how the Trail works',
     topics.map((t, j) => '<button class="pill choice" data-topic="' + j + '">' + esc(t[0]) + '</button>').join(''));

@@ -72,7 +72,9 @@ const labels = [
   ['Radar link carries return road', app, "from: 'trail'"],
   ['Radar link carries milestone', app, "q.set('milestone'"],
   ['return restores milestone', app, "mq.has('milestone')"],
-  ['back pill named in copy', app, 'Back to Adventure Trail pill'], 
+  ['back pill named in copy', app, 'Back to Adventure Trail pill'],
+  ['focus guard named in copy', app, 'focus guard'],
+  ['grown-up exit named in copy', app, 'hold the exit pill'],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));

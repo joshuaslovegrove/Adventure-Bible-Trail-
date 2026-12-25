@@ -7,6 +7,157 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ---------- Speak & Listen (Joshua, Dec 25, 2026 ~5:46 PM) ----------
+   Listen pills read story, verse, questions, and reflection
+   prompts aloud with the browser/device voice. Speak pills
+   dictate into journal, reflection, and together-why notes
+   where the browser supports speech recognition.
+   Privacy, plainly: the Trail itself records and stores no
+   audio — only the words a traveler saves on this device.
+   But dictation is the browser's speech service, and it may
+   send your voice to the browser maker to turn it into text;
+   the browser may also ask for microphone permission. The
+   Trail PWA adds no permission of its own beyond the browser.
+   Typing always works, supported or not. */
+const LISTEN_OK = typeof window !== 'undefined' &&
+  'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const RecognitionCtor = typeof window !== 'undefined'
+  ? (window.SpeechRecognition || window.webkitSpeechRecognition || null) : null;
+const SPEAK_OK = !!RecognitionCtor;
+const SPEAK_PRIVACY = '🎙 Speak may send your voice to the browser maker — you can type instead. ' +
+  'The Trail records no audio; only saved words stay on this device.';
+let activeListenBtn = null;
+let activeListenToken = 0;
+let activeRecognition = null;
+let activeSpeakBtn = null;
+function voiceRowHTML(listenLabel, withSpeak) {
+  return '<div class="pill-row voice-row">' +
+    (listenLabel
+      ? '<button class="pill" data-listen' + (LISTEN_OK ? '' : ' disabled') + '>▶ Listen' +
+        (listenLabel === true ? '' : ' · ' + esc(listenLabel)) +
+        (LISTEN_OK ? '' : '<small>not available in this browser — reading works here</small>') +
+        '</button>'
+      : '') +
+    (withSpeak
+      ? '<button class="pill" data-speak' + (SPEAK_OK ? '' : ' disabled') + '>🎙 Speak' +
+        (SPEAK_OK ? '<small>dictate your note</small>'
+          : '<small>not available in this browser — typing works here</small>') +
+        '</button>'
+      : '') +
+    '</div>' +
+    '<p class="hint voice-status" data-voice-status aria-live="polite"></p>' +
+    (withSpeak && SPEAK_OK ? '<p class="hint">' + esc(SPEAK_PRIVACY) + '</p>' : '');
+}
+function stopListening() {
+  activeListenToken++;
+  if (LISTEN_OK) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  if (activeListenBtn) {
+    activeListenBtn.innerHTML = activeListenBtn.dataset.listenLabel || '▶ Listen';
+    activeListenBtn = null;
+  }
+}
+function wireListen(backdrop, text) {
+  const btn = backdrop.querySelector('[data-listen]');
+  if (!btn || !LISTEN_OK) return;
+  btn.dataset.listenLabel = btn.innerHTML;
+  btn.addEventListener('click', () => {
+    if (activeListenBtn === btn) { stopListening(); return; }
+    stopListening();
+    stopDictation();
+    const token = ++activeListenToken;
+    const spoken = typeof text === 'function' ? text() : text;
+    if (!spoken) return;
+    const utter = new window.SpeechSynthesisUtterance(spoken);
+    utter.lang = 'en-US';
+    utter.rate = 0.95;
+    const done = () => {
+      if (token !== activeListenToken) return;
+      activeListenBtn = null;
+      btn.innerHTML = btn.dataset.listenLabel;
+    };
+    utter.onend = done;
+    utter.onerror = done;
+    activeListenBtn = btn;
+    btn.textContent = '■ Stop';
+    try { window.speechSynthesis.speak(utter); }
+    catch (e) { done(); }
+  });
+}
+function stopDictation() {
+  if (activeRecognition) {
+    const rec = activeRecognition;
+    activeRecognition = null;
+    try { rec.stop(); } catch (e) {}
+  }
+  if (activeSpeakBtn) {
+    activeSpeakBtn.innerHTML = activeSpeakBtn.dataset.speakLabel || '🎙 Speak';
+    activeSpeakBtn = null;
+  }
+}
+function wireDictation(backdrop, textarea) {
+  const btn = backdrop.querySelector('[data-speak]');
+  const status = backdrop.querySelector('[data-voice-status]');
+  if (!btn || !textarea || !SPEAK_OK) return;
+  btn.dataset.speakLabel = btn.innerHTML;
+  const setStatus = msg => { if (status) status.textContent = msg; };
+  btn.addEventListener('click', () => {
+    if (activeSpeakBtn === btn) { stopDictation(); setStatus('Stopped. Your words so far are in the note.'); return; }
+    stopListening();
+    stopDictation();
+    let rec;
+    try { rec = new RecognitionCtor(); }
+    catch (e) { setStatus('Speak could not start here — typing works.'); return; }
+    rec.lang = 'en-US';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    activeRecognition = rec;
+    activeSpeakBtn = btn;
+    btn.textContent = '■ Stop speaking';
+    setStatus('Listening… speak now. Tap Stop speaking when you are done. ' +
+      'Your browser may ask for microphone permission.');
+    rec.onresult = e => {
+      let finalText = '';
+      for (let j = e.resultIndex; j < e.results.length; j++) {
+        if (e.results[j].isFinal) finalText += e.results[j][0].transcript;
+      }
+      finalText = finalText.trim();
+      if (!finalText) return;
+      const before = textarea.value;
+      textarea.value = before + (before && !/\s$/.test(before) ? ' ' : '') + finalText;
+      textarea.dispatchEvent(new Event('input', {bubbles: true}));
+      setStatus('Heard you — words added to the note. Check them before saving.');
+    };
+    rec.onerror = e => {
+      const code = e && e.error;
+      setStatus(code === 'not-allowed' || code === 'service-not-allowed'
+        ? 'Microphone permission was not given — typing works here.'
+        : code === 'no-speech'
+          ? 'No speech heard — try Speak again, or type instead.'
+          : code === 'network'
+            ? 'The browser speech service could not be reached — typing works here.'
+            : code === 'aborted'
+              ? 'Stopped. Typing works here too.'
+              : 'Speak stopped — typing works here.');
+    };
+    rec.onend = () => {
+      if (activeRecognition === rec) {
+        activeRecognition = null;
+        if (activeSpeakBtn === btn) {
+          btn.innerHTML = btn.dataset.speakLabel;
+          activeSpeakBtn = null;
+        }
+      }
+    };
+    try { rec.start(); }
+    catch (e) {
+      stopDictation();
+      setStatus('Speak could not start here — typing works.');
+    }
+  });
+}
+function stopVoice() { stopListening(); stopDictation(); }
+
 /* Solo name profiles: each kid gets separate progress, supplies,
    journal, and reflections on this device. Family mode is shared
    and needs no name; family names are optional and only assign
@@ -251,8 +402,13 @@ function talkPopup(m) {
     '<p class="teach">🧒 For kids: ' + esc(t.kid) + '</p>' +
     '<p class="teach">🧑 For grown-ups: ' + esc(t.grown) + '</p>' +
     '<p>Take turns answering. Nobody has to answer fast, and there is no wrong answer — listening is part of the walk.</p>' +
+    voiceRowHTML('questions', false) +
     whoAttributionHTML('Who shared?', S.talkWho[viewI] || []));
-  if (p) wireWhoAttribution(p.backdrop, S.talkWho, viewI);
+  if (p) {
+    wireWhoAttribution(p.backdrop, S.talkWho, viewI);
+    wireListen(p.backdrop,
+      'Talk together. For kids: ' + t.kid + ' For grown-ups: ' + t.grown);
+  }
 }
 function rolesPopup(m) {
   const lead = familyLeadRole();
@@ -270,8 +426,14 @@ function rolesPopup(m) {
     (familyNames().length
       ? '<p>Names take turns: roles rotate by name every stop, so everyone reads, finds, and prays along the road. One shared trail — no separate progress.</p>'
       : '<p>Pass the roles around the circle at the next milestone — turns rotate every stop. Add family names with the Family names pill up top and the turns assign by name.</p>') +
+    voiceRowHTML('roles', false) +
     '<div class="pill-row"><button class="pill" data-rotate-roles>↻ Rotate roles now</button></div>');
   if (!p) return;
+  wireListen(p.backdrop,
+    'Family roles. Lead role at this stop: ' + lead.name.replace(/^\S+\s/, '') +
+    (leadName ? ', ' + leadName : '') + '. ' +
+    FAMILY_ROLES.map((r, j) => r.name.replace(/^\S+\s/, '') +
+      (familyRoleName(j) ? ', ' + familyRoleName(j) : '') + '. ' + r.duty).join(' '));
   p.backdrop.querySelector('[data-rotate-roles]').addEventListener('click', () => {
     S.familyRoleOffset = (S.familyRoleOffset + 1) % 3;
     save(); p.close(); rolesPopup(m);
@@ -356,6 +518,7 @@ function openPopup(title, bodyHTML, opts) {
 function closePopup(entry) {
   const idx = stack.indexOf(entry);
   if (idx === -1) return;
+  stopVoice();
   stack.splice(idx).forEach(e => e.backdrop.remove());
   if (!stack.length) {
     openSeedKind = null;
@@ -408,17 +571,21 @@ function dots() {
 
 /* ---------- Seed popups ---------- */
 function storyPopup(m) {
-  openPopup('Story — ' + m.title,
+  const p = openPopup('Story — ' + m.title,
     '<p class="hint">Trail story summary — our words, not Scripture. ' +
     'The exact verse stands in the Verse seed.</p>' +
     '<p>' + esc(m.context) + '</p>' +
     '<p>' + m.keywords.map(k => '<span class="kw">' + esc(k) + '</span>').join(' ') + '</p>' +
-    '<p class="hint">Keywords to watch for in the verse.</p>');
+    '<p class="hint">Keywords to watch for in the verse.</p>' +
+    voiceRowHTML('story', false));
+  if (p) wireListen(p.backdrop,
+    m.title + '. ' + m.context + ' Keywords to watch for: ' + m.keywords.join(', ') + '.');
 }
 function versePopup(m, restored) {
-  openPopup('Verse — ' + m.ref,
+  const p = openPopup('Verse — ' + m.ref,
     '<blockquote class="verse">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
+    voiceRowHTML('verse', false) +
     radarPill(m.ref, viewI, 'verse') +
     '<p class="hint">Whole verse, Berean Standard Bible, quoted exactly — never part of a verse, ' +
     'never a range dressed as one verse. Same BSB text Radar for Truth reads; ' +
@@ -427,15 +594,20 @@ function versePopup(m, restored) {
     'your trail place and journal are saved here. The Radar jump needs a connection ' +
     'unless Radar is already downloaded on this device — the Trail itself works offline after your first visit.</p>',
     {kind: 'verse', restored: !!restored});
+  if (p) wireListen(p.backdrop, m.ref + '. ' + m.verse);
 }
 function deepDivePopup(m) {
   const p = openPopup('Deep dive — choose one',
     '<p>None is wrong, and none is punished. Each choice gathers +1 of its supply. ' +
     'Road costs come with distance walked, never from which choice you picked.</p>' +
+    voiceRowHTML('choices', false) +
     m.choices.map((c, j) =>
       '<button class="pill choice" data-choice="' + j + '">' + esc(c.label) +
       '<small>+1 ' + esc(c.supply) + '</small></button>').join(''));
   if (!p) return;
+  wireListen(p.backdrop,
+    'Deep dive. None is wrong, and none is punished. Choices: ' +
+    m.choices.map(c => c.label + ', plus one ' + c.supply).join('. ') + '.');
   p.backdrop.querySelectorAll('[data-choice]').forEach(btn => {
     btn.addEventListener('click', () => {
       const c = m.choices[Number(btn.dataset.choice)];
@@ -457,12 +629,15 @@ function deepDivePopup(m) {
             '<textarea data-together-why placeholder="Each person’s why, in a line or two…" ' +
             'aria-label="Together choice — each person names why">' +
             esc(savedWhy ? savedWhy.text : '') + '</textarea>' +
+            voiceRowHTML('teaching', true) +
             '<div class="pill-row"><button class="pill primary" data-save-why>Save our whys</button></div>' +
             '<p class="hint">Saved on this device as you write' +
             (savedWhy && savedWhy.date ? ' · last saved ' + esc(savedWhy.date) : '') + '.</p>'
-          : '') +
+          : voiceRowHTML('teaching', false)) +
         '<div class="pill-row"><button class="pill primary" data-close-nested>Back to choices</button></div>');
       if (!nested) return;
+      wireListen(nested.backdrop,
+        c.teach + (isFamily() ? ' Together choice: each person names why. Why did we pick this one?' : ''));
       nested.backdrop.querySelector('[data-close-nested]').addEventListener('click', nested.close);
       if (isFamily()) {
         const whyBox = nested.backdrop.querySelector('[data-together-why]');
@@ -475,6 +650,7 @@ function deepDivePopup(m) {
           save();
         };
         whyBox.addEventListener('input', saveWhy);
+        wireDictation(nested.backdrop, whyBox);
         nested.backdrop.querySelector('[data-save-why]').addEventListener('click', () => {
           saveWhy(); nested.close();
         });
@@ -489,11 +665,14 @@ function journalPopup(m) {
       '<p>' + esc(m.journal) + '</p>' +
       '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
       esc(S.journal[viewI] || '') + '</textarea>' +
+      voiceRowHTML('prompt', true) +
       '<div class="pill-row"><button class="pill primary" data-save-note>Save note</button></div>' +
       '<p class="hint">Saved on this device as you write.</p>');
     if (!p) return;
     const note = p.backdrop.querySelector('#note');
+    wireListen(p.backdrop, 'Trail journal. ' + m.journal);
     note.addEventListener('input', () => { S.journal[viewI] = note.value; save(); });
+    wireDictation(p.backdrop, note);
     p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
       S.journal[viewI] = note.value; save(); p.close();
     });
@@ -509,6 +688,7 @@ function journalPopup(m) {
     '<p>Talk together: ' + esc(m.journal) + '</p>' +
     '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
     esc(S.journal[journalI] || '') + '</textarea>' +
+    voiceRowHTML('prompt', true) +
     whoAttributionHTML('Shared by', S.journalWho[journalI] || []) +
     '<div class="pill-row"><button class="pill primary" data-save-note>Save dated entry</button></div>' +
     '<p class="hint">Saved on this device. Entries stay on the Genesis family page, dated, newest first.</p>' +
@@ -523,7 +703,9 @@ function journalPopup(m) {
   if (!p) return;
   const note = p.backdrop.querySelector('#note');
   wireWhoAttribution(p.backdrop, S.journalWho, journalI);
+  wireListen(p.backdrop, 'Family journal. Talk together: ' + m.journal);
   note.addEventListener('input', () => { S.journal[journalI] = note.value; save(); });
+  wireDictation(p.backdrop, note);
   p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
     S.journal[journalI] = note.value;
     const today = new Date().toLocaleDateString();
@@ -543,14 +725,17 @@ function journalPopup(m) {
   p.backdrop.querySelectorAll('[data-family-entry]').forEach(btn => {
     btn.addEventListener('click', () => {
       const e = entries[Number(btn.dataset.familyEntry)];
-      openPopup(e.date + ' — ' + e.title,
+      const nested = openPopup(e.date + ' — ' + e.title,
         '<p class="hint">Family journal entry — our words, not Scripture. ' +
         'Milestone verse: ' + esc(e.ref) + ' (BSB, in the Verse seed).</p>' +
         '<p class="teach">' + esc(e.text) + '</p>' +
         (e.who && e.who.length
           ? '<p class="hint">Shared by ' + esc(e.who.join(', ')) + '.</p>' : '') +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to family journal</button></div>',
-        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
+        voiceRowHTML('entry', false) +
+        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to family journal</button></div>');
+      if (!nested) return;
+      wireListen(nested.backdrop, e.date + '. ' + e.title + '. ' + e.text);
+      nested.backdrop.querySelector('[data-close-nested]').addEventListener('click', nested.close);
     });
   });
 }
@@ -575,6 +760,7 @@ function reflectionPopup(m) {
       : 'What do you remember from these four stops? Which verse stayed with you, and why?') + '</p>' +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
+    voiceRowHTML('reflection', true) +
     (isFamily() ? whoAttributionHTML('Who remembered with us?', S.reflectionWho[viewI] || []) : '') +
     "<div class=\"pill-row\"><button class=\"pill primary\" data-save-reflection>" +
     (isFamily() ? 'Save shared reflection' : 'Save reflection') + '</button></div>' +
@@ -585,7 +771,14 @@ function reflectionPopup(m) {
   if (!p) return;
   const note = p.backdrop.querySelector('#reflectionNote');
   if (isFamily()) wireWhoAttribution(p.backdrop, S.reflectionWho, viewI);
+  wireListen(p.backdrop,
+    'Reflection. Four milestones walked: ' +
+    last4.map(x => x.title + ', ' + x.ref).join('. ') + '. ' +
+    (isFamily()
+      ? 'Talk together, then save one shared line: What does our family remember from these four stops? Which verse stayed with us, and why?'
+      : 'What do you remember from these four stops? Which verse stayed with you, and why?'));
   note.addEventListener('input', () => { S.reflections[viewI] = note.value; save(); });
+  wireDictation(p.backdrop, note);
   p.backdrop.querySelector('[data-save-reflection]').addEventListener('click', () => {
     S.reflections[viewI] = note.value;
     if (!S.reflectionGrace[viewI]) {
@@ -778,7 +971,8 @@ function guidePopup() {
     ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
     ['Solo or family', 'Family mode is shared and needs no name — family names are optional, added with the Family names pill, and only assign role turns and optionally sign shared entries on the one shared trail, never separate progress — and it walks deeper: Talk together questions, rotating Reader/Verse finder/Prayer roles, shared reflection every 4, a dated family journal page for the era, and together deep-dive choices where each person names why. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. In that same popup, Reset this name or Delete this name acts only on the checked name after a plain confirm — other names and the family trail stay untouched. Switch modes any time with the mode pill.'],
-    ['Your journal', 'Notes, solo names, and family names save on this device as you write. No account, no ads, nothing leaves the phone.'],
+    ['Speak & Listen', 'Listen pills read the story, verse, deep-dive choices, talk-together questions, and reflection prompt aloud with your browser or device voice. Speak pills dictate into journal, reflection, and together-why notes where the browser supports speech recognition. Honest privacy: the Trail records and stores no audio — only words you save stay on this device — but Speak is the browser’s speech service and may send your voice to the browser maker to turn it into text, and the browser may ask for microphone permission. The Trail adds no permission of its own beyond the browser. Where Speak or Listen is not available, the pill says so plainly and reading or typing works instead — typing always works.'],
+    ['Your journal', 'Notes, solo names, and family names save on this device as you write. No account, no ads. The one exception to nothing leaving the phone is optional Speak dictation: the browser speech service may send your voice to the browser maker — typing always works instead.'],
     ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit with a focus guard on — verse, story, Listen, and word taps stay, while tabs, Settings, and other roads rest so kids stay with the verse; a grown-up can hold the exit pill in Radar to lift it. Your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];
   const p = openPopup('Guide — how the Trail works',
@@ -787,19 +981,25 @@ function guidePopup() {
   p.backdrop.querySelectorAll('[data-topic]').forEach(btn => {
     btn.addEventListener('click', () => {
       const t = topics[Number(btn.dataset.topic)];
-      openPopup(t[0],
+      const nested = openPopup(t[0],
         '<p class="teach">' + esc(t[1]) + '</p>' +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to Guide</button></div>',
-        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
+        voiceRowHTML('guide', false) +
+        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to Guide</button></div>');
+      if (!nested) return;
+      wireListen(nested.backdrop, t[0] + '. ' + t[1]);
+      nested.backdrop.querySelector('[data-close-nested]').addEventListener('click', nested.close);
     });
   });
 }
 function roadPopup(text) {
-  openPopup('On the road',
+  const p = openPopup('On the road',
     '<p class="hint">Trail road event — a game setback, not a Bible event and not a punishment for any choice.</p>' +
     '<p class="teach">' + esc(text) + '</p>' +
-    '<div class="pill-row"><button class="pill primary" data-close-road>Keep walking</button></div>',
-    {onOpen: (bd, close) => bd.querySelector('[data-close-road]').addEventListener('click', close)});
+    voiceRowHTML('road event', false) +
+    '<div class="pill-row"><button class="pill primary" data-close-road>Keep walking</button></div>');
+  if (!p) return;
+  wireListen(p.backdrop, text);
+  p.backdrop.querySelector('[data-close-road]').addEventListener('click', p.close);
 }
 
 /* ---------- Trail screen ---------- */
@@ -956,11 +1156,12 @@ document.addEventListener('click', e => {
    Verse popup open returns to that same Verse popup, reopened
    instantly on landing — never a hang, then a closed popup. */
 addEventListener('pagehide', () => {
+  stopVoice();
   try { sessionStorage.setItem('trailReturnScroll', String(scrollY)); } catch (e) {}
   saveReturnPopup(viewI);
 });
 addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') saveReturnPopup(viewI);
+  if (document.visibilityState === 'hidden') { stopVoice(); saveReturnPopup(viewI); }
 });
 addEventListener('pageshow', e => {
   if (!e.persisted) return;

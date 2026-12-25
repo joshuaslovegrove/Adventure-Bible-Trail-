@@ -58,6 +58,7 @@ footer{color:var(--mut);font-size:16px;text-align:center;padding:18px 0 28px}
 /* Centered popups — seed level, plus one nested level */
 .popup-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px;z-index:40}
 .popup-backdrop.nested{z-index:50}
+.popup-backdrop.restored .popup{animation:none}
 .popup{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:28px;max-width:640px;width:100%;max-height:min(86dvh,760px);overflow:auto;padding:22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .popup h2{margin:4px 48px 10px}
 .popup .close{float:right;width:56px;height:56px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-size:24px;font-weight:bold}

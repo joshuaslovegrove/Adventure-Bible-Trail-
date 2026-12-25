@@ -96,28 +96,33 @@ try {
       save();
     }
     history.replaceState(null, '', location.pathname);
-    /* Smooth switch: land where they left, not the top. */
+    /* Instant return: capture scroll now, apply it synchronously
+       right after the first render below — no rAF jump, no hang
+       on a half-painted milestone screen. */
     try {
       const y = Number(sessionStorage.getItem('trailReturnScroll'));
-      if (y > 0) requestAnimationFrame(() => scrollTo(0, y));
+      if (y > 0) window.__trailReturnScroll = y;
     } catch (e) {}
   }
 } catch (e) {}
 
 /* ---------- Popup system: seed level + one nested level ---------- */
-const stack = []; // [{backdrop, returnFocus}]
+const stack = []; // [{backdrop, returnFocus, kind}]
+let openSeedKind = null; // e.g. 'verse' — preserved across Radar return
 function openPopup(title, bodyHTML, opts) {
   opts = opts || {};
   if (stack.length >= 2) return null; // one nested level max, no popup maze
   const backdrop = document.createElement('div');
-  backdrop.className = 'popup-backdrop' + (stack.length ? ' nested' : '');
+  backdrop.className = 'popup-backdrop' + (stack.length ? ' nested' : '') +
+    (opts.restored ? ' restored' : '');
   backdrop.innerHTML =
     '<section class="popup" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
       '<button class="close" aria-label="Close">✕</button>' +
       '<h2>' + esc(title) + '</h2>' + bodyHTML +
     '</section>';
   $('#popupRoot').appendChild(backdrop);
-  const entry = {backdrop, returnFocus: document.activeElement};
+  const entry = {backdrop, returnFocus: document.activeElement, kind: opts.kind || null};
+  if (entry.kind) openSeedKind = entry.kind;
   stack.push(entry);
   const close = () => closePopup(entry);
   backdrop.querySelector('.close').addEventListener('click', close);
@@ -131,6 +136,7 @@ function closePopup(entry) {
   const idx = stack.indexOf(entry);
   if (idx === -1) return;
   stack.splice(idx).forEach(e => e.backdrop.remove());
+  if (!stack.length) openSeedKind = null;
   if (entry.returnFocus && entry.returnFocus.focus) entry.returnFocus.focus();
 }
 function closeTopPopup() { if (stack.length) closePopup(stack[stack.length - 1]); }
@@ -180,7 +186,7 @@ function storyPopup(m) {
     '<p>' + m.keywords.map(k => '<span class="kw">' + esc(k) + '</span>').join(' ') + '</p>' +
     '<p class="hint">Keywords to watch for in the verse.</p>');
 }
-function versePopup(m) {
+function versePopup(m, restored) {
   openPopup('Verse — ' + m.ref,
     '<blockquote class="verse">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
@@ -190,7 +196,8 @@ function versePopup(m) {
     'Radar opens this exact verse in its chapter, where any word can be tapped for its root. ' +
     'Radar carries a Back to Adventure Trail pill that returns to this exact milestone; ' +
     'your trail place and journal are saved here. The Radar jump needs a connection ' +
-    'unless Radar is already downloaded on this device — the Trail itself works offline after your first visit.</p>');
+    'unless Radar is already downloaded on this device — the Trail itself works offline after your first visit.</p>',
+    {kind: 'verse', restored: !!restored});
 }
 function deepDivePopup(m) {
   const p = openPopup('Deep dive — choose one',
@@ -511,7 +518,66 @@ addEventListener('scroll', () => { $('#topDock').hidden = scrollY <= 600; }, {pa
 
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a.radar-link');
-  if (a) { try { sessionStorage.setItem('trailReturnScroll', String(scrollY)); } catch (err) {} }
+  if (!a) return;
+  try { sessionStorage.setItem('trailReturnScroll', String(scrollY)); } catch (err) {}
+  /* Instant feedback: the tap answers at once, even while the
+     next app commits — no frozen Verse popup, no double tap. */
+  if (a.dataset.opening) { e.preventDefault(); return; }
+  a.dataset.opening = '1';
+  a.setAttribute('aria-busy', 'true');
+  const small = a.querySelector('small');
+  if (small) small.textContent = 'Opening Radar…';
+});
+/* Preserve popup state across the Radar road: leaving with the
+   Verse popup open returns to that same Verse popup, reopened
+   instantly on landing — never a hang, then a closed popup. */
+addEventListener('pagehide', () => {
+  try {
+    sessionStorage.setItem('trailReturnScroll', String(scrollY));
+    if (openSeedKind) {
+      sessionStorage.setItem('trailReturnPopup',
+        JSON.stringify({kind: openSeedKind, milestone: S.i}));
+    } else {
+      sessionStorage.removeItem('trailReturnPopup');
+    }
+  } catch (e) {}
+});
+addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  try { sessionStorage.removeItem('trailReturnPopup'); } catch (err) {}
+  /* bfcache return: popup is still standing as left. Just
+     unstick the Opening feedback so the pill is live again. */
+  document.querySelectorAll('a.radar-link[data-opening]').forEach(a => {
+    delete a.dataset.opening;
+    a.removeAttribute('aria-busy');
+    const small = a.querySelector('small');
+    if (small) small.textContent =
+      'opens in Kid mode with focus guard · Back to Trail pill returns here';
+  });
 });
 render();
+if (window.__trailReturnScroll) scrollTo(0, window.__trailReturnScroll);
+/* Fresh return load (?milestone=N from Radar's Back pill):
+   reopen the Verse popup synchronously, before first paint
+   settles — same milestone, same popup, no hang. */
+try {
+  const savedPopup = JSON.parse(sessionStorage.getItem('trailReturnPopup') || 'null');
+  if (savedPopup && savedPopup.kind === 'verse' &&
+      savedPopup.milestone === S.i && window.TRAIL_GENESIS[S.i]) {
+    versePopup(window.TRAIL_GENESIS[S.i], true);
+  }
+  sessionStorage.removeItem('trailReturnPopup');
+} catch (e) {}
+/* Warm Radar's shell only when idle, so the prefetch never
+   competes with this page's own return landing. */
+(function prefetchRadarWhenIdle() {
+  const go = () => {
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.as = 'document';
+    l.href = 'https://joshuaslovegrove.github.io/Radar-for-Truth/';
+    document.head.appendChild(l);
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(go, {timeout: 3000});
+  else addEventListener('load', () => setTimeout(go, 800), {once: true});
+})();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

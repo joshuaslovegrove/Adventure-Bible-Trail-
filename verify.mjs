@@ -90,10 +90,17 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache smooth switch', sw, 'trail-v12-still-landing'],
+  ['sw cache smooth switch', sw, 'trail-v13-instant-return'],
   ['sw skipWaiting+claim', sw, 'self.skipWaiting()'],
   ['scroll restore on return', app, 'trailReturnScroll'],
-  ['prefetch Radar shell', index, 'rel="prefetch" href="https://joshuaslovegrove.github.io/Radar-for-Truth/"'],
+  ['prefetch Radar shell when idle', app, "l.rel = 'prefetch'"],
+  ['instant return scroll after render', app, 'if (window.__trailReturnScroll) scrollTo(0, window.__trailReturnScroll)'],
+  ['popup state preserved on pagehide', app, "sessionStorage.setItem('trailReturnPopup'"],
+  ['verse popup kind tracked', app, "{kind: 'verse', restored: !!restored}"],
+  ['verse popup reopened instantly on return', app, 'versePopup(window.TRAIL_GENESIS[S.i], true)'],
+  ['bfcache return unsticks opening feedback', app, 'delete a.dataset.opening'],
+  ['opening feedback on Radar tap', app, "small.textContent = 'Opening Radar…'"],
+  ['sw assets cache-first no fetch storm', sw, "if(hit && e.request.mode!=='navigate')return hit;"],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));

@@ -7,13 +7,59 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* Solo name profiles: each kid gets separate progress, supplies,
+   journal, and reflections on this device. Family mode is shared
+   and needs no name. Names never leave the device — no account. */
+function freshState() {
+  return {i:0, food:3, water:3, wonder:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}};
+}
+function cleanState(raw) {
+  const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
+  if (!s.journal || typeof s.journal !== 'object') s.journal = {};
+  if (!Array.isArray(s.done)) s.done = [];
+  if (!s.reflections || typeof s.reflections !== 'object') s.reflections = {};
+  if (!s.reflectionGrace || typeof s.reflectionGrace !== 'object') s.reflectionGrace = {};
+  return s;
+}
+let ROOT;
+try { ROOT = JSON.parse(localStorage.getItem('trail')); } catch (e) { ROOT = null; }
+if (!ROOT || typeof ROOT !== 'object') ROOT = {};
+if (!ROOT.family && !Array.isArray(ROOT.profiles)) {
+  /* Migrate the old single-save shape: its progress becomes the
+     shared family trail; if it was a solo trail, it also becomes
+     the first solo profile so nobody loses their place. */
+  const legacy = cleanState(ROOT);
+  ROOT = {mode: ROOT.mode === 'solo' ? 'solo' : 'family',
+    theme: ROOT.theme === 'light' ? 'light' : 'dark',
+    family: legacy, profiles: [], activeProfile: null};
+  if (ROOT.mode === 'solo') {
+    ROOT.profiles.push({id: 'p1', name: 'Traveler 1', state: cleanState(JSON.parse(JSON.stringify(legacy)))});
+    ROOT.activeProfile = 'p1';
+  }
+}
+ROOT.mode = ROOT.mode === 'solo' ? 'solo' : 'family';
+ROOT.theme = ROOT.theme === 'light' ? 'light' : 'dark';
+ROOT.family = cleanState(ROOT.family);
+if (!Array.isArray(ROOT.profiles)) ROOT.profiles = [];
+ROOT.profiles = ROOT.profiles
+  .filter(p => p && typeof p.name === 'string' && p.name.trim())
+  .map((p, j) => ({id: String(p.id || ('p' + (j + 1))), name: p.name.trim().slice(0, 24), state: cleanState(p.state)}));
+if (!ROOT.profiles.some(p => p.id === ROOT.activeProfile)) {
+  ROOT.activeProfile = ROOT.profiles.length ? ROOT.profiles[0].id : null;
+}
+if (ROOT.mode === 'solo' && !ROOT.profiles.length) ROOT.mode = 'family';
+function activeProfile() { return ROOT.profiles.find(p => p.id === ROOT.activeProfile) || null; }
 let S;
-try { S = JSON.parse(localStorage.getItem('trail')); } catch (e) { S = null; }
-if (!S || typeof S !== 'object') S = {};
-S = Object.assign({i:0, food:3, water:3, wonder:3, mode:'family', theme:'dark', journal:{}, done:[], reflections:{}, reflectionGrace:{}}, S);
-if (!S.reflections || typeof S.reflections !== 'object') S.reflections = {};
-if (!S.reflectionGrace || typeof S.reflectionGrace !== 'object') S.reflectionGrace = {};
-const save = () => { try { localStorage.setItem('trail', JSON.stringify(S)); } catch (e) {} };
+function bindState() {
+  S = ROOT.mode === 'solo' && activeProfile() ? activeProfile().state : ROOT.family;
+  S.mode = ROOT.mode;
+  S.theme = ROOT.theme;
+}
+bindState();
+const save = () => {
+  ROOT.mode = S.mode; ROOT.theme = S.theme;
+  try { localStorage.setItem('trail', JSON.stringify(ROOT)); } catch (e) {}
+};
 
 /* Whole-Bible map lives in map.js: 10 eras, 66 books, planned counts.
    Genesis is playable; every other book is upcoming, never claimed built. */
@@ -87,7 +133,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeTopPopup();
   if (e.key === 'Tab' && stack.length) {
     const top = stack[stack.length - 1].backdrop;
-    const items = [...top.querySelectorAll('button:not(:disabled), a[href], textarea, [tabindex]')]
+    const items = [...top.querySelectorAll('button:not(:disabled), a[href], textarea, input, [tabindex]')]
       .filter(el => el.offsetParent !== null);
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1];
@@ -99,6 +145,10 @@ document.addEventListener('keydown', e => {
 /* ---------- Chrome ---------- */
 function chrome() {
   $('#modeBtn').textContent = S.mode === 'family' ? '👨‍👩‍👦 Family mode' : '🧍 Solo mode';
+  const profileBtn = $('#profileBtn');
+  const prof = activeProfile();
+  profileBtn.hidden = S.mode !== 'solo';
+  profileBtn.textContent = prof ? '👤 ' + prof.name : '👤 Add a name';
   $('#themeBtn').textContent = S.theme === 'dark' ? '☀ Light' : '🌙 Dark';
   document.body.className = S.theme === 'light' ? 'light' : '';
   const total = window.TRAIL_GENESIS.length;
@@ -291,6 +341,51 @@ function eraPopup(e) {
   }
   showEra();
 }
+/* Solo profiles popup: pick a kid, or add a name. Each profile
+   keeps its own milestone, supplies, journal, and reflections.
+   Family mode is shared and needs no name. */
+function profilePopup() {
+  const total = window.TRAIL_GENESIS.length;
+  const p = openPopup('Who is walking?',
+    '<p>Each name keeps its own trail — progress, supplies, journal, and reflections. ' +
+    'Names stay on this device; there is no account. Family mode is shared and needs no name.</p>' +
+    ROOT.profiles.map(prof =>
+      '<button class="pill choice" data-profile="' + esc(prof.id) + '">' +
+      (prof.id === ROOT.activeProfile && S.mode === 'solo' ? '✓ ' : '') + esc(prof.name) +
+      '<small>Milestone ' + Math.min(prof.state.i + 1, total) + ' of ' + total +
+      (prof.state.i >= total ? ' · Genesis complete 🎉' : '') + '</small></button>').join('') +
+    '<p class="teach">Add a kid</p>' +
+    '<input id="profileName" type="text" maxlength="24" autocomplete="off" ' +
+    'placeholder="Type a name…" aria-label="New solo profile name">' +
+    '<div class="pill-row"><button class="pill primary" data-add-profile>Add name &amp; walk</button></div>' +
+    '<p class="hint" data-profile-note></p>');
+  if (!p) return;
+  const choose = id => {
+    ROOT.activeProfile = id;
+    ROOT.mode = 'solo';
+    bindState(); save(); p.close(); render(); scrollTo(0, 0);
+  };
+  p.backdrop.querySelectorAll('[data-profile]').forEach(btn => {
+    btn.addEventListener('click', () => choose(btn.dataset.profile));
+  });
+  const input = p.backdrop.querySelector('#profileName');
+  const add = () => {
+    const name = input.value.trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (!name) {
+      p.backdrop.querySelector('[data-profile-note]').textContent = 'Type a name first.';
+      input.focus();
+      return;
+    }
+    const existing = ROOT.profiles.find(prof => prof.name.toLowerCase() === name.toLowerCase());
+    if (existing) { choose(existing.id); return; }
+    const id = 'p' + Date.now().toString(36);
+    ROOT.profiles.push({id, name, state: freshState()});
+    choose(id);
+  };
+  p.backdrop.querySelector('[data-add-profile]').addEventListener('click', add);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+  if (!ROOT.profiles.length) input.focus();
+}
 function guidePopup() {
   const topics = [
     ['How to walk', 'Each milestone is a seed. Tap Story, Verse, Deep dive, and Journal pills — each breaks open, then closes back to the trail. Save & continue moves to the next milestone.'],
@@ -300,8 +395,8 @@ function guidePopup() {
     ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, journal prompts, and reflection prompts are Trail words about the verse, labeled as such.'],
     ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
-    ['Solo or family', 'Family mode turns journal prompts into talk-together questions. Solo mode keeps them as quiet reflection. Switch any time with the mode pill.'],
-    ['Your journal', 'Notes save on this device as you write. No account, no ads, nothing leaves the phone.'],
+    ['Solo or family', 'Family mode turns journal prompts into talk-together questions and is shared — it needs no name. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. Switch modes any time with the mode pill.'],
+    ['Your journal', 'Notes and solo names save on this device as you write. No account, no ads, nothing leaves the phone.'],
     ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit with a focus guard on — verse, story, Listen, and word taps stay, while tabs, Settings, and other roads rest so kids stay with the verse; a grown-up can hold the exit pill in Radar to lift it. Your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];
   const p = openPopup('Guide — how the Trail works',
@@ -393,7 +488,16 @@ function render() {
 }
 
 /* ---------- Header, Guide dock, Top dock ---------- */
-$('#modeBtn').addEventListener('click', () => { S.mode = S.mode === 'family' ? 'solo' : 'family'; save(); render(); });
+$('#modeBtn').addEventListener('click', () => {
+  if (S.mode === 'family') {
+    if (!ROOT.profiles.length) { profilePopup(); return; }
+    ROOT.mode = 'solo';
+  } else {
+    ROOT.mode = 'family';
+  }
+  bindState(); save(); render(); scrollTo(0, 0);
+});
+$('#profileBtn').addEventListener('click', profilePopup);
 $('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); chrome(); });
 $('#mapBtn').addEventListener('click', mapPopup);
 $('#guideBtn').addEventListener('click', guidePopup);

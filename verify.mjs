@@ -84,7 +84,13 @@ const labels = [
   ['reflection disappears on save & continue', app, 'the pill disappears when you Save &amp; continue'],
   ['reflection state persisted', app, 'reflections:{}, reflectionGrace:{}'],
   ['reflection in README', readme, 'a **Reflection** pill appears under Deep dive'],
-  ['sw cache reflection', sw, 'trail-v9-reflection-pill'],
+  ['solo profiles separate state', app, 'ROOT.profiles.push({id, name, state: freshState()})'],
+  ['solo profile switch binds state', app, 'S = ROOT.mode === \'solo\' && activeProfile() ? activeProfile().state : ROOT.family'],
+  ['family needs no name', app, 'Family mode is shared and needs no name'],
+  ['names stay on device', app, 'Names stay on this device; there is no account'],
+  ['profile pill in header', index, 'id="profileBtn"'],
+  ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
+  ['sw cache solo profiles', sw, 'trail-v10-solo-profiles'],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));

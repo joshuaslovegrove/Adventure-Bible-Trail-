@@ -1,3 +1,3 @@
-const C='trail-v9-reflection-pill';const F=['./','index.html','styles.css','app.js','data.js','map.js','manifest.webmanifest','icon.svg'];
+const C='trail-v10-solo-profiles';const F=['./','index.html','styles.css','app.js','data.js','map.js','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
 self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));

@@ -11,7 +11,7 @@ header,main,footer,.top-dock,.guide-dock{max-width:760px;margin:auto}
 h1{font-size:34px;margin:8px 0;text-align:center}
 .tag{color:var(--mut);font-style:italic;text-align:center;margin:4px 0 14px}
 button{font:inherit;cursor:pointer;color:var(--ink)}
-button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 a{color:var(--acc)}
 a.pill{display:inline-block;text-decoration:none;color:var(--ink)}
 a.pill.primary{color:var(--on-acc)}
@@ -43,6 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 .dot.now{outline:3px solid var(--acc);outline-offset:2px}
 .hint{color:var(--mut);font-size:17px}
 textarea{width:100%;min-height:110px;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:14px}
+input[type=text]{width:100%;min-height:56px;font:inherit;text-align:center;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:12px 22px}
 footer{color:var(--mut);font-size:16px;text-align:center;padding:18px 0 28px}
 
 /* Docked Top: in-flow row, shrinks nothing, covers nothing */

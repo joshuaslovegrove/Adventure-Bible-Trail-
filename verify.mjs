@@ -90,9 +90,10 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache smooth switch', sw, 'trail-v11-smooth-switch'],
+  ['sw cache smooth switch', sw, 'trail-v12-still-landing'],
   ['sw skipWaiting+claim', sw, 'self.skipWaiting()'],
   ['scroll restore on return', app, 'trailReturnScroll'],
+  ['prefetch Radar shell', index, 'rel="prefetch" href="https://joshuaslovegrove.github.io/Radar-for-Truth/"'],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));

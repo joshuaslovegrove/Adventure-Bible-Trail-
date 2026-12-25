@@ -9,9 +9,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 /* Solo name profiles: each kid gets separate progress, supplies,
    journal, and reflections on this device. Family mode is shared
-   and needs no name. Names never leave the device — no account. */
+   and needs no name; family names are optional and only assign
+   roles and sign shared talk, reflection, and journal entries —
+   never separate progress. Names never leave the device. */
 function freshState() {
-  return {i:0, food:3, water:3, wonder:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, returnFixRecovered:true};
+  return {i:0, food:3, water:3, wonder:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, returnFixRecovered:true};
 }
 function cleanState(raw) {
   const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
@@ -22,6 +24,26 @@ function cleanState(raw) {
   if (!Array.isArray(s.familyJournal)) s.familyJournal = [];
   if (!s.togetherWhy || typeof s.togetherWhy !== 'object') s.togetherWhy = {};
   if (!Number.isInteger(s.familyRoleOffset)) s.familyRoleOffset = 0;
+  /* Family names: one shared list on the shared family trail.
+     Sanitized like solo names; duplicates (any case) fold to one. */
+  if (!Array.isArray(s.familyNames)) s.familyNames = [];
+  const seenNames = new Set();
+  s.familyNames = s.familyNames
+    .filter(n => typeof n === 'string' && n.trim())
+    .map(n => n.trim().replace(/\s+/g, ' ').slice(0, 24))
+    .filter(n => { const k = n.toLowerCase(); if (seenNames.has(k)) return false; seenNames.add(k); return true; });
+  for (const key of ['talkWho', 'reflectionWho', 'journalWho']) {
+    if (!s[key] || typeof s[key] !== 'object' || Array.isArray(s[key])) s[key] = {};
+    for (const k of Object.keys(s[key])) {
+      s[key][k] = Array.isArray(s[key][k])
+        ? s[key][k].filter(n => typeof n === 'string' && n.trim()).map(n => n.trim().slice(0, 24))
+        : [];
+    }
+  }
+  s.familyJournal = s.familyJournal.map(e => (e && typeof e === 'object')
+    ? Object.assign({}, e, {who: Array.isArray(e.who)
+        ? e.who.filter(n => typeof n === 'string' && n.trim()).map(n => n.trim().slice(0, 24)) : []})
+    : e);
   s.returnFixRecovered = !!(raw && raw.returnFixRecovered === true);
   return s;
 }
@@ -131,24 +153,123 @@ function isFamily() { return S.mode === 'family'; }
 function familyLeadRole() {
   return FAMILY_ROLES[((viewI + S.familyRoleOffset) % 3 + 3) % 3];
 }
+/* Family names (Joshua, Dec 25, 2026 ~5:41 PM): family mode
+   also has add names. One shared list on the one shared family
+   trail — names assign the rotating roles and can optionally
+   sign talk, reflection, and journal entries. No name ever gets
+   separate progress; removing a name leaves past signed entries
+   as written and only takes that name out of future turns. */
+function familyNames() { return isFamily() ? S.familyNames : []; }
+function familyRoleName(roleIndex) {
+  const names = familyNames();
+  if (!names.length) return '';
+  const n = names.length;
+  return names[(((viewI + S.familyRoleOffset + roleIndex) % n) + n) % n];
+}
+function familyLeadName() {
+  return familyRoleName(FAMILY_ROLES.indexOf(familyLeadRole()));
+}
+/* Optional attribution: tap names to sign who shared. Nobody
+   has to sign — unsigned is always fine. */
+function whoAttributionHTML(label, selected) {
+  const names = familyNames();
+  if (!names.length) {
+    return '<p class="hint">Signing is optional. Add family names with the ' +
+      'Family names pill up top to sign who shared — one shared trail either way.</p>';
+  }
+  return '<p class="teach">' + esc(label) + ' <small>(optional)</small></p>' +
+    '<div class="pill-row">' + names.map(n =>
+      '<button class="pill" data-who-name="' + esc(n) + '" aria-pressed="' +
+      (selected.includes(n) ? 'true' : 'false') + '">' +
+      (selected.includes(n) ? '✓ ' : '') + esc(n) + '</button>').join('') + '</div>';
+}
+function wireWhoAttribution(backdrop, store, key) {
+  backdrop.querySelectorAll('[data-who-name]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.whoName;
+      const list = Array.isArray(store[key]) ? store[key] : (store[key] = []);
+      const at = list.indexOf(name);
+      if (at >= 0) list.splice(at, 1); else list.push(name);
+      save();
+      btn.setAttribute('aria-pressed', at >= 0 ? 'false' : 'true');
+      btn.textContent = (at >= 0 ? '' : '✓ ') + name;
+    });
+  });
+}
+function familyNamesPopup() {
+  const names = familyNames();
+  const p = openPopup('Family names',
+    '<p>One shared family trail — names here never get separate progress. ' +
+    'They take turns in the family roles (Reader · Verse finder · Prayer) and can ' +
+    'optionally sign talk, reflection, and journal entries. ' +
+    'Names stay on this device; there is no account.</p>' +
+    (names.length
+      ? names.map(n =>
+          '<div class="pill-row"><span class="pill">' + esc(n) + '</span>' +
+          '<button class="pill" data-remove-family-name="' + esc(n) + '">Remove ' + esc(n) + '</button></div>').join('') +
+        '<p class="hint">Removing a name takes it out of future role turns and signing. ' +
+        'Past entries keep the name as written. The shared trail, progress, and journal stay untouched.</p>'
+      : '<p class="hint">No family names yet — the trail works fine without them. ' +
+        'Add names and the roles start taking turns by name.</p>') +
+    '<p class="teach">Add a family name</p>' +
+    '<input id="familyName" type="text" maxlength="24" autocomplete="off" ' +
+    'placeholder="Type a name…" aria-label="New family name">' +
+    '<div class="pill-row"><button class="pill primary" data-add-family-name>Add name</button></div>' +
+    '<p class="hint" data-family-name-note></p>');
+  if (!p) return;
+  const reopen = () => { p.close(); chrome(); render(); familyNamesPopup(); };
+  p.backdrop.querySelectorAll('[data-remove-family-name]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      S.familyNames = S.familyNames.filter(n => n !== btn.dataset.removeFamilyName);
+      save(); reopen();
+    });
+  });
+  const input = p.backdrop.querySelector('#familyName');
+  const add = () => {
+    const name = input.value.trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (!name) {
+      p.backdrop.querySelector('[data-family-name-note]').textContent = 'Type a name first.';
+      input.focus(); return;
+    }
+    if (S.familyNames.some(n => n.toLowerCase() === name.toLowerCase())) {
+      p.backdrop.querySelector('[data-family-name-note]').textContent =
+        name + ' is already on the family list.';
+      input.focus(); return;
+    }
+    S.familyNames.push(name);
+    save(); reopen();
+  };
+  p.backdrop.querySelector('[data-add-family-name]').addEventListener('click', add);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+  if (!names.length) input.focus();
+}
 function talkPopup(m) {
   const t = FAMILY_TALK[viewI] || FAMILY_TALK[0];
-  openPopup('Talk together — ' + m.title,
+  const p = openPopup('Talk together — ' + m.title,
     '<p class="hint">Trail talk-together questions — our words, not Scripture. ' +
     'The exact verse stands in the Verse seed.</p>' +
     '<p class="teach">🧒 For kids: ' + esc(t.kid) + '</p>' +
     '<p class="teach">🧑 For grown-ups: ' + esc(t.grown) + '</p>' +
-    '<p>Take turns answering. Nobody has to answer fast, and there is no wrong answer — listening is part of the walk.</p>');
+    '<p>Take turns answering. Nobody has to answer fast, and there is no wrong answer — listening is part of the walk.</p>' +
+    whoAttributionHTML('Who shared?', S.talkWho[viewI] || []));
+  if (p) wireWhoAttribution(p.backdrop, S.talkWho, viewI);
 }
 function rolesPopup(m) {
   const lead = familyLeadRole();
+  const leadName = familyLeadName();
   const p = openPopup('Family roles — ' + m.title,
     '<p class="hint">Trail family roles — our words, not Scripture.</p>' +
-    '<p class="teach">Lead role at this stop: ' + esc(lead.name) + '</p>' +
-    FAMILY_ROLES.map(r =>
-      '<p><span class="kw">' + esc(r.name) + (r === lead ? ' · leads here' : '') + '</span><br>' +
-      esc(r.duty) + '</p>').join('') +
-    '<p>Pass the roles around the circle at the next milestone — turns rotate every stop, so everyone reads, finds, and prays along the road.</p>' +
+    '<p class="teach">Lead role at this stop: ' + esc(lead.name) +
+    (leadName ? ' — ' + esc(leadName) : '') + '</p>' +
+    FAMILY_ROLES.map((r, j) => {
+      const who = familyRoleName(j);
+      return '<p><span class="kw">' + esc(r.name) + (who ? ' · ' + esc(who) : '') +
+        (r === lead ? ' · leads here' : '') + '</span><br>' +
+        esc(r.duty) + '</p>';
+    }).join('') +
+    (familyNames().length
+      ? '<p>Names take turns: roles rotate by name every stop, so everyone reads, finds, and prays along the road. One shared trail — no separate progress.</p>'
+      : '<p>Pass the roles around the circle at the next milestone — turns rotate every stop. Add family names with the Family names pill up top and the turns assign by name.</p>') +
     '<div class="pill-row"><button class="pill" data-rotate-roles>↻ Rotate roles now</button></div>');
   if (!p) return;
   p.backdrop.querySelector('[data-rotate-roles]').addEventListener('click', () => {
@@ -264,8 +385,10 @@ function chrome() {
   $('#modeBtn').textContent = S.mode === 'family' ? '👨‍👩‍👦 Family mode' : '🧍 Solo mode';
   const profileBtn = $('#profileBtn');
   const prof = activeProfile();
-  profileBtn.hidden = S.mode !== 'solo';
-  profileBtn.textContent = prof ? '👤 ' + prof.name : '👤 Add a name';
+  profileBtn.hidden = false;
+  profileBtn.textContent = S.mode === 'family'
+    ? '👨‍👩‍👦 Family names' + (S.familyNames.length ? ' · ' + S.familyNames.length : '')
+    : (prof ? '👤 ' + prof.name : '👤 Add a name');
   $('#themeBtn').textContent = S.theme === 'dark' ? '☀ Light' : '🌙 Dark';
   document.body.className = S.theme === 'light' ? 'light' : '';
   const total = window.TRAIL_GENESIS.length;
@@ -328,7 +451,9 @@ function deepDivePopup(m) {
         (isFamily()
           ? '<p class="teach">Together choice: each person names why.</p>' +
             '<p class="hint">Trail together prompt — our words, not Scripture. ' +
-            'Go around the circle: why did we pick this one?</p>' +
+            'Go around the circle' +
+            (familyNames().length ? ' — ' + esc(familyNames().join(', ')) : '') +
+            ': why did we pick this one?</p>' +
             '<textarea data-together-why placeholder="Each person’s why, in a line or two…" ' +
             'aria-label="Together choice — each person names why">' +
             esc(savedWhy ? savedWhy.text : '') + '</textarea>' +
@@ -384,28 +509,33 @@ function journalPopup(m) {
     '<p>Talk together: ' + esc(m.journal) + '</p>' +
     '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
     esc(S.journal[journalI] || '') + '</textarea>' +
+    whoAttributionHTML('Shared by', S.journalWho[journalI] || []) +
     '<div class="pill-row"><button class="pill primary" data-save-note>Save dated entry</button></div>' +
     '<p class="hint">Saved on this device. Entries stay on the Genesis family page, dated, newest first.</p>' +
     (entries.length
       ? '<p class="teach">Genesis family page</p>' + entries.map((e, j) =>
           '<button class="pill choice" data-family-entry="' + j + '">' +
           esc(e.date) + ' · ' + esc(e.title) +
-          '<small>' + esc(e.ref) + '</small></button>').join('')
+          '<small>' + esc(e.ref) +
+          (e.who && e.who.length ? ' · shared by ' + esc(e.who.join(', ')) : '') +
+          '</small></button>').join('')
       : '<p class="hint">No dated entries yet — this stop can be the first.</p>'));
   if (!p) return;
   const note = p.backdrop.querySelector('#note');
+  wireWhoAttribution(p.backdrop, S.journalWho, journalI);
   note.addEventListener('input', () => { S.journal[journalI] = note.value; save(); });
   p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
     S.journal[journalI] = note.value;
     const today = new Date().toLocaleDateString();
     const text = note.value.trim();
     if (text) {
+      const who = (S.journalWho[journalI] || []).slice();
       const existing = S.familyJournal.find(e =>
         e.milestone === journalI && e.date === today);
-      if (existing) { existing.text = text; }
+      if (existing) { existing.text = text; existing.who = who; }
       else {
         S.familyJournal.push({date: today, milestone: journalI,
-          title: m.title, ref: m.ref, text});
+          title: m.title, ref: m.ref, text, who});
       }
     }
     save(); p.close(); render();
@@ -417,6 +547,8 @@ function journalPopup(m) {
         '<p class="hint">Family journal entry — our words, not Scripture. ' +
         'Milestone verse: ' + esc(e.ref) + ' (BSB, in the Verse seed).</p>' +
         '<p class="teach">' + esc(e.text) + '</p>' +
+        (e.who && e.who.length
+          ? '<p class="hint">Shared by ' + esc(e.who.join(', ')) + '.</p>' : '') +
         '<div class="pill-row"><button class="pill primary" data-close-nested>Back to family journal</button></div>',
         {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
     });
@@ -443,6 +575,7 @@ function reflectionPopup(m) {
       : 'What do you remember from these four stops? Which verse stayed with you, and why?') + '</p>' +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
+    (isFamily() ? whoAttributionHTML('Who remembered with us?', S.reflectionWho[viewI] || []) : '') +
     "<div class=\"pill-row\"><button class=\"pill primary\" data-save-reflection>" +
     (isFamily() ? 'Save shared reflection' : 'Save reflection') + '</button></div>' +
     '<p class="hint">' + (gathered
@@ -451,6 +584,7 @@ function reflectionPopup(m) {
         'It is a gift, not a wage — skipping costs nothing, and the pill disappears when you Save &amp; continue.') + '</p>');
   if (!p) return;
   const note = p.backdrop.querySelector('#reflectionNote');
+  if (isFamily()) wireWhoAttribution(p.backdrop, S.reflectionWho, viewI);
   note.addEventListener('input', () => { S.reflections[viewI] = note.value; save(); });
   p.backdrop.querySelector('[data-save-reflection]').addEventListener('click', () => {
     S.reflections[viewI] = note.value;
@@ -639,12 +773,12 @@ function guidePopup() {
     ['Reflection — the grace mechanic', 'After every 4 milestones (4, 8, 12, 16) a Reflection pill appears under Deep dive. It helps you remember what you learned: look back at the last four stops, talk or write a line if you want. Saving a reflection gathers grace — any supply below 3 refills to 3, once at that milestone. It is a gift, not a wage: skipping costs nothing, nothing is punished, and the pill disappears when you Save & continue.'],
     ['Grace, no game over', 'Road setbacks are Trail game events, invented for the walk — not Bible events, and never a punishment for a choice or a claim that hardship came from sin. Every fourth milestone the road costs a little of each supply; if supplies run low, grace refills them. There is no game over — notice whose hand it is.'],
     ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Every deep-dive choice gathers +1 of its supply; none is wrong and none is punished, in supplies or in tone.'],
-    ['Family depth', 'Family mode walks deeper together, solo unchanged. Talk together gives a kid question and a grown-up question at every milestone. Family roles — Reader, Verse finder, and Prayer — rotate turns every stop, with a lead role named at each milestone and a Rotate roles pill any time. Every 4 milestones the Reflection becomes a shared reflection: talk together, save one shared line, and grace refills low supplies once. The family journal is one shared, dated page for the era. Deep-dive choices are together choices: after picking, each person names why, and the family whys save with the milestone. All of it is Trail words, not Scripture.'],
+    ['Family depth', 'Family mode walks deeper together, solo unchanged. Talk together gives a kid question and a grown-up question at every milestone. Family roles — Reader, Verse finder, and Prayer — rotate turns every stop, with a lead role named at each milestone and a Rotate roles pill any time. Add family names with the Family names pill up top and the role turns assign by name, rotating every stop; names can also optionally sign who shared in Talk together, the shared reflection, and the family journal. One shared trail — family names never get separate progress, and removing a name only takes it out of future turns while past entries keep the name as written. Every 4 milestones the Reflection becomes a shared reflection: talk together, save one shared line, and grace refills low supplies once. The family journal is one shared, dated page for the era. Deep-dive choices are together choices: after picking, each person names why, and the family whys save with the milestone. All of it is Trail words, not Scripture.'],
     ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, journal prompts, reflection prompts, talk-together questions, family roles, and together-choice whys are Trail words about the verse, labeled as such.'],
     ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
-    ['Solo or family', 'Family mode is shared and needs no name, and it walks deeper: Talk together questions, rotating Reader/Verse finder/Prayer roles, shared reflection every 4, a dated family journal page for the era, and together deep-dive choices where each person names why. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. In that same popup, Reset this name or Delete this name acts only on the checked name after a plain confirm — other names and the family trail stay untouched. Switch modes any time with the mode pill.'],
-    ['Your journal', 'Notes and solo names save on this device as you write. No account, no ads, nothing leaves the phone.'],
+    ['Solo or family', 'Family mode is shared and needs no name — family names are optional, added with the Family names pill, and only assign role turns and optionally sign shared entries on the one shared trail, never separate progress — and it walks deeper: Talk together questions, rotating Reader/Verse finder/Prayer roles, shared reflection every 4, a dated family journal page for the era, and together deep-dive choices where each person names why. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. In that same popup, Reset this name or Delete this name acts only on the checked name after a plain confirm — other names and the family trail stay untouched. Switch modes any time with the mode pill.'],
+    ['Your journal', 'Notes, solo names, and family names save on this device as you write. No account, no ads, nothing leaves the phone.'],
     ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit with a focus guard on — verse, story, Listen, and word taps stay, while tabs, Settings, and other roads rest so kids stay with the verse; a grown-up can hold the exit pill in Radar to lift it. Your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];
   const p = openPopup('Guide — how the Trail works',
@@ -715,7 +849,9 @@ function render() {
         (isFamily()
           ? '<button class="pill seed" id="talkBtn">💬 Talk together<small>kid + grown-up question</small></button>' +
             '<button class="pill seed" id="rolesBtn">🧭 Family roles<small>' +
-            esc(familyLeadRole().name) + ' leads here</small></button>'
+            esc(familyLeadRole().name) +
+            (familyLeadName() ? ' · ' + esc(familyLeadName()) : '') +
+            ' leads here</small></button>'
           : '') +
         (isReflectionMilestone(viewI)
           ? '<button class="pill seed" id="reflectionBtn">🌱 Reflection<small>' +
@@ -774,7 +910,7 @@ $('#modeBtn').addEventListener('click', () => {
   }
   bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
 });
-$('#profileBtn').addEventListener('click', profilePopup);
+$('#profileBtn').addEventListener('click', () => { if (isFamily()) familyNamesPopup(); else profilePopup(); });
 $('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); chrome(); });
 $('#mapBtn').addEventListener('click', mapPopup);
 $('#guideBtn').addEventListener('click', guidePopup);

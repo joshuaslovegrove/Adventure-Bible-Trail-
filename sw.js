@@ -1,4 +1,4 @@
-const C='trail-v15-progress-preserved';const F=['./','index.html','styles.css','app.js','data.js','map.js','manifest.webmanifest','icon.svg'];
+const C='trail-v16-per-name-reset-delete';const F=['./','index.html','styles.css','app.js','data.js','map.js','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

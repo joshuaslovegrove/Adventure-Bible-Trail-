@@ -11,7 +11,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
    journal, and reflections on this device. Family mode is shared
    and needs no name. Names never leave the device — no account. */
 function freshState() {
-  return {i:0, food:3, water:3, wonder:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}};
+  return {i:0, food:3, water:3, wonder:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, returnFixRecovered:true};
 }
 function cleanState(raw) {
   const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
@@ -397,17 +397,29 @@ function eraPopup(e) {
 }
 /* Solo profiles popup: pick a kid, or add a name. Each profile
    keeps its own milestone, supplies, journal, and reflections.
-   Family mode is shared and needs no name. */
+   Family mode is shared and needs no name. Reset and delete act
+   only on the checked (selected) name, after a plain confirm —
+   other names and the family trail stay untouched. */
 function profilePopup() {
   const total = window.TRAIL_GENESIS.length;
+  const checked = activeProfile();
   const p = openPopup('Who is walking?',
     '<p>Each name keeps its own trail — progress, supplies, journal, and reflections. ' +
     'Names stay on this device; there is no account. Family mode is shared and needs no name.</p>' +
     ROOT.profiles.map(prof =>
       '<button class="pill choice" data-profile="' + esc(prof.id) + '">' +
-      (prof.id === ROOT.activeProfile && S.mode === 'solo' ? '✓ ' : '') + esc(prof.name) +
+      (prof.id === ROOT.activeProfile ? '✓ ' : '') + esc(prof.name) +
       '<small>Milestone ' + Math.min(prof.state.i + 1, total) + ' of ' + total +
       (prof.state.i >= total ? ' · Genesis complete 🎉' : '') + '</small></button>').join('') +
+    (checked
+      ? '<p class="teach">Checked name: ' + esc(checked.name) + '</p>' +
+        '<div class="pill-row">' +
+          '<button class="pill" data-reset-profile>↺ Reset this name</button>' +
+          '<button class="pill" data-delete-profile>Delete this name</button>' +
+        '</div>' +
+        '<p class="hint">Reset or delete touches only the checked name. ' +
+        'Other names and the family trail stay untouched.</p>'
+      : '') +
     '<p class="teach">Add a kid</p>' +
     '<input id="profileName" type="text" maxlength="24" autocomplete="off" ' +
     'placeholder="Type a name…" aria-label="New solo profile name">' +
@@ -422,6 +434,40 @@ function profilePopup() {
   p.backdrop.querySelectorAll('[data-profile]').forEach(btn => {
     btn.addEventListener('click', () => choose(btn.dataset.profile));
   });
+  const confirmChecked = (kind) => {
+    const prof = activeProfile();
+    if (!prof) return;
+    const isReset = kind === 'reset';
+    const c = openPopup(isReset ? 'Reset ' + prof.name + '?' : 'Delete ' + prof.name + '?',
+      '<p class="teach">' + (isReset
+        ? 'Only ' + esc(prof.name) + ' starts over at milestone 1. ' +
+          'That name’s progress, supplies, journal, and reflections clear. ' +
+          'Other names and the family trail stay untouched.'
+        : 'Only ' + esc(prof.name) + ' and that name’s trail are removed from this device. ' +
+          'Other names and the family trail stay untouched. This cannot be undone.') + '</p>' +
+      '<div class="pill-row">' +
+        '<button class="pill primary" data-confirm-checked>' +
+          (isReset ? 'Yes, reset ' : 'Yes, delete ') + esc(prof.name) + '</button>' +
+        '<button class="pill" data-keep-checked>Keep ' + esc(prof.name) + '</button>' +
+      '</div>');
+    if (!c) return;
+    c.backdrop.querySelector('[data-keep-checked]').addEventListener('click', c.close);
+    c.backdrop.querySelector('[data-confirm-checked]').addEventListener('click', () => {
+      if (isReset) {
+        prof.state = freshState();
+        ROOT.mode = 'solo';
+      } else {
+        ROOT.profiles = ROOT.profiles.filter(x => x.id !== prof.id);
+        ROOT.activeProfile = ROOT.profiles.length ? ROOT.profiles[0].id : null;
+        ROOT.mode = ROOT.profiles.length ? 'solo' : 'family';
+      }
+      bindState(); viewI = S.i; save(); p.close(); render(); scrollTo(0, 0);
+    });
+  };
+  const resetBtn = p.backdrop.querySelector('[data-reset-profile]');
+  if (resetBtn) resetBtn.addEventListener('click', () => confirmChecked('reset'));
+  const deleteBtn = p.backdrop.querySelector('[data-delete-profile]');
+  if (deleteBtn) deleteBtn.addEventListener('click', () => confirmChecked('delete'));
   const input = p.backdrop.querySelector('#profileName');
   const add = () => {
     const name = input.value.trim().replace(/\s+/g, ' ').slice(0, 24);
@@ -449,7 +495,7 @@ function guidePopup() {
     ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, journal prompts, and reflection prompts are Trail words about the verse, labeled as such.'],
     ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
-    ['Solo or family', 'Family mode turns journal prompts into talk-together questions and is shared — it needs no name. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. Switch modes any time with the mode pill.'],
+    ['Solo or family', 'Family mode turns journal prompts into talk-together questions and is shared — it needs no name. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. In that same popup, Reset this name or Delete this name acts only on the checked name after a plain confirm — other names and the family trail stay untouched. Switch modes any time with the mode pill.'],
     ['Your journal', 'Notes and solo names save on this device as you write. No account, no ads, nothing leaves the phone.'],
     ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit with a focus guard on — verse, story, Listen, and word taps stay, while tabs, Settings, and other roads rest so kids stay with the verse; a grown-up can hold the exit pill in Radar to lift it. Your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];

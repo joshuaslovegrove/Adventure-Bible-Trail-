@@ -5,7 +5,7 @@ Free Bible trail game — walk the Bible era by era, Oregon Trail style.
 
 Play: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/
 
-Genesis is playable: 16 milestones, exact Berean Standard Bible (BSB) verse at every stop, context and keywords first, deep dive with 3 choices (none wrong — food, water, or wonder), trail journal saved on your device. Solo or family mode, large print, dark/light, works offline, no account, no ads.
+Genesis is playable: 16 milestones, exact Berean Standard Bible (BSB) verse at every stop, context and keywords first, deep dive with 3 choices (none wrong — food, water, or wonder), trail journal saved on your device. Solo or family mode, large print, dark/light, works offline after your first visit, no account, no ads.
 
 Same pill system as Radar for Truth: centered seed pills (Story · Verse · Deep dive · Journal) break open into centered popups, choices inside are pilled with one nested level, and popups exist only to remove scrolling. Guide docks on an opaque band and Top docks in flow — nothing floats over text.
 
@@ -25,5 +25,19 @@ range. At the Jesus era a new heart unlocks and the journey turns inward
 through Revelation.
 
 Design: Joshua Lovegrove. Assistant manager & playtester: Leroy.
+
+## Honesty labels
+
+Only the Verse seed is Scripture: the **whole verse**, BSB, quoted exactly —
+never part of a verse, never a range dressed as one verse (all 16 Genesis
+verses machine-checked byte-for-byte against the BSB bundle; see
+`node verify.mjs`). Story summaries, deep-dive teachings, road setbacks, and
+journal prompts are Trail words about the verse, labeled in-game. Deep-dive
+choices are none-wrong and none-punished: each gathers +1 supply, and road
+costs come with distance (every fourth milestone), never from a choice.
+Road setbacks are invented game events, labeled as such — not Bible events,
+not punishment, no claim hardship came from sin. Offline means after first
+visit; the Open in Radar jump needs a connection unless Radar is already
+downloaded on the device.
 
 Scripture: BSB, public domain, quoted exactly. Original code and editorial text: MIT (see LICENSE).

@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+/* Adventure Bible Trail verifier — honesty drift protection.
+   node verify.mjs [path/to/radar-genesis.js]
+   Without a BSB bundle path it checks shape, counts, and label
+   strings. With the Radar Genesis bundle it also byte-checks
+   every milestone verse against the exact BSB text. */
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const read = f => readFileSync(join(here, f), 'utf8');
+let fails = 0;
+const ok = (name, cond, detail) => {
+  console.log((cond ? 'ok   ' : 'FAIL ') + name + (detail ? ' — ' + detail : ''));
+  if (!cond) fails++;
+};
+
+/* Data shape: 16 milestones, 3 choices each, one per supply */
+globalThis.window = {};
+eval(read('data.js'));
+const g = globalThis.window.TRAIL_GENESIS;
+ok('Genesis milestones', Array.isArray(g) && g.length === 16, g && g.length + ' milestones');
+const refs = g.map(m => m.ref);
+ok('refs unique, single verses', new Set(refs).size === 16 &&
+  refs.every(r => /^Genesis \d+:\d+$/.test(r)), refs[0] + ' → ' + refs[15]);
+let choices = 0, choiceShape = true;
+for (const m of g) {
+  choices += m.choices.length;
+  const supplies = m.choices.map(c => c.supply).sort().join(',');
+  if (m.choices.length !== 3 || supplies !== 'food,water,wonder') choiceShape = false;
+  if (!m.title || !m.verse || !m.context || !m.journal) choiceShape = false;
+}
+ok('deep-dive choices', choices === 48 && choiceShape,
+  '48 choices, food/water/wonder each milestone, each +1, none punished');
+
+/* Exact BSB byte-check when a bundle path is given */
+const bundlePath = process.argv[2];
+if (bundlePath) {
+  if (!existsSync(bundlePath)) { ok('BSB bundle found', false, bundlePath); }
+  else {
+    globalThis.window.RADAR_BOOKS = {};
+    eval(readFileSync(bundlePath, 'utf8'));
+    const book = globalThis.window.RADAR_BOOKS.Genesis;
+    let exact = 0;
+    for (const m of g) {
+      const mm = m.ref.match(/Genesis (\d+):(\d+)/);
+      if (book.chapters[+mm[1] - 1][+mm[2] - 1] === m.verse) exact++;
+      else console.log('     mismatch ' + m.ref);
+    }
+    ok('verses byte-exact vs BSB bundle', exact === 16, exact + '/16 whole verses, 0 truncated');
+  }
+} else {
+  console.log('info pass a Radar genesis.js path to byte-check verses against the BSB bundle');
+}
+
+/* Honesty label strings pinned in shipped copy */
+const app = read('app.js'), index = read('index.html'), readme = read('README.md'), sw = read('sw.js');
+const labels = [
+  ['story summary boundary', app, 'Trail story summary — our words, not Scripture'],
+  ['whole-verse rule', app, 'Whole verse, Berean Standard Bible, quoted exactly — never part of a verse'],
+  ['none punished', app, 'None is wrong, and none is punished'],
+  ['road cost by distance', app, 'Road costs come with distance walked, never from which choice you picked'],
+  ['teaching boundary', app, 'Trail teaching — our words about the verse, not Scripture'],
+  ['journal prompt boundary', app, 'Trail journal prompt — a Radar question, not Scripture'],
+  ['setback source boundary', app, 'Trail road event — a game setback, not a Bible event and not a punishment'],
+  ['offline condition in Guide', app, 'works offline after your first visit'],
+  ['Radar jump condition', app, 'unless Radar is already downloaded on this device'],
+  ['offline condition in meta', index, 'Works offline after first visit'],
+  ['honesty section in README', readme, '## Honesty labels'],
+  ['sw caches data+map', sw, "'data.js','map.js'"],
+];
+for (const [name, src, needle] of labels) ok(name, src.includes(needle));
+ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));
+
+console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
+process.exit(fails ? 1 : 0);

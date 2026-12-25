@@ -102,22 +102,27 @@ function dots() {
 /* ---------- Seed popups ---------- */
 function storyPopup(m) {
   openPopup('Story — ' + m.title,
+    '<p class="hint">Trail story summary — our words, not Scripture. ' +
+    'The exact verse stands in the Verse seed.</p>' +
     '<p>' + esc(m.context) + '</p>' +
     '<p>' + m.keywords.map(k => '<span class="kw">' + esc(k) + '</span>').join(' ') + '</p>' +
     '<p class="hint">Keywords to watch for in the verse.</p>');
 }
 function versePopup(m) {
   openPopup('Verse — ' + m.ref,
-    '<blockquote class="verse">“' + esc(m.verse) + '”<br>' +
+    '<blockquote class="verse">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
     radarPill(m.ref) +
-    '<p class="hint">Berean Standard Bible, quoted exactly — the same BSB text ' +
-    'Radar for Truth reads. Radar opens this exact verse in its chapter; ' +
-    'tap any word there for its Hebrew root. Opens in a new tab; your trail place stays here.</p>');
+    '<p class="hint">Whole verse, Berean Standard Bible, quoted exactly — never part of a verse, ' +
+    'never a range dressed as one verse. Same BSB text Radar for Truth reads; ' +
+    'Radar opens this exact verse in its chapter, where any word can be tapped for its root. ' +
+    'Opens in a new tab; your trail place stays here. The Radar jump needs a connection ' +
+    'unless Radar is already downloaded on this device — the Trail itself works offline after your first visit.</p>');
 }
 function deepDivePopup(m) {
   const p = openPopup('Deep dive — choose one',
-    '<p>None is wrong. Each choice gathers a supply.</p>' +
+    '<p>None is wrong, and none is punished. Each choice gathers +1 of its supply. ' +
+    'Road costs come with distance walked, never from which choice you picked.</p>' +
     m.choices.map((c, j) =>
       '<button class="pill choice" data-choice="' + j + '">' + esc(c.label) +
       '<small>+1 ' + esc(c.supply) + '</small></button>').join(''));
@@ -129,6 +134,7 @@ function deepDivePopup(m) {
       /* Nested level: the teaching breaks open over the choices */
       openPopup(SUPPLY[c.supply] + ' gathered',
         '<p class="teach">✨ ' + esc(c.teach) + '</p>' +
+        '<p class="hint">Trail teaching — our words about the verse, not Scripture.</p>' +
         '<div class="pill-row"><button class="pill primary" data-close-nested>Back to choices</button></div>',
         {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
     });
@@ -136,6 +142,7 @@ function deepDivePopup(m) {
 }
 function journalPopup(m) {
   const p = openPopup('Trail journal',
+    '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
     '<p>' + (S.mode === 'family' ? 'Talk together: ' : '') + esc(m.journal) + '</p>' +
     '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
     esc(S.journal[S.i] || '') + '</textarea>' +
@@ -229,12 +236,14 @@ function eraPopup(e) {
 function guidePopup() {
   const topics = [
     ['How to walk', 'Each milestone is a seed. Tap Story, Verse, Deep dive, and Journal pills — each breaks open, then closes back to the trail. Save & continue moves to the next milestone.'],
-    ['Grace, no game over', 'Setbacks may cost a supply on the road, but there is no game over. If supplies run low, grace refills them — notice whose hand it is.'],
-    ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Deep-dive choices gather one supply each, and none of the choices is wrong.'],
+    ['Grace, no game over', 'Road setbacks are Trail game events, invented for the walk — not Bible events, and never a punishment for a choice or a claim that hardship came from sin. Every fourth milestone the road costs a little of each supply; if supplies run low, grace refills them. There is no game over — notice whose hand it is.'],
+    ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Every deep-dive choice gathers +1 of its supply; none is wrong and none is punished, in supplies or in tone.'],
+    ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, and journal prompts are Trail words about the verse, labeled as such.'],
+    ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
     ['Solo or family', 'Family mode turns journal prompts into talk-together questions. Solo mode keeps them as quiet reflection. Switch any time with the mode pill.'],
     ['Your journal', 'Notes save on this device as you write. No account, no ads, nothing leaves the phone.'],
-    ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit — your saved Radar mode stays as it was — in a new tab, so your trail place and journal stay right here. Radar is free too: no account, no ads, works offline.']
+    ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit — your saved Radar mode stays as it was — in a new tab, so your trail place and journal stay right here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];
   const p = openPopup('Guide — how the Trail works',
     topics.map((t, j) => '<button class="pill choice" data-topic="' + j + '">' + esc(t[0]) + '</button>').join(''));
@@ -251,6 +260,7 @@ function guidePopup() {
 }
 function roadPopup(text) {
   openPopup('On the road',
+    '<p class="hint">Trail road event — a game setback, not a Bible event and not a punishment for any choice.</p>' +
     '<p class="teach">' + esc(text) + '</p>' +
     '<div class="pill-row"><button class="pill primary" data-close-road>Keep walking</button></div>',
     {onOpen: (bd, close) => bd.querySelector('[data-close-road]').addEventListener('click', close)});

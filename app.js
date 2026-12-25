@@ -10,7 +10,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 let S;
 try { S = JSON.parse(localStorage.getItem('trail')); } catch (e) { S = null; }
 if (!S || typeof S !== 'object') S = {};
-S = Object.assign({i:0, food:3, water:3, wonder:3, mode:'family', theme:'dark', journal:{}, done:[]}, S);
+S = Object.assign({i:0, food:3, water:3, wonder:3, mode:'family', theme:'dark', journal:{}, done:[], reflections:{}, reflectionGrace:{}}, S);
+if (!S.reflections || typeof S.reflections !== 'object') S.reflections = {};
+if (!S.reflectionGrace || typeof S.reflectionGrace !== 'object') S.reflectionGrace = {};
 const save = () => { try { localStorage.setItem('trail', JSON.stringify(S)); } catch (e) {} };
 
 /* Whole-Bible map lives in map.js: 10 eras, 66 books, planned counts.
@@ -171,6 +173,46 @@ function journalPopup(m) {
     S.journal[S.i] = note.value; save(); p.close();
   });
 }
+/* Reflection — the grace mechanic. After every 4 milestones
+   (4, 8, 12, 16) a Reflection seed appears under Deep dive.
+   It helps travelers remember what they learned: recall the
+   last four stops, talk or write a line if you want. Saving a
+   reflection gathers grace once — low supplies refill to 3.
+   Skipping costs nothing and nothing is punished; the pill
+   disappears on Save & continue. */
+function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }
+function reflectionPopup(m) {
+  const last4 = window.TRAIL_GENESIS.slice(S.i - 3, S.i + 1);
+  const gathered = !!S.reflectionGrace[S.i];
+  const p = openPopup('Reflection — remember the road',
+    '<p class="hint">Trail reflection prompt — our words, not Scripture. ' +
+    'The exact verses stand in the Verse seeds.</p>' +
+    '<p class="teach">Four milestones walked. Look back before you walk on:</p>' +
+    last4.map(x => '<span class="kw">' + esc(x.title) + ' · ' + esc(x.ref) + '</span>').join(' ') +
+    '<p>' + (S.mode === 'family' ? 'Talk together: ' : '') +
+    'What do you remember from these four stops? Which verse stayed with you, and why?</p>' +
+    '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
+    esc(S.reflections[S.i] || '') + '</textarea>' +
+    '<div class="pill-row"><button class="pill primary" data-save-reflection>Save reflection</button></div>' +
+    '<p class="hint">' + (gathered
+      ? 'Grace already gathered here — supplies were refilled. Your note saves on this device as you write.'
+      : 'Saving gathers grace: any supply below 3 refills to 3, once at this milestone. ' +
+        'It is a gift, not a wage — skipping costs nothing, and the pill disappears when you Save &amp; continue.') + '</p>');
+  if (!p) return;
+  const note = p.backdrop.querySelector('#reflectionNote');
+  note.addEventListener('input', () => { S.reflections[S.i] = note.value; save(); });
+  p.backdrop.querySelector('[data-save-reflection]').addEventListener('click', () => {
+    S.reflections[S.i] = note.value;
+    if (!S.reflectionGrace[S.i]) {
+      ['food', 'water', 'wonder'].forEach(k => { if (S[k] < 3) S[k] = 3; });
+      S.reflectionGrace[S.i] = true;
+    }
+    save(); chrome();
+    const btn = document.querySelector('#reflectionBtn small');
+    if (btn) btn.textContent = 'remembered ✓ · grace gathered';
+    p.close();
+  });
+}
 function eraStops(e) { return e.books.reduce((a, b) => a + b.count, 0); }
 function eraStatus(e) {
   return e.books.some(b => b.status === 'playable') ? 'Playable now' : 'Upcoming';
@@ -252,9 +294,10 @@ function eraPopup(e) {
 function guidePopup() {
   const topics = [
     ['How to walk', 'Each milestone is a seed. Tap Story, Verse, Deep dive, and Journal pills — each breaks open, then closes back to the trail. Save & continue moves to the next milestone.'],
+    ['Reflection — the grace mechanic', 'After every 4 milestones (4, 8, 12, 16) a Reflection pill appears under Deep dive. It helps you remember what you learned: look back at the last four stops, talk or write a line if you want. Saving a reflection gathers grace — any supply below 3 refills to 3, once at that milestone. It is a gift, not a wage: skipping costs nothing, nothing is punished, and the pill disappears when you Save & continue.'],
     ['Grace, no game over', 'Road setbacks are Trail game events, invented for the walk — not Bible events, and never a punishment for a choice or a claim that hardship came from sin. Every fourth milestone the road costs a little of each supply; if supplies run low, grace refills them. There is no game over — notice whose hand it is.'],
     ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Every deep-dive choice gathers +1 of its supply; none is wrong and none is punished, in supplies or in tone.'],
-    ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, and journal prompts are Trail words about the verse, labeled as such.'],
+    ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, journal prompts, and reflection prompts are Trail words about the verse, labeled as such.'],
     ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
     ['Solo or family', 'Family mode turns journal prompts into talk-together questions. Solo mode keeps them as quiet reflection. Switch any time with the mode pill.'],
@@ -315,6 +358,11 @@ function render() {
         '<button class="pill seed" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
         '<button class="pill seed" id="journalBtn">◎ Journal<small>' +
           (S.journal[S.i] ? 'note saved ✓' : 'write a line') + '</small></button>' +
+        (isReflectionMilestone(S.i)
+          ? '<button class="pill seed" id="reflectionBtn">🌱 Reflection<small>' +
+            (S.reflectionGrace[S.i] ? 'remembered ✓ · grace gathered' : 'remember the last four · grace') +
+            '</small></button>'
+          : '') +
       '</div>' +
       '<div class="pill-row">' +
         '<button class="pill" id="backBtn"' + (S.i === 0 ? ' disabled' : '') + '>← Back</button>' +
@@ -326,6 +374,8 @@ function render() {
   $('#verseBtn').addEventListener('click', () => versePopup(m));
   $('#diveBtn').addEventListener('click', () => deepDivePopup(m));
   $('#journalBtn').addEventListener('click', () => journalPopup(m));
+  const reflectionBtn = $('#reflectionBtn');
+  if (reflectionBtn) reflectionBtn.addEventListener('click', () => reflectionPopup(m));
   $('#backBtn').addEventListener('click', () => { S.i = Math.max(0, S.i - 1); save(); render(); scrollTo(0, 0); });
   $('#nextBtn').addEventListener('click', () => {
     if (!S.done.includes(S.i)) S.done.push(S.i);

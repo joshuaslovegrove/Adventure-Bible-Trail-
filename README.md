@@ -5,7 +5,7 @@ Free Bible trail game — walk the Bible era by era, Oregon Trail style.
 
 Play: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/
 
-Genesis is playable: 16 milestones, exact Berean Standard Bible (BSB) verse at every stop, context and keywords first, deep dive with 3 choices (none wrong — food, water, or wonder), trail journal saved on your device. Solo or family mode, large print, dark/light, works offline after your first visit, no account, no ads.
+Genesis is playable: 16 milestones, exact Berean Standard Bible (BSB) verse at every stop, context and keywords first, deep dive with 3 choices (none wrong — food, water, or wonder), trail journal saved on your device. After every 4 milestones (4, 8, 12, 16) a **Reflection** pill appears under Deep dive — the grace mechanic: look back at the last four stops, talk or write what you remember, and saving gathers grace (supplies below 3 refill to 3, once per reflection milestone). Skipping costs nothing; the pill disappears on Save & continue. Solo or family mode, large print, dark/light, works offline after your first visit, no account, no ads.
 
 Same pill system as Radar for Truth: centered seed pills (Story · Verse · Deep dive · Journal) break open into centered popups, choices inside are pilled with one nested level, and popups exist only to remove scrolling. Guide docks on an opaque band and Top docks in flow — nothing floats over text.
 
@@ -32,7 +32,7 @@ Only the Verse seed is Scripture: the **whole verse**, BSB, quoted exactly —
 never part of a verse, never a range dressed as one verse (all 16 Genesis
 verses machine-checked byte-for-byte against the BSB bundle; see
 `node verify.mjs`). Story summaries, deep-dive teachings, road setbacks, and
-journal prompts are Trail words about the verse, labeled in-game. Deep-dive
+journal prompts, and reflection prompts are Trail words about the verse, labeled in-game. Deep-dive
 choices are none-wrong and none-punished: each gathers +1 supply, and road
 costs come with distance (every fourth milestone), never from a choice.
 Road setbacks are invented game events, labeled as such — not Bible events,

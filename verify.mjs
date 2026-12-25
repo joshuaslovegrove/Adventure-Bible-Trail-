@@ -75,6 +75,16 @@ const labels = [
   ['back pill named in copy', app, 'Back to Adventure Trail pill'],
   ['focus guard named in copy', app, 'focus guard'],
   ['grown-up exit named in copy', app, 'hold the exit pill'],
+  ['reflection every 4 milestones', app, 'function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }'],
+  ['reflection seed under deep dive', app, 'id="reflectionBtn">🌱 Reflection'],
+  ['reflection prompt boundary', app, 'Trail reflection prompt — our words, not Scripture'],
+  ['reflection recall last four', app, 'What do you remember from these four stops?'],
+  ['reflection grace refill once', app, 'if (!S.reflectionGrace[S.i])'],
+  ['reflection skipping costs nothing', app, 'skipping costs nothing'],
+  ['reflection disappears on save & continue', app, 'the pill disappears when you Save &amp; continue'],
+  ['reflection state persisted', app, 'reflections:{}, reflectionGrace:{}'],
+  ['reflection in README', readme, 'a **Reflection** pill appears under Deep dive'],
+  ['sw cache reflection', sw, 'trail-v9-reflection-pill'],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));

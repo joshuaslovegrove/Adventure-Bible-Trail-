@@ -11,7 +11,18 @@ Same pill system as Radar for Truth: centered seed pills (Story · Verse · Deep
 
 Connected to [Radar for Truth](https://joshuaslovegrove.github.io/Radar-for-Truth/), Joshua's free BSB Bible study app: both read the same exact Berean Standard Bible text, and every Verse seed carries an “Open in Radar” pill that deep-links to that exact verse in its chapter (`?book=Genesis&chapter=1&verse=1&mode=kid` — Kid mode for that visit, saved Radar mode untouched), where any word can be tapped for its Hebrew or Greek root. It opens in a new tab, so trail progress and journal stay put. Finishing Genesis offers the same road onward from Genesis 50:20.
 
-Exodus through Revelation stand on the era map as upcoming. At the New Testament a new heart unlocks and the journey turns inward.
+## Whole-Bible map
+
+All 66 books are mapped in [MAP.md](MAP.md): 10 eras, **484 planned milestones**.
+Genesis is playable now (16). The other 65 books (468 planned milestones) are
+**upcoming — mapped, not built** — each with a planned count and opening/hinge/
+closing anchor verses, also browsable in-game on the Era map (era pills break
+open into book pills, one nested level). Eras build one at a time in canonical
+order; assistant manager Leroy playtests each finished era (broke / confused /
+bored / worked / one change) before the next is built, and planned counts can
+shrink or grow at his gate — expect the final total roughly in the 460–510
+range. At the Jesus era a new heart unlocks and the journey turns inward
+through Revelation.
 
 Design: Joshua Lovegrove. Assistant manager & playtester: Leroy.
 

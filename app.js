@@ -13,18 +13,9 @@ if (!S || typeof S !== 'object') S = {};
 S = Object.assign({i:0, food:3, water:3, wonder:3, mode:'family', theme:'dark', journal:{}, done:[]}, S);
 const save = () => { try { localStorage.setItem('trail', JSON.stringify(S)); } catch (e) {} };
 
-const ERAS = [
-  ['Genesis', 'Playable — 16 milestones'],
-  ['Exodus', 'Upcoming'],
-  ['Wilderness & Law', 'Upcoming'],
-  ['Promised Land', 'Upcoming'],
-  ['Judges & Kings', 'Upcoming'],
-  ['Prophets & Exile', 'Upcoming'],
-  ['Return', 'Upcoming'],
-  ['Jesus — a new heart unlocks', 'Upcoming'],
-  ['Church & Letters', 'Upcoming'],
-  ['Revelation — journey turns inward', 'Upcoming']
-];
+/* Whole-Bible map lives in map.js: 10 eras, 66 books, planned counts.
+   Genesis is playable; every other book is upcoming, never claimed built. */
+const ERAS = (window.TRAIL_MAP && window.TRAIL_MAP.eras) || [];
 const SUPPLY = {food:'🍞 Food', water:'💧 Water', wonder:'✨ Wonder'};
 
 /* ---------- Connection: Radar for Truth ----------
@@ -157,31 +148,90 @@ function journalPopup(m) {
     S.journal[S.i] = note.value; save(); p.close();
   });
 }
+function eraStops(e) { return e.books.reduce((a, b) => a + b.count, 0); }
+function eraStatus(e) {
+  return e.books.some(b => b.status === 'playable') ? 'Playable now' : 'Upcoming';
+}
 function mapPopup() {
+  const total = window.TRAIL_MAP ? window.TRAIL_MAP.totalPlanned : 0;
   const p = openPopup('Era map — whole Bible',
+    '<p class="teach">66 books mapped · ' + total + ' planned milestones.</p>' +
+    '<p>Genesis is playable now — 16 milestones. Every other book is upcoming: ' +
+    'mapped with planned counts and anchor verses, built era by era after ' +
+    'assistant manager Leroy playtests the era before it.</p>' +
     ERAS.map((e, j) =>
-      '<button class="pill era" data-era="' + j + '">' + esc(e[0]) +
-      '<small>' + esc(e[1]) + '</small></button>').join('') +
-    '<p class="hint">At the New Testament a new heart unlocks, and the journey turns inward — formation, not just travel.</p>');
+      '<button class="pill era" data-era="' + j + '">' + esc(e.name) +
+      '<small>' + e.books.length + (e.books.length === 1 ? ' book' : ' books') +
+      ' · ' + eraStops(e) + ' planned milestones · ' + eraStatus(e) + '</small></button>').join('') +
+    '<p class="hint">At the Jesus era a new heart unlocks, and the journey turns inward — formation, not just travel.</p>');
   if (!p) return;
   p.backdrop.querySelectorAll('[data-era]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const e = ERAS[Number(btn.dataset.era)];
-      if (e[0] === 'Genesis') { p.close(); render(); scrollTo(0, 0); return; }
-      openPopup(e[0],
-        '<p class="teach">Upcoming on the trail.</p>' +
-        '<p>Grace with setbacks — the journey always continues. Genesis is playable now; ' +
-        'assistant manager Leroy helps decide what each era needs.</p>' +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to era map</button></div>',
-        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
-    });
+    btn.addEventListener('click', () => eraPopup(ERAS[Number(btn.dataset.era)]));
   });
+}
+/* Nested level: era books as pills. Tapping a book swaps this same
+   popup's content to the book detail — never a third popup level. */
+function eraPopup(e) {
+  const p = openPopup(e.name, '<div data-era-body></div>');
+  if (!p) return;
+  const section = p.backdrop.querySelector('.popup');
+  const body = () => section.querySelector('[data-era-body]');
+  function wireClose() {
+    section.querySelector('.close').addEventListener('click', p.close);
+  }
+  function showEra() {
+    section.setAttribute('aria-label', e.name);
+    section.innerHTML =
+      '<button class="close" aria-label="Close">✕</button>' +
+      '<h2>' + esc(e.name) + '</h2>' +
+      '<p>' + esc(e.note) + '</p>' +
+      '<p class="teach">' + e.books.length + (e.books.length === 1 ? ' book' : ' books') +
+      ' · ' + eraStops(e) + ' planned milestones · ' + eraStatus(e) + '</p>' +
+      e.books.map((b, j) =>
+        '<button class="pill era" data-book="' + j + '">' + esc(b.name) +
+        '<small>' + b.count + ' planned milestones · ' +
+        (b.status === 'playable' ? 'Playable now' : 'Upcoming') + '</small></button>').join('') +
+      '<div class="pill-row"><button class="pill primary" data-close-nested>Back to era map</button></div>';
+    wireClose();
+    section.querySelector('[data-close-nested]').addEventListener('click', p.close);
+    section.querySelectorAll('[data-book]').forEach(btn => {
+      btn.addEventListener('click', () => showBook(e.books[Number(btn.dataset.book)]));
+    });
+    const first = section.querySelector('[data-book]') || section.querySelector('.close');
+    if (first) first.focus();
+  }
+  function showBook(b) {
+    section.setAttribute('aria-label', b.name);
+    section.innerHTML =
+      '<button class="close" aria-label="Close">✕</button>' +
+      '<h2>' + esc(b.name) + '</h2>' +
+      '<p class="teach">' + b.count + ' planned milestones · ' +
+      (b.status === 'playable' ? 'Playable now' : 'Upcoming — mapped, not built yet') + '</p>' +
+      '<p>' + esc(b.note) + '</p>' +
+      '<p>Anchor verses this trail will be built around:<br>' +
+      b.anchors.map(a => '<span class="kw">' + esc(a) + '</span>').join(' ') + '</p>' +
+      (b.status === 'playable'
+        ? '<div class="pill-row"><button class="pill primary" data-play>▶ Walk Genesis</button></div>'
+        : '<p class="hint">Grace with setbacks — the journey always continues. ' +
+          'This book opens after its era is built and Leroy playtests the era before it. ' +
+          'Its anchor verses already open in Radar for Truth today.</p>' +
+          radarPill(b.anchors[1] || b.anchors[0])) +
+      '<div class="pill-row"><button class="pill" data-back-era>← Back to ' + esc(e.name) + '</button></div>';
+    wireClose();
+    section.querySelector('[data-back-era]').addEventListener('click', showEra);
+    const play = section.querySelector('[data-play]');
+    if (play) play.addEventListener('click', () => { closeTopPopup(); closeTopPopup(); render(); scrollTo(0, 0); });
+    const back = section.querySelector('[data-back-era]');
+    if (back) back.focus();
+  }
+  showEra();
 }
 function guidePopup() {
   const topics = [
     ['How to walk', 'Each milestone is a seed. Tap Story, Verse, Deep dive, and Journal pills — each breaks open, then closes back to the trail. Save & continue moves to the next milestone.'],
     ['Grace, no game over', 'Setbacks may cost a supply on the road, but there is no game over. If supplies run low, grace refills them — notice whose hand it is.'],
     ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Deep-dive choices gather one supply each, and none of the choices is wrong.'],
+    ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
     ['Solo or family', 'Family mode turns journal prompts into talk-together questions. Solo mode keeps them as quiet reflection. Switch any time with the mode pill.'],
     ['Your journal', 'Notes save on this device as you write. No account, no ads, nothing leaves the phone.'],
     ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit — your saved Radar mode stays as it was — in a new tab, so your trail place and journal stay right here. Radar is free too: no account, no ads, works offline.']
@@ -214,7 +264,7 @@ function render() {
   if (!m) {
     $('#app').innerHTML =
       '<section class="card"><h2>Genesis complete 🎉</h2>' +
-      '<p>Grace with setbacks — the journey always continues. Exodus is upcoming on the era map.</p>' +
+      '<p>Grace with setbacks — the journey always continues. Exodus &amp; Law is the next era on the whole-Bible map — 65 books mapped, upcoming era by era.</p>' +
       dots() +
       '<p>Assistant manager Leroy: playtest report goes to Dad — what broke, confused, bored, worked, one change.</p>' +
       '<div class="seed-grid">' +

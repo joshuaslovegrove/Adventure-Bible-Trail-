@@ -90,7 +90,9 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache solo profiles', sw, 'trail-v10-solo-profiles'],
+  ['sw cache smooth switch', sw, 'trail-v11-smooth-switch'],
+  ['sw skipWaiting+claim', sw, 'self.skipWaiting()'],
+  ['scroll restore on return', app, 'trailReturnScroll'],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));

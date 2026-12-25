@@ -69,3 +69,7 @@ footer{color:var(--mut);font-size:16px;text-align:center;padding:18px 0 28px}
   @keyframes seed-open{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}
 }
 @media print{.guide-dock,.top-dock,.popup-backdrop{display:none}}
+
+/* Smooth switch no-shake: stable scrollbar, no anchor jump. */
+html{scrollbar-gutter:stable}
+body{overflow-anchor:none}

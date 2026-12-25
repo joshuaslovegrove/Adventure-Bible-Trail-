@@ -96,6 +96,11 @@ try {
       save();
     }
     history.replaceState(null, '', location.pathname);
+    /* Smooth switch: land where they left, not the top. */
+    try {
+      const y = Number(sessionStorage.getItem('trailReturnScroll'));
+      if (y > 0) requestAnimationFrame(() => scrollTo(0, y));
+    } catch (e) {}
   }
 } catch (e) {}
 
@@ -504,5 +509,9 @@ $('#guideBtn').addEventListener('click', guidePopup);
 $('#topBtn').addEventListener('click', () => scrollTo({top: 0, behavior: 'smooth'}));
 addEventListener('scroll', () => { $('#topDock').hidden = scrollY <= 600; }, {passive: true});
 
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.radar-link');
+  if (a) { try { sessionStorage.setItem('trailReturnScroll', String(scrollY)); } catch (err) {} }
+});
 render();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<script>/* Smooth switch: saved theme paints first frame, no flash. */
+try{var r=JSON.parse(localStorage.getItem('trail')||'{}');
+if(r.theme==='light')document.body.className='light';}catch(e){}</script>
 <header>
   <h1>🧭 Adventure Bible Trail</h1>
   <p class="tag">Grace with setbacks. But the journey always continues.</p>

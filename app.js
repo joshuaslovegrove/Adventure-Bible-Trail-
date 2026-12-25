@@ -179,7 +179,7 @@ function stopVoice() { stopListening(); stopDictation(); }
    roles and sign shared talk, reflection, and journal entries —
    never separate progress. Names never leave the device. */
 function freshState() {
-  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, returnFixRecovered:true};
+  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, gathered:{}, returnFixRecovered:true};
 }
 function cleanState(raw) {
   const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
@@ -202,6 +202,7 @@ function cleanState(raw) {
     if (!Number.isFinite(s[key])) s[key] = 3;
   }
   if (!s.newHeart || typeof s.newHeart !== 'object' || Array.isArray(s.newHeart)) s.newHeart = {};
+  if (!s.gathered || typeof s.gathered !== 'object' || Array.isArray(s.gathered)) s.gathered = {};
   for (const key of ['talkWho', 'reflectionWho', 'journalWho', 'newHeartWho']) {
     if (!s[key] || typeof s[key] !== 'object' || Array.isArray(s[key])) s[key] = {};
     for (const k of Object.keys(s[key])) {
@@ -274,9 +275,24 @@ function recoverProgress(st) {
   return false;
 }
 bindState();
+let saveWarned = false;
 const save = () => {
   ROOT.mode = S.mode; ROOT.theme = S.theme;
-  try { localStorage.setItem('trail', JSON.stringify(ROOT)); } catch (e) {}
+  try { localStorage.setItem('trail', JSON.stringify(ROOT)); }
+  catch (e) {
+    /* Never lose a journal silently: if device storage is full
+       or blocked, say so once, plainly (audit Dec 25, 2026). */
+    if (!saveWarned) {
+      saveWarned = true;
+      setTimeout(() => openPopup('Saving hit a snag',
+        '<p class="teach">This device would not save your trail just now — ' +
+        'storage may be full or blocked. Your words on screen are not lost yet, ' +
+        'but they may not stay after closing. Freeing space or allowing site ' +
+        'storage, then writing a line again, should save.</p>' +
+        '<div class="pill-row"><button class="pill primary" data-close-save-warn>Keep walking</button></div>',
+        {onOpen: (bd, close) => bd.querySelector('[data-close-save-warn]').addEventListener('click', close)}), 0);
+    }
+  }
 };
 let recoveredAny = recoverProgress(ROOT.family);
 ROOT.profiles.forEach(prof => { if (recoverProgress(prof.state)) recoveredAny = true; });
@@ -364,7 +380,7 @@ const FAMILY_TALK = [
 ];
 const FAMILY_ROLES = [
   {name:'📖 Reader', duty:'Reads the Story and Verse out loud for everyone.'},
-  {name:'🔎 Verse finder', duty:'Opens the Verse seed and finds the keywords in the verse.'},
+  {name:'🔎 Verse finder', duty:'Opens the Verse seed and reads the verse for everyone.'},
   {name:'🙏 Prayer', duty:'Leads a short prayer for the family at this stop.'}
 ];
 function isFamily() { return S.mode === 'family'; }
@@ -602,7 +618,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Tab' && stack.length) {
     const top = stack[stack.length - 1].backdrop;
     const items = [...top.querySelectorAll('button:not(:disabled), a[href], textarea, input, [tabindex]')]
-      .filter(el => el.offsetParent !== null);
+      .filter(el => el.getClientRects().length);
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -639,7 +655,7 @@ function dots() {
   const cur = TRAIL[Math.min(viewI, TRAIL.length - 1)];
   if (!cur) return '';
   const [start, end] = bookRange(cur.book);
-  let html = '<div class="trail-dots" aria-label="' + esc(cur.book) + ' progress">';
+  let html = '<div class="trail-dots" role="img" aria-label="' + esc(cur.book) + ' progress">';
   for (let j = start; j <= end; j++) {
     html += '<span class="dot' + (S.done.includes(j) ? ' done' : '') + (j === viewI ? ' now' : '') +
       '" title="' + esc(TRAIL[j].title) + '">' + (S.done.includes(j) ? '✓' : (j - start + 1)) + '</span>';
@@ -654,10 +670,10 @@ function storyPopup(m) {
     'The exact verse stands in the Verse seed.</p>' +
     '<p>' + esc(m.context) + '</p>' +
     '<p>' + m.keywords.map(k => '<span class="kw">' + esc(k) + '</span>').join(' ') + '</p>' +
-    '<p class="hint">Keywords to watch for in the verse.</p>' +
+    '<p class="hint">Keywords for this stop — Trail words to carry into the verse.</p>' +
     voiceRowHTML('story', false));
   if (p) wireListen(p.backdrop,
-    m.title + '. ' + m.context + ' Keywords to watch for: ' + m.keywords.join(', ') + '.');
+    m.title + '. ' + m.context + ' Keywords for this stop: ' + m.keywords.join(', ') + '.');
 }
 function versePopup(m, restored) {
   const p = openPopup('Verse — ' + m.ref,
@@ -690,13 +706,23 @@ function deepDivePopup(m) {
   p.backdrop.querySelectorAll('[data-choice]').forEach(btn => {
     btn.addEventListener('click', () => {
       const c = m.choices[Number(btn.dataset.choice)];
-      S[isNewHeart(viewI) ? NEW_HEART_SUPPLY[c.supply] : c.supply]++; save(); chrome();
+      /* Gather once per milestone per supply (audit Dec 25, 2026):
+         clicking all three choices to learn still gathers each
+         +1, but re-clicking cannot farm supplies. Learning
+         stays open every time. */
+      const got = Array.isArray(S.gathered[viewI]) ? S.gathered[viewI] : (S.gathered[viewI] = []);
+      const alreadyGathered = got.includes(c.supply);
+      if (!alreadyGathered) {
+        got.push(c.supply);
+        S[isNewHeart(viewI) ? NEW_HEART_SUPPLY[c.supply] : c.supply]++;
+      }
+      save(); chrome();
       /* Nested level: the teaching breaks open over the choices.
          Family mode adds the together choice: each person names
          why this choice, saved with the milestone. Solo is
          unchanged — teaching and Back to choices only. */
       const savedWhy = isFamily() && S.togetherWhy[viewI] && S.togetherWhy[viewI][c.supply];
-      const nested = openPopup(supplyLabel(c.supply, viewI) + ' gathered',
+      const nested = openPopup(supplyLabel(c.supply, viewI) + (alreadyGathered ? ' — already gathered here' : ' gathered'),
         '<p class="teach">✨ ' + esc(c.teach) + '</p>' +
         '<p class="hint">Trail teaching — our words about the verse, not Scripture.</p>' +
         (isFamily()
@@ -1141,7 +1167,7 @@ function guidePopup() {
     });
   });
 }
-function bookCompletePopup(prevBook, nextM, prevEra) {
+function bookCompletePopup(prevBook, nextM, prevEra, road) {
   const p = openPopup(prevBook + ' complete 🎉',
     '<p class="teach">Grace with setbacks — the journey always continues.</p>' +
     (prevEra ? '<p>Era complete: ' + esc(prevEra) + '. Next era: ' + esc(nextM.era) + '.</p>' : '') +
@@ -1152,6 +1178,8 @@ function bookCompletePopup(prevBook, nextM, prevEra) {
       : '') +
     '<p>Next book: <span class="kw">' + esc(nextM.book) + '</span> — first stop ' +
     esc(nextM.title) + ' · ' + esc(nextM.ref) + '.</p>' +
+    (road ? '<p class="hint">Trail road event — a game setback, not a Bible event ' +
+      'and not a punishment for any choice.</p><p>' + esc(road) + '</p>' : '') +
     '<p class="hint">Assistant manager Leroy: playtest note for ' + esc(prevBook) +
     ' — what broke, confused, bored, worked, one change.</p>' +
     '<div class="pill-row"><button class="pill primary" data-keep-walking>Keep walking →</button></div>');
@@ -1193,7 +1221,8 @@ function render() {
       '</section>';
     $('#againBtn').addEventListener('click', () => {
       /* The one intentional reset: Walk the Trail again. */
-      S.i = 0; viewI = 0; S.done = []; S.reflectionGrace = {};
+      S.i = 0; viewI = 0; S.done = []; S.reflectionGrace = {}; S.gathered = {};
+      S.food = 3; S.water = 3; S.wonder = 3; S.faith = 3; S.hope = 3; S.love = 3;
       save(); render(); scrollTo(0, 0);
     });
     $('#completeMapBtn').addEventListener('click', mapPopup);
@@ -1259,7 +1288,12 @@ function render() {
        Re-walking an earlier milestone just moves the view —
        no road cost, no progress change. */
     let road = '';
-    if (viewI >= S.i) {
+    /* Frontier exact (audit Dec 25, 2026): Save & continue
+       advances progress only at the saved frontier. Viewing a
+       later book from the Era map and tapping continue moves
+       the view only — it never skips progress past unwalked
+       milestones. */
+    if (viewI === S.i) {
       if (!S.done.includes(viewI)) S.done.push(viewI);
       if (viewI % 4 === 3) {
         let refilled = false;
@@ -1278,7 +1312,7 @@ function render() {
     viewI++; save(); render(); scrollTo(0, 0);
     const nextM = TRAIL[viewI];
     if (nextM && nextM.book !== prevBook) {
-      bookCompletePopup(prevBook, nextM, nextM.era !== prevEra ? prevEra : '');
+      bookCompletePopup(prevBook, nextM, nextM.era !== prevEra ? prevEra : '', road);
     } else if (road) roadPopup(road);
   });
 }

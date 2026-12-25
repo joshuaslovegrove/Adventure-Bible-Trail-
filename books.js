@@ -17,25 +17,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember God sees",
+    "label": "Share a meal and remember “God sees”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at God sees",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about God sees at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of God Sees His People would you tell a friend first?",
-   "grown": "Where does God Sees His People meet our family's road right now?"
+   "kid": "How can our family remember “God sees” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -57,20 +57,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in God's Name at the Bush?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -92,20 +92,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “God Will Rescue”?",
   "talk": {
-   "kid": "What does rescue teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -127,20 +127,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Safe in Goshen” meet our family’s road right now?"
   }
  },
  {
@@ -162,20 +162,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember Passover at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -197,20 +197,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about cloud",
+    "label": "Stop and wonder at “cloud”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Cloud and Fire Guide?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through cloud?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -227,25 +227,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember sea over bread",
+    "label": "Remember “sea” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -267,20 +267,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember manna this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -297,25 +297,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember water",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at water",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about water at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Water from the Rock would you tell a friend first?",
-   "grown": "Where does Water from the Rock meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “water”?"
   }
  },
  {
@@ -332,25 +332,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in God's Treasured People?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “God's Treasured People” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -367,25 +367,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “commands”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does commands teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -402,25 +402,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “sanctuary” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -437,25 +437,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember kind at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -472,25 +472,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about glory",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Glory Fills the Tent?",
+  "journal": "What did you notice in this verse about “glory”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through glory?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -507,25 +507,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember offering over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -542,25 +542,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “altar” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember altar this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -577,25 +577,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember blessing",
+    "label": "Share a meal and remember “blessing”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at blessing",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about blessing at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Glory Appears would you tell a friend first?",
-   "grown": "Where does Glory Appears meet our family's road right now?"
+   "kid": "How can our family remember “blessing” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -617,20 +617,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Be Holy?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -652,20 +652,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Life Given for Us”?",
   "talk": {
-   "kid": "What does life teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -687,20 +687,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Love Your Neighbor” meet our family’s road right now?"
   }
  },
  {
@@ -722,20 +722,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember Jubilee at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -757,20 +757,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about God walks",
+    "label": "Stop and wonder at “God walks”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about God Walks with Us?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through God walks?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -787,25 +787,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember camp over bread",
+    "label": "Remember “camp” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -827,20 +827,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember blessing this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -857,25 +857,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember cloud",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at cloud",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about cloud at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Follow the Cloud would you tell a friend first?",
-   "grown": "Where does Follow the Cloud meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “cloud”?"
   }
  },
  {
@@ -892,25 +892,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Caleb Is Brave?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Caleb Is Brave” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -927,25 +927,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “patient”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does patient teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -962,25 +962,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “staff” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -997,25 +997,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember bronze snake at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -1032,25 +1032,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about donkey",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about The Talking Donkey?",
+  "journal": "What did you notice in this verse about “donkey”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through donkey?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -1067,25 +1067,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember sisters over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -1102,25 +1102,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “refuge” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember refuge this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -1137,25 +1137,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember carried",
+    "label": "Share a meal and remember “carried”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at carried",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about carried at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Carried Like a Child would you tell a friend first?",
-   "grown": "Where does Carried Like a Child meet our family's road right now?"
+   "kid": "How can our family remember “carried” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -1177,20 +1177,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in God Is Near?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -1212,20 +1212,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Love God with Everything”?",
   "talk": {
-   "kid": "What does love God teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -1247,20 +1247,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “God Keeps His Promises” meet our family’s road right now?"
   }
  },
  {
@@ -1282,20 +1282,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember manna at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -1317,20 +1317,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about walk",
+    "label": "Stop and wonder at “walk”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about What God Asks?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through walk?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -1347,25 +1347,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember share over bread",
+    "label": "Remember “share” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -1387,20 +1387,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember choose life this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -1417,25 +1417,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember God goes first",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at God goes first",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about God goes first at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Never Left Alone would you tell a friend first?",
-   "grown": "Where does Never Left Alone meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “God goes first”?"
   }
  },
  {
@@ -1452,25 +1452,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Safe in God's Arms?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Safe in God's Arms” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -1487,25 +1487,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “strong”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does strong teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -1522,25 +1522,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “Rahab” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -1557,25 +1557,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember Jordan at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -1592,25 +1592,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about stones",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Stones That Tell a Story?",
+  "journal": "What did you notice in this verse about “stones”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through stones?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -1627,25 +1627,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember holy ground over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -1662,25 +1662,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “Jericho” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember Jericho this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -1697,25 +1697,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember sun",
+    "label": "Share a meal and remember “sun”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at sun",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about sun at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Sun, Stand Still would you tell a friend first?",
-   "grown": "Where does Sun, Stand Still meet our family's road right now?"
+   "kid": "How can our family remember “sun” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -1737,20 +1737,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Caleb Still Trusts?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -1772,20 +1772,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Every Promise Kept”?",
   "talk": {
-   "kid": "What does promises teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -1807,20 +1807,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Choose Who to Serve” meet our family’s road right now?"
   }
  },
  {
@@ -1842,20 +1842,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember judges at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -1877,20 +1877,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about cry out",
+    "label": "Stop and wonder at “cry out”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Othniel to the Rescue?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through cry out?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -1907,25 +1907,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember Deborah over bread",
+    "label": "Remember “Deborah” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -1947,20 +1947,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember Gideon this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -1977,25 +1977,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember torches",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at torches",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about torches at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Torches and Trumpets would you tell a friend first?",
-   "grown": "Where does Torches and Trumpets meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “torches”?"
   }
  },
  {
@@ -2012,25 +2012,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in God Is King?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “God Is King” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -2047,25 +2047,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “Samson”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does Samson teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -2082,25 +2082,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “Samson” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -2117,25 +2117,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember no king at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -2152,25 +2152,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about Ruth",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Where You Go, I Go?",
+  "journal": "What did you notice in this verse about “Ruth”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Ruth?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -2187,25 +2187,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember Boaz over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -2222,25 +2222,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “worthy” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember worthy this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -2257,25 +2257,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Obed",
+    "label": "Share a meal and remember “Obed”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at Obed",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about Obed at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Baby Obed would you tell a friend first?",
-   "grown": "Where does Baby Obed meet our family's road right now?"
+   "kid": "How can our family remember “Obed” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -2297,20 +2297,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Samuel Is Born?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -2332,20 +2332,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Samuel Listens”?",
   "talk": {
-   "kid": "What does listening teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -2367,20 +2367,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “A Stone of Help” meet our family’s road right now?"
   }
  },
  {
@@ -2402,20 +2402,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember Saul at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -2437,20 +2437,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about obedience",
+    "label": "Stop and wonder at “obedience”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Listening Matters Most?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through obedience?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -2467,25 +2467,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember David over bread",
+    "label": "Remember “David” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -2507,20 +2507,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember courage this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -2537,25 +2537,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Jonathan",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at Jonathan",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about Jonathan at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Best Friends would you tell a friend first?",
-   "grown": "Where does Best Friends meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “Jonathan”?"
   }
  },
  {
@@ -2572,25 +2572,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in David Shows Mercy?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “David Shows Mercy” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -2607,25 +2607,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “strength”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does strength teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -2642,25 +2642,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “Hebron” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -2677,25 +2677,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember Jerusalem at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -2712,25 +2712,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about ark",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Dancing Before God?",
+  "journal": "What did you notice in this verse about “ark”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through ark?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -2747,25 +2747,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember promise over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -2782,25 +2782,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “kindness” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember kindness this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -2817,25 +2817,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember repentance",
+    "label": "Share a meal and remember “repentance”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at repentance",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about repentance at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of David Says Sorry would you tell a friend first?",
-   "grown": "Where does David Says Sorry meet our family's road right now?"
+   "kid": "How can our family remember “repentance” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -2857,20 +2857,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in David Weeps and Trusts?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -2892,20 +2892,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “God Is My Rock”?",
   "talk": {
-   "kid": "What does song teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -2927,20 +2927,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “An Altar of Mercy” meet our family’s road right now?"
   }
  },
  {
@@ -2962,20 +2962,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember Solomon at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -2997,20 +2997,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about wisdom",
+    "label": "Stop and wonder at “wisdom”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Solomon Asks for Wisdom?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through wisdom?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -3027,25 +3027,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember temple over bread",
+    "label": "Remember “temple” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -3067,20 +3067,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember Sheba this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -3097,25 +3097,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember warning",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at warning",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about warning at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Solomon's Heart Wanders would you tell a friend first?",
-   "grown": "Where does Solomon's Heart Wanders meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “warning”?"
   }
  },
  {
@@ -3132,25 +3132,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Kingdom Splits?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “The Kingdom Splits” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -3167,25 +3167,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “Elijah”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does Elijah teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -3202,25 +3202,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “Carmel” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -3237,25 +3237,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember whisper at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -3272,25 +3272,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about truth",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Micaiah Tells the Truth?",
+  "journal": "What did you notice in this verse about “truth”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through truth?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -3307,25 +3307,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember whirlwind over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -3342,25 +3342,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “widow” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember widow this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -3377,25 +3377,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Naaman",
+    "label": "Share a meal and remember “Naaman”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at Naaman",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about Naaman at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Naaman Is Healed would you tell a friend first?",
-   "grown": "Where does Naaman Is Healed meet our family's road right now?"
+   "kid": "How can our family remember “Naaman” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -3417,20 +3417,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Eyes Opened?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -3452,20 +3452,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Her Home Restored”?",
   "talk": {
-   "kid": "What does restoration teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -3487,20 +3487,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Israel Taken Away” meet our family’s road right now?"
   }
  },
  {
@@ -3522,20 +3522,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember Hezekiah at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -3557,20 +3557,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about Josiah",
+    "label": "Stop and wonder at “Josiah”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about The Book Is Found?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Josiah?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -3587,25 +3587,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember repentance over bread",
+    "label": "Remember “repentance” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -3627,20 +3627,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember exile this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -3657,25 +3657,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember generations",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at generations",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about generations at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of The Family Story Begins would you tell a friend first?",
-   "grown": "Where does The Family Story Begins meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “generations”?"
   }
  },
  {
@@ -3692,25 +3692,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Jabez Prays?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Jabez Prays” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -3727,25 +3727,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “David”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does David teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -3762,25 +3762,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “thanks” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -3797,25 +3797,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember promise at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -3832,25 +3832,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about courage",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Be Strong and Courageous?",
+  "journal": "What did you notice in this verse about “courage”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through courage?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -3867,25 +3867,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember wholehearted over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -3902,25 +3902,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “giving” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember giving this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -3937,25 +3937,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Solomon",
+    "label": "Share a meal and remember “Solomon”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at Solomon",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about Solomon at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Wisdom to Lead would you tell a friend first?",
-   "grown": "Where does Wisdom to Lead meet our family's road right now?"
+   "kid": "How can our family remember “Solomon” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -3977,20 +3977,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Glory Fills the Temple?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -4012,20 +4012,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Humble Hearts, Healing Land”?",
   "talk": {
-   "kid": "What does humility teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -4047,20 +4047,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Asa Takes Courage” meet our family’s road right now?"
   }
  },
  {
@@ -4082,20 +4082,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember Jehoshaphat at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -4117,20 +4117,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about Uzziah",
+    "label": "Stop and wonder at “Uzziah”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Pride Brings Trouble?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Uzziah?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -4147,25 +4147,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember Hezekiah over bread",
+    "label": "Remember “Hezekiah” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -4187,20 +4187,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember Josiah this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -4217,25 +4217,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Cyrus",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at Cyrus",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about Cyrus at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Time to Go Home would you tell a friend first?",
-   "grown": "Where does Time to Go Home meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “Cyrus”?"
   }
  },
  {
@@ -4252,25 +4252,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Journey Home Begins?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “The Journey Home Begins” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -4287,25 +4287,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “foundation”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does foundation teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -4322,25 +4322,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “opposition” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -4357,25 +4357,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember dedication at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -4392,25 +4392,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about Ezra",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Ezra Loves God's Word?",
+  "journal": "What did you notice in this verse about “Ezra”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Ezra?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -4427,25 +4427,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember courage over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -4462,25 +4462,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “Nehemiah” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember Nehemiah this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -4497,25 +4497,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember walls",
+    "label": "Share a meal and remember “walls”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at walls",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about walls at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of God Will Help Us Build would you tell a friend first?",
-   "grown": "Where does God Will Help Us Build meet our family's road right now?"
+   "kid": "How can our family remember “walls” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -4537,20 +4537,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Hearts to Work?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -4572,20 +4572,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “The Wall Is Finished”?",
   "talk": {
-   "kid": "What does finished teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -4607,20 +4607,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Joy Makes Us Strong” meet our family’s road right now?"
   }
  },
  {
@@ -4642,20 +4642,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember dedication at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -4677,20 +4677,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about faithfulness",
+    "label": "Stop and wonder at “faithfulness”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Remember Me, God?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through faithfulness?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -4707,25 +4707,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember Esther over bread",
+    "label": "Remember “Esther” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -4747,20 +4747,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember courage this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -4777,25 +4777,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember bravery",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at bravery",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about bravery at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Esther Approaches the King would you tell a friend first?",
-   "grown": "Where does Esther Approaches the King meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “bravery”?"
   }
  },
  {
@@ -4812,25 +4812,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Truth Comes Out?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “The Truth Comes Out” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -4847,25 +4847,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “joy”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does joy teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -4882,25 +4882,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “Purim” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -4917,25 +4917,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember gave at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -4952,25 +4952,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about accept",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Good Days and Hard Days?",
+  "journal": "What did you notice in this verse about “accept”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through accept?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -4987,25 +4987,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember kindness over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -5022,25 +5022,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “hope” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember hope this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -5057,25 +5057,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Redeemer",
+    "label": "Share a meal and remember “Redeemer”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at Redeemer",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about Redeemer at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of My Redeemer Lives would you tell a friend first?",
-   "grown": "Where does My Redeemer Lives meet our family's road right now?"
+   "kid": "How can our family remember “Redeemer” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -5097,20 +5097,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Tested Like Gold?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -5132,20 +5132,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Where Wisdom Lives”?",
   "talk": {
-   "kid": "What does wisdom teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -5167,20 +5167,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “God Speaks from the Storm” meet our family’s road right now?"
   }
  },
  {
@@ -5202,20 +5202,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember small at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -5237,20 +5237,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about prayed",
+    "label": "Stop and wonder at “prayed”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Praying for Friends, Restored?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through prayed?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -5267,25 +5267,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember blessed over bread",
+    "label": "Remember “blessed” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -5307,20 +5307,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember majestic this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -5337,25 +5337,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember heavens",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at heavens",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about heavens at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of The Sky Tells the Story would you tell a friend first?",
-   "grown": "Where does The Sky Tells the Story meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “heavens”?"
   }
  },
  {
@@ -5372,25 +5372,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Shepherd Who Provides?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “The Shepherd Who Provides” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -5407,25 +5407,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “light”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does light teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -5442,25 +5442,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “taste” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -5477,25 +5477,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember downcast at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -5512,25 +5512,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about refuge",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Help Right Here?",
+  "journal": "What did you notice in this verse about “refuge”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through refuge?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -5547,25 +5547,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember clean over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -5582,25 +5582,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “strength” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember strength this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -5617,25 +5617,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember number",
+    "label": "Share a meal and remember “number”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at number",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about number at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Counting Our Days Wisely would you tell a friend first?",
-   "grown": "Where does Counting Our Days Wisely meet our family's road right now?"
+   "kid": "How can our family remember “number” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -5657,20 +5657,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Made and Kept by God?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -5692,20 +5692,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “As Far as East from West”?",
   "talk": {
-   "kid": "What does east teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -5727,20 +5727,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “This Is the Day” meet our family’s road right now?"
   }
  },
  {
@@ -5762,20 +5762,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember lamp at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -5797,20 +5797,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about lift",
+    "label": "Stop and wonder at “lift”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Eyes Lifted to the Hills?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through lift?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -5827,25 +5827,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember fearfully over bread",
+    "label": "Remember “fearfully” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -5867,20 +5867,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember breath this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -5897,25 +5897,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember fear",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at fear",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about fear at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Where Knowledge Begins would you tell a friend first?",
-   "grown": "Where does Where Knowledge Begins meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “fear”?"
   }
  },
  {
@@ -5932,25 +5932,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Trust with All Your Heart?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Trust with All Your Heart” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -5967,25 +5967,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “ant”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does ant teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -6002,25 +6002,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “generous” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -6037,25 +6037,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember gentle at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -6072,25 +6072,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about name",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about A Strong Tower?",
+  "journal": "What did you notice in this verse about “name”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through name?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -6107,25 +6107,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember train over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -6142,25 +6142,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “word” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember word this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -6177,25 +6177,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember iron",
+    "label": "Share a meal and remember “iron”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at iron",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about iron at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Iron Sharpens Iron would you tell a friend first?",
-   "grown": "Where does Iron Sharpens Iron meet our family's road right now?"
+   "kid": "How can our family remember “iron” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -6217,20 +6217,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in A Heart That Honors God?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -6252,20 +6252,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Chasing the Wind”?",
   "talk": {
-   "kid": "What does wind teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -6287,20 +6287,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “A Season for Everything” meet our family’s road right now?"
   }
  },
  {
@@ -6322,20 +6322,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember two at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -6357,20 +6357,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about end",
+    "label": "Stop and wonder at “end”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Patient to the End?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through end?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -6387,25 +6387,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember hand over bread",
+    "label": "Remember “hand” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -6427,20 +6427,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember fear this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -6457,25 +6457,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember beautiful",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at beautiful",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about beautiful at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Kind Words of Love would you tell a friend first?",
-   "grown": "Where does Kind Words of Love meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “beautiful”?"
   }
  },
  {
@@ -6492,25 +6492,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Love in Its Right Time?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Love in Its Right Time” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -6527,25 +6527,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “altogether”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does altogether teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -6562,25 +6562,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “beloved” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -6597,25 +6597,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember waters at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -6632,25 +6632,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about clean",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about White as Snow?",
+  "journal": "What did you notice in this verse about “clean”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through clean?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -6667,25 +6667,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember peace over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -6702,25 +6702,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “send me” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember send me this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -6737,25 +6737,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Immanuel",
+    "label": "Share a meal and remember “Immanuel”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at Immanuel",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about Immanuel at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Immanuel, God With Us would you tell a friend first?",
-   "grown": "Where does Immanuel, God With Us meet our family's road right now?"
+   "kid": "How can our family remember “Immanuel” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -6777,20 +6777,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in A Child Is Born?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -6812,20 +6812,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “The Wolf and the Lamb”?",
   "talk": {
-   "kid": "What does lamb teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -6847,20 +6847,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Tears Wiped Away” meet our family’s road right now?"
   }
  },
  {
@@ -6882,20 +6882,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember guidance at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -6917,20 +6917,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about eagles",
+    "label": "Stop and wonder at “eagles”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Wings Like Eagles?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through eagles?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -6947,25 +6947,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember fear not over bread",
+    "label": "Remember “fear not” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -6987,20 +6987,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember servant this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -7017,25 +7017,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember thoughts",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at thoughts",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about thoughts at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Higher Than Our Thoughts would you tell a friend first?",
-   "grown": "Where does Higher Than Our Thoughts meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “thoughts”?"
   }
  },
  {
@@ -7052,25 +7052,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Arise and Shine?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Arise and Shine” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -7087,25 +7087,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “new creation”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does new creation teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -7122,25 +7122,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “known” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -7157,25 +7157,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember know God at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -7192,25 +7192,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about trust",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Like a Tree by Water?",
+  "journal": "What did you notice in this verse about “trust”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through trust?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -7227,25 +7227,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember potter over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -7262,25 +7262,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “fire” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember fire this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -7297,25 +7297,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Branch",
+    "label": "Share a meal and remember “Branch”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at Branch",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about Branch at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of The Righteous Branch would you tell a friend first?",
-   "grown": "Where does The Righteous Branch meet our family's road right now?"
+   "kid": "How can our family remember “Branch” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -7337,20 +7337,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Plans to Give Hope?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -7372,20 +7372,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “God Will Heal”?",
   "talk": {
-   "kid": "What does heal teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -7407,20 +7407,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Written on Hearts” meet our family’s road right now?"
   }
  },
  {
@@ -7442,20 +7442,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember field at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -7477,20 +7477,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about call",
+    "label": "Stop and wonder at “call”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Call to Me?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through call?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -7507,25 +7507,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember pray over bread",
+    "label": "Remember “pray” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -7547,20 +7547,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember kindness this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -7577,25 +7577,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember tears",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at tears",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about tears at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Tears for Jerusalem would you tell a friend first?",
-   "grown": "Where does Tears for Jerusalem meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “tears”?"
   }
  },
  {
@@ -7612,25 +7612,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Pour Out Your Heart?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Pour Out Your Heart” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -7647,25 +7647,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “faithfulness”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does faithfulness teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -7682,25 +7682,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “exile ends” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -7717,25 +7717,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember restore at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -7752,25 +7752,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about glory",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Glory Like a Rainbow?",
+  "journal": "What did you notice in this verse about “glory”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through glory?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -7787,25 +7787,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember watchman over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -7822,25 +7822,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “new heart” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember new heart this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -7857,25 +7857,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember turn",
+    "label": "Share a meal and remember “turn”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at turn",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about turn at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Turn and Live would you tell a friend first?",
-   "grown": "Where does Turn and Live meet our family's road right now?"
+   "kid": "How can our family remember “turn” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -7897,20 +7897,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in God Wants Life?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -7932,20 +7932,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “The Searching Shepherd”?",
   "talk": {
-   "kid": "What does shepherd teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -7967,20 +7967,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “A New Heart and Spirit” meet our family’s road right now?"
   }
  },
  {
@@ -8002,20 +8002,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember bones at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -8037,20 +8037,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about Spirit",
+    "label": "Stop and wonder at “Spirit”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about God Pours Out His Spirit?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Spirit?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -8067,25 +8067,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember glory over bread",
+    "label": "Remember “glory” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -8107,20 +8107,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember river this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -8137,25 +8137,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember presence",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at presence",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about presence at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of The Lord Is There would you tell a friend first?",
-   "grown": "Where does The Lord Is There meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “presence”?"
   }
  },
  {
@@ -8172,25 +8172,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Daniel's Resolve?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Daniel's Resolve” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -8207,25 +8207,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “wisdom”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does wisdom teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -8242,25 +8242,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “furnace” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -8277,25 +8277,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember humility at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -8312,25 +8312,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about lions",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Safe in the Lions' Den?",
+  "journal": "What did you notice in this verse about “lions”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through lions?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -8347,25 +8347,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember vision over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -8382,25 +8382,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “prayer” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember prayer this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -8417,25 +8417,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember stars",
+    "label": "Share a meal and remember “stars”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at stars",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about stars at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Shining Like Stars would you tell a friend first?",
-   "grown": "Where does Shining Like Stars meet our family's road right now?"
+   "kid": "How can our family remember “stars” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -8457,20 +8457,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Children of the Living God?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -8492,20 +8492,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Betrothed Forever”?",
   "talk": {
-   "kid": "What does love teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -8527,20 +8527,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Knowing God Matters” meet our family’s road right now?"
   }
  },
  {
@@ -8562,20 +8562,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember mercy at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -8597,20 +8597,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about Egypt",
+    "label": "Stop and wonder at “Egypt”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Out of Egypt?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Egypt?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -8627,25 +8627,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember heal over bread",
+    "label": "Remember “heal” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -8667,20 +8667,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember gather this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -8697,25 +8697,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember return",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at return",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about return at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Rend Your Hearts would you tell a friend first?",
-   "grown": "Where does Rend Your Hearts meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “return”?"
   }
  },
  {
@@ -8732,25 +8732,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Spirit Poured Out?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Spirit Poured Out” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -8767,25 +8767,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “refuge”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does refuge teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -8802,25 +8802,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “shepherd” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -8837,25 +8837,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember seek good at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -8872,25 +8872,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about justice",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Justice Like a River?",
+  "journal": "What did you notice in this verse about “justice”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through justice?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -8907,25 +8907,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember shepherd over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -8942,25 +8942,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “planted” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember planted this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -8977,25 +8977,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember pride",
+    "label": "Share a meal and remember “pride”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at pride",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about pride at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Pride Brought Low would you tell a friend first?",
-   "grown": "Where does Pride Brought Low meet our family's road right now?"
+   "kid": "How can our family remember “pride” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -9017,20 +9017,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Day of the Lord?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -9052,20 +9052,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “The Kingdom Is the Lord's”?",
   "talk": {
-   "kid": "What does kingdom teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -9087,20 +9087,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Three Days in the Fish” meet our family’s road right now?"
   }
  },
  {
@@ -9122,20 +9122,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember shore at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -9157,20 +9157,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about Nineveh",
+    "label": "Stop and wonder at “Nineveh”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Nineveh Turns Around?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Nineveh?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -9187,25 +9187,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember compassion over bread",
+    "label": "Remember “compassion” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -9227,20 +9227,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember king this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -9257,25 +9257,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember peace",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at peace",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about peace at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Plowshares and Peace would you tell a friend first?",
-   "grown": "Where does Plowshares and Peace meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “peace”?"
   }
  },
  {
@@ -9292,25 +9292,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Little Bethlehem?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Little Bethlehem” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -9327,25 +9327,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “justice”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does justice teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -9362,25 +9362,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “pardon” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -9397,25 +9397,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember refuge at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -9432,25 +9432,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about good news",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Feet Bringing Good News?",
+  "journal": "What did you notice in this verse about “good news”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through good news?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -9467,25 +9467,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember restore over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -9502,25 +9502,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “questions” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember questions this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -9537,25 +9537,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember faith",
+    "label": "Share a meal and remember “faith”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at faith",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about faith at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of The Righteous Live by Faith would you tell a friend first?",
-   "grown": "Where does The Righteous Live by Faith meet our family's road right now?"
+   "kid": "How can our family remember “faith” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -9577,20 +9577,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Glory Filling the Earth?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -9612,20 +9612,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Feet Like a Deer”?",
   "talk": {
-   "kid": "What does strength teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -9647,20 +9647,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Be Silent Before the Lord” meet our family’s road right now?"
   }
  },
  {
@@ -9682,20 +9682,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember seek at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -9717,20 +9717,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about singing",
+    "label": "Stop and wonder at “singing”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about God Sings Over You?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through singing?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -9747,25 +9747,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember gather over bread",
+    "label": "Remember “gather” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -9787,20 +9787,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember build this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -9817,25 +9817,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember glory",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at glory",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about glory at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Glory Greater Than Before would you tell a friend first?",
-   "grown": "Where does Glory Greater Than Before meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “glory”?"
   }
  },
  {
@@ -9852,25 +9852,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Like a Signet Ring?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Like a Signet Ring” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -9887,25 +9887,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “return”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does return teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -9922,25 +9922,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “wall of fire” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -9957,25 +9957,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember Spirit at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -9992,25 +9992,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about truth",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Speak Truth and Peace?",
+  "journal": "What did you notice in this verse about “truth”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through truth?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -10027,25 +10027,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember king over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -10062,25 +10062,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “grace” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember grace this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -10097,25 +10097,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember king",
+    "label": "Share a meal and remember “king”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at king",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about king at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of The Lord Will Be King would you tell a friend first?",
-   "grown": "Where does The Lord Will Be King meet our family's road right now?"
+   "kid": "How can our family remember “king” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -10137,20 +10137,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Pure Offerings Everywhere?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -10172,20 +10172,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Open Windows of Heaven”?",
   "talk": {
-   "kid": "What does tithe teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -10207,20 +10207,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “A Book of Remembrance” meet our family’s road right now?"
   }
  },
  {
@@ -10242,20 +10242,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember sunrise at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -10277,20 +10277,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about Immanuel",
+    "label": "Stop and wonder at “Immanuel”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about God With Us?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Immanuel?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -10307,25 +10307,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember beloved over bread",
+    "label": "Remember “beloved” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -10347,20 +10347,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember follow this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -10377,25 +10377,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember light",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at light",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about light at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Light on a Hill would you tell a friend first?",
-   "grown": "Where does Light on a Hill meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “light”?"
   }
  },
  {
@@ -10412,25 +10412,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Seek First the Kingdom?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Seek First the Kingdom” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -10447,25 +10447,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “wise”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does wise teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -10482,25 +10482,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “come” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -10517,25 +10517,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember courage at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -10552,25 +10552,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about Christ",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Peter Names the Christ?",
+  "journal": "What did you notice in this verse about “Christ”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Christ?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -10587,25 +10587,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember shepherd over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -10622,25 +10622,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “Hosanna” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember Hosanna this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -10657,25 +10657,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember bread",
+    "label": "Share a meal and remember “bread”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at bread",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about bread at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Bread at the Table would you tell a friend first?",
-   "grown": "Where does Bread at the Table meet our family's road right now?"
+   "kid": "How can our family remember “bread” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -10697,20 +10697,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Centurion Sees?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -10732,20 +10732,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Go to All Nations”?",
   "talk": {
-   "kid": "What does go teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -10767,20 +10767,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Follow Me at Once” meet our family’s road right now?"
   }
  },
  {
@@ -10802,20 +10802,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember peace at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -10837,20 +10837,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about daughter",
+    "label": "Stop and wonder at “daughter”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Daughter, Your Faith?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through daughter?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -10867,25 +10867,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember loaves over bread",
+    "label": "Remember “loaves” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -10907,20 +10907,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember Christ this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -10937,25 +10937,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember believes",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at believes",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about believes at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Help My Unbelief Road would you tell a friend first?",
-   "grown": "Where does Help My Unbelief Road meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “believes”?"
   }
  },
  {
@@ -10972,25 +10972,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Servant King?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “The Servant King” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -11007,25 +11007,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “Hosanna”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does Hosanna teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -11042,25 +11042,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “Abba” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -11077,25 +11077,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember centurion at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -11112,25 +11112,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about risen",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about He Has Risen?",
+  "journal": "What did you notice in this verse about “risen”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through risen?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -11147,25 +11147,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember servant over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -11182,25 +11182,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “Savior” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember Savior this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -11217,25 +11217,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember dove",
+    "label": "Share a meal and remember “dove”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at dove",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about dove at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Beloved Son would you tell a friend first?",
-   "grown": "Where does Beloved Son meet our family's road right now?"
+   "kid": "How can our family remember “dove” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -11257,20 +11257,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Good News to the Poor?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -11292,20 +11292,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Do Not Be Afraid”?",
   "talk": {
-   "kid": "What does afraid teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -11327,20 +11327,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Love Your Enemies” meet our family’s road right now?"
   }
  },
  {
@@ -11362,20 +11362,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember Samaritan at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -11397,20 +11397,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about father",
+    "label": "Stop and wonder at “father”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about The Father Runs?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through father?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -11427,25 +11427,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember returned over bread",
+    "label": "Remember “returned” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -11467,20 +11467,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember children this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -11497,25 +11497,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember seek",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at seek",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about seek at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Seeking the Lost would you tell a friend first?",
-   "grown": "Where does Seeking the Lost meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “seek”?"
   }
  },
  {
@@ -11532,25 +11532,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Do This in Remembrance?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Do This in Remembrance” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -11567,25 +11567,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “Father”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does Father teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -11602,25 +11602,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “hearts” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -11637,25 +11637,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember Word at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -11672,25 +11672,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about loved",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about God So Loved the World?",
+  "journal": "What did you notice in this verse about “loved”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through loved?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -11707,25 +11707,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember water over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -11742,25 +11742,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “bread” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember bread this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -11777,25 +11777,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember light",
+    "label": "Share a meal and remember “light”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at light",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about light at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Light of the World would you tell a friend first?",
-   "grown": "Where does Light of the World meet our family's road right now?"
+   "kid": "How can our family remember “light” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -11817,20 +11817,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Good Shepherd?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -11852,20 +11852,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Resurrection and Life”?",
   "talk": {
-   "kid": "What does resurrection teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -11887,20 +11887,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Love One Another” meet our family’s road right now?"
   }
  },
  {
@@ -11922,20 +11922,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember way at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -11957,20 +11957,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about vine",
+    "label": "Stop and wonder at “vine”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Branches in the Vine?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through vine?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -11987,25 +11987,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember finished over bread",
+    "label": "Remember “finished” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -12027,20 +12027,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember blessed this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -12057,25 +12057,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember power",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at power",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about power at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Power to Witness would you tell a friend first?",
-   "grown": "Where does Power to Witness meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “power”?"
   }
  },
  {
@@ -12092,25 +12092,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Devoted Together?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Devoted Together” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -12127,25 +12127,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “silver”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does silver teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -12162,25 +12162,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “prayed” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -12197,25 +12197,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember baptized at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -12232,25 +12232,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about chosen",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about A Chosen Instrument?",
+  "journal": "What did you notice in this verse about “chosen”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through chosen?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -12267,25 +12267,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember partiality over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -12302,25 +12302,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “angel” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember angel this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -12337,25 +12337,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember grace",
+    "label": "Share a meal and remember “grace”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at grace",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about grace at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Saved by Grace would you tell a friend first?",
-   "grown": "Where does Saved by Grace meet our family's road right now?"
+   "kid": "How can our family remember “grace” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -12377,20 +12377,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Believe in the Lord Jesus?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -12412,20 +12412,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “In Him We Live”?",
   "talk": {
-   "kid": "What does live teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -12447,20 +12447,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “More Blessed to Give” meet our family’s road right now?"
   }
  },
  {
@@ -12482,20 +12482,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember courage at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -12517,20 +12517,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about kingdom",
+    "label": "Stop and wonder at “kingdom”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Unhindered in Rome?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through kingdom?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -12547,25 +12547,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember gospel over bread",
+    "label": "Remember “gospel” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -12587,20 +12587,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember all this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -12617,25 +12617,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember love",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at love",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about love at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Love While We Were Sinners would you tell a friend first?",
-   "grown": "Where does Love While We Were Sinners meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “love”?"
   }
  },
  {
@@ -12652,25 +12652,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in The Gift of Eternal Life?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “The Gift of Eternal Life” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -12687,25 +12687,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “all things”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does all things teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -12722,25 +12722,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “confess” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -12757,25 +12757,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember transformed at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -12792,25 +12792,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about love",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Love Fulfills the Law?",
+  "journal": "What did you notice in this verse about “love”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through love?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -12827,25 +12827,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember hope over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -12862,25 +12862,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “cross” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember cross this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -12897,25 +12897,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember body",
+    "label": "Share a meal and remember “body”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at body",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about body at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Temple of the Spirit would you tell a friend first?",
-   "grown": "Where does Temple of the Spirit meet our family's road right now?"
+   "kid": "How can our family remember “body” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -12937,20 +12937,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in A Way Through Temptation?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -12972,20 +12972,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Proclaim His Death”?",
   "talk": {
-   "kid": "What does bread teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -13007,20 +13007,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Members of One Body” meet our family’s road right now?"
   }
  },
  {
@@ -13042,20 +13042,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember faith at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -13077,20 +13077,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about raised",
+    "label": "Stop and wonder at “raised”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Firstfruits of the Harvest?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through raised?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -13107,25 +13107,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember everything over bread",
+    "label": "Remember “everything” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -13147,20 +13147,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember comfort this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -13177,25 +13177,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember transformed",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at transformed",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about transformed at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Changed Into His Image would you tell a friend first?",
-   "grown": "Where does Changed Into His Image meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “transformed”?"
   }
  },
  {
@@ -13212,25 +13212,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Treasure in Clay Jars?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Treasure in Clay Jars” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -13247,25 +13247,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “new”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does new teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -13282,25 +13282,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “cheerful” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -13317,25 +13317,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember grace at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -13352,25 +13352,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about crucified",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Christ Lives in Me?",
+  "journal": "What did you notice in this verse about “crucified”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through crucified?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -13387,25 +13387,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember one over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -13422,25 +13422,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “freedom” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember freedom this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -13457,25 +13457,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember fruit",
+    "label": "Share a meal and remember “fruit”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at fruit",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about fruit at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Fruit of the Spirit would you tell a friend first?",
-   "grown": "Where does Fruit of the Spirit meet our family's road right now?"
+   "kid": "How can our family remember “fruit” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -13497,20 +13497,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Do Not Grow Weary?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -13532,20 +13532,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Redeemed and Forgiven”?",
   "talk": {
-   "kid": "What does redemption teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -13567,20 +13567,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Saved by Grace Through Faith” meet our family’s road right now?"
   }
  },
  {
@@ -13602,20 +13602,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember able at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -13637,20 +13637,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about kind",
+    "label": "Stop and wonder at “kind”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Kind and Forgiving?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through kind?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -13667,25 +13667,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember armor over bread",
+    "label": "Remember “armor” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -13707,20 +13707,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember began this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -13737,25 +13737,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember mind",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at mind",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about mind at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of The Mind of Christ would you tell a friend first?",
-   "grown": "Where does The Mind of Christ meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “mind”?"
   }
  },
  {
@@ -13772,25 +13772,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Press Toward the Goal?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Press Toward the Goal” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -13807,25 +13807,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “strength”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does strength teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -13842,25 +13842,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “created” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -13877,25 +13877,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember rooted at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -13912,25 +13912,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about name",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Do All in His Name?",
+  "journal": "What did you notice in this verse about “name”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through name?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -13947,25 +13947,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember prayer over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -13982,25 +13982,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “faith” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember faith this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -14017,25 +14017,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember love",
+    "label": "Share a meal and remember “love”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at love",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about love at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Love That Increases would you tell a friend first?",
-   "grown": "Where does Love That Increases meet our family's road right now?"
+   "kid": "How can our family remember “love” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -14057,20 +14057,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Encourage One Another?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -14092,20 +14092,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Give Thanks in Everything”?",
   "talk": {
-   "kid": "What does thanks teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -14127,20 +14127,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Faith Growing, Love Increasing” meet our family’s road right now?"
   }
  },
  {
@@ -14162,20 +14162,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember stand at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -14197,20 +14197,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about peace",
+    "label": "Stop and wonder at “peace”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about The Lord of Peace?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through peace?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -14227,25 +14227,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember Christ over bread",
+    "label": "Remember “Christ” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -14267,20 +14267,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember one this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -14297,25 +14297,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember church",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at church",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about church at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Pillar of the Truth would you tell a friend first?",
-   "grown": "Where does Pillar of the Truth meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “church”?"
   }
  },
  {
@@ -14332,25 +14332,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Example in Youth?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Example in Youth” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -14367,25 +14367,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “godliness”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does godliness teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -14402,25 +14402,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “power” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -14437,25 +14437,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember approved at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -14472,25 +14472,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about Scripture",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about God-Breathed Scripture?",
+  "journal": "What did you notice in this verse about “Scripture”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Scripture?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -14507,25 +14507,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember fight over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -14542,25 +14542,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “hope” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember hope this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -14577,25 +14577,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember grace",
+    "label": "Share a meal and remember “grace”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at grace",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about grace at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Grace Has Appeared would you tell a friend first?",
-   "grown": "Where does Grace Has Appeared meet our family's road right now?"
+   "kid": "How can our family remember “grace” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -14617,20 +14617,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Saved by Mercy?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -14652,20 +14652,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Sharing Your Faith”?",
   "talk": {
-   "kid": "What does sharing teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -14687,20 +14687,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “No Longer a Slave, a Brother” meet our family’s road right now?"
   }
  },
  {
@@ -14722,20 +14722,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember refresh at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -14757,20 +14757,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about radiance",
+    "label": "Stop and wonder at “radiance”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Radiance of God's Glory?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through radiance?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -14787,25 +14787,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember throne over bread",
+    "label": "Remember “throne” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -14827,20 +14827,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember anchor this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -14857,25 +14857,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember covenant",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at covenant",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about covenant at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Law Written on Hearts would you tell a friend first?",
-   "grown": "Where does Law Written on Hearts meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “covenant”?"
   }
  },
  {
@@ -14892,25 +14892,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Spur One Another On?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Spur One Another On” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -14927,25 +14927,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “faith”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does faith teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -14962,25 +14962,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “eyes” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -14997,25 +14997,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember same at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -15032,25 +15032,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about wisdom",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about Ask God for Wisdom?",
+  "journal": "What did you notice in this verse about “wisdom”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through wisdom?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -15067,25 +15067,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember faith over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -15102,25 +15102,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “draw near” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember draw near this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -15137,25 +15137,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember pray",
+    "label": "Share a meal and remember “pray”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at pray",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about pray at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Pray for One Another would you tell a friend first?",
-   "grown": "Where does Pray for One Another meet our family's road right now?"
+   "kid": "How can our family remember “pray” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -15177,20 +15177,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Living Hope?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -15212,20 +15212,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Chosen People, Royal Priesthood”?",
   "talk": {
-   "kid": "What does chosen teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -15247,20 +15247,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Answer With Gentleness” meet our family’s road right now?"
   }
  },
  {
@@ -15282,20 +15282,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember gift at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -15317,20 +15317,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about anxiety",
+    "label": "Stop and wonder at “anxiety”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Cast Your Anxiety?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through anxiety?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -15347,25 +15347,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember power over bread",
+    "label": "Remember “power” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -15387,20 +15387,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember rescue this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -15417,25 +15417,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember patient",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at patient",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about patient at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Patient, Not Willing Any Perish would you tell a friend first?",
-   "grown": "Where does Patient, Not Willing Any Perish meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “patient”?"
   }
  },
  {
@@ -15452,25 +15452,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Grow in Grace?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Grow in Grace” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -15487,25 +15487,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “confess”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does confess teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -15522,25 +15522,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “advocate” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -15557,25 +15557,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember children at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -15592,25 +15592,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about God",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about God Is Love?",
+  "journal": "What did you notice in this verse about “God”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through God?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -15627,25 +15627,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember know over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -15662,25 +15662,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “walking” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember walking this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -15697,25 +15697,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember love",
+    "label": "Share a meal and remember “love”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at love",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about love at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Walk in Love would you tell a friend first?",
-   "grown": "Where does Walk in Love meet our family's road right now?"
+   "kid": "How can our family remember “love” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -15737,20 +15737,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Joy Made Complete?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -15772,20 +15772,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “Well With Your Soul”?",
   "talk": {
-   "kid": "What does prosper teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -15807,20 +15807,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Children Walking in Truth” meet our family’s road right now?"
   }
  },
  {
@@ -15842,20 +15842,20 @@ window.TRAIL_BOOKS=[
     "teach": "What we carry can bless the next traveler."
    },
    {
-    "label": "Remember imitate at the well",
+    "label": "Pour water for someone else",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Serving refreshment refreshes the server too."
    },
    {
-    "label": "Ask a good question",
+    "label": "Look back at the road so far",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Looking back shows how far grace carried you."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "What small step of trust can you take this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "What good gift from God do you see here?",
+   "grown": "What promise or warning here do we need to carry together?"
   }
  },
  {
@@ -15877,20 +15877,20 @@ window.TRAIL_BOOKS=[
     "teach": "Rest is part of the journey, not a detour from it."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Wash the dust off your feet",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "Clean feet, lighter heart, next stretch."
    },
    {
-    "label": "Pray about contend",
+    "label": "Stop and wonder at “contend”",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Wonder keeps travelers humble and awake."
    }
   ],
-  "journal": "What question would you ask God about Contend for the Faith?",
+  "journal": "What word in this verse stayed with you, and why?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through contend?"
+   "kid": "How could we be kind like this at home?",
+   "grown": "How does this stop point us to God’s faithfulness over time?"
   }
  },
  {
@@ -15907,25 +15907,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember love over bread",
+    "label": "Remember “love” over bread",
     "supply": "food",
     "teach": "Meals are good places to remember what God has done."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Listen to the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Quiet water teaches a hurried heart to slow."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look up and listen",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Listening is how travelers learn the road."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "When have you felt like the people in this story?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What question would you ask someone in this story?",
+   "grown": "What would trusting God look like here, in our actual week?"
   }
  },
  {
@@ -15947,20 +15947,20 @@ window.TRAIL_BOOKS=[
     "teach": "Preparing is a quiet way of trusting God for tomorrow."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Carry water for the camp",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "What you carry for others counts double."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Tell someone what you noticed",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Telling the story helps the whole camp remember."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What can you thank God for after this stop?",
   "talk": {
-   "kid": "How can our family remember able this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What part of this verse could we say together?",
+   "grown": "Where do we need grace, patience, or courage like this?"
   }
  },
  {
@@ -15977,25 +15977,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember Alpha",
+    "label": "Break bread with a friend",
     "supply": "food",
-    "teach": "Provision is a gift to share, not a prize to guard."
+    "teach": "Food tastes better shared, and so does faith."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Drink and breathe slowly",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Breath and water — God gives both freely."
    },
    {
-    "label": "Stop and wonder at Alpha",
+    "label": "Hold this verse in your heart",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "A carried verse is light for the next stretch."
    }
   ],
-  "journal": "What did you notice about Alpha at this stop?",
+  "journal": "Who can you pray for because of this verse?",
   "talk": {
-   "kid": "What part of Alpha and Omega would you tell a friend first?",
-   "grown": "Where does Alpha and Omega meet our family's road right now?"
+   "kid": "Where do you need God’s help this week?",
+   "grown": "What might God be teaching our family through “Alpha”?"
   }
  },
  {
@@ -16012,25 +16012,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Gather food for the road",
+    "label": "Save a portion for later",
     "supply": "food",
-    "teach": "God feeds travelers one stop at a time."
+    "teach": "Saving a little today is trust for tomorrow."
    },
    {
-    "label": "Find water and wash",
+    "label": "Find shade near the water",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Rest in the shade is not quitting."
    },
    {
-    "label": "Look up and listen",
+    "label": "Ask a good question",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Honest questions are welcome on this trail."
    }
   ],
-  "journal": "Where do you need God's help like the people in Knocking at the Door?",
+  "journal": "What did this stop teach you about who God is?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "What part of “Knocking at the Door” would you tell a friend first?",
+   "grown": "How does this verse shape how we treat each other at home?"
   }
  },
  {
@@ -16047,25 +16047,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Set a place for someone else",
+    "label": "Feed someone who is tired",
     "supply": "food",
-    "teach": "A shared table is its own kind of strength."
+    "teach": "A meal can be mercy with hands."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for every sip",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Small gifts named become big gratitude."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Pray about “worthy”",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Prayer turns noticing into trusting."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What hard thing can you hand to God today?",
   "talk": {
-   "kid": "What does worthy teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "If you were standing at this stop, what would you see and hear?",
+   "grown": "What should we remember from this stop when the road gets hard?"
   }
  },
  {
@@ -16082,25 +16082,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Thank God before eating",
+    "label": "Eat and tell the story",
     "supply": "food",
-    "teach": "Gratitude turns food into a reminder of the Giver."
+    "teach": "Tables are where families pass the story down."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Drink deep and keep walking",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Refreshment is given so the journey can continue."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Mark this stop in memory",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Remembering is how faith grows roots."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "What would you tell a friend about this stop?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "What does “Lamb” teach us about God?",
+   "grown": "Where have we seen this same pattern in our own story?"
   }
  },
  {
@@ -16117,25 +16117,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Carry extra for a hungry neighbor",
+    "label": "Gather only what you need",
     "supply": "food",
-    "teach": "What we carry can bless the next traveler."
+    "teach": "Enough is a gift; grasping is a heavy pack."
    },
    {
-    "label": "Remember multitude at the well",
+    "label": "Find water and wash",
     "supply": "water",
-    "teach": "Wells in Scripture are meeting places with God."
+    "teach": "Washing is a picture of starting clean again."
    },
    {
-    "label": "Ask a good question",
+    "label": "Wonder who God is here",
     "supply": "wonder",
-    "teach": "Honest questions are welcome on this trail."
+    "teach": "Every stop shows another side of the same faithful God."
    }
   ],
-  "journal": "What are you thankful for on this stretch of road?",
+  "journal": "Where do you need courage or patience this week?",
   "talk": {
-   "kid": "What is the bravest or kindest thing in this stop?",
-   "grown": "Where do we need grace, patience, or courage like this?"
+   "kid": "When do you feel like the people in this story?",
+   "grown": "What needs to change in our week because of this verse?"
   }
  },
  {
@@ -16152,25 +16152,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Eat slowly and rest",
+    "label": "Thank the hands that cooked",
     "supply": "food",
-    "teach": "Rest is part of the journey, not a detour from it."
+    "teach": "Gratitude names the people God used."
    },
    {
-    "label": "Fill every jar you carry",
+    "label": "Share your water skin",
     "supply": "water",
-    "teach": "Carrying grace with you helps on dry stretches."
+    "teach": "A shared drink can carry two travelers farther."
    },
    {
-    "label": "Pray about Lamb",
+    "label": "Say the verse out loud",
     "supply": "wonder",
-    "teach": "Prayer turns noticing into trusting."
+    "teach": "Hearing it in your own voice plants it deeper."
    }
   ],
-  "journal": "What question would you ask God about The Lamb Will Shepherd?",
+  "journal": "What did you notice in this verse about “Lamb”?",
   "talk": {
-   "kid": "What would you pray about after hearing this verse?",
-   "grown": "What might God be teaching our family through Lamb?"
+   "kid": "What is the bravest or kindest thing in this stop?",
+   "grown": "How do we explain this stop to our kids in plain words?"
   }
  },
  {
@@ -16187,25 +16187,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Remember kingdom over bread",
+    "label": "Share your best bite",
     "supply": "food",
-    "teach": "Meals are good places to remember what God has done."
+    "teach": "Generosity starts with what we would rather keep."
    },
    {
-    "label": "Splash and laugh a little",
+    "label": "Rest by the stream",
     "supply": "water",
-    "teach": "Joy on the road is a gift, not a distraction."
+    "teach": "Still water and a quiet heart go together."
    },
    {
-    "label": "Mark this stop in memory",
+    "label": "Look for God’s hand here",
     "supply": "wonder",
-    "teach": "Remembering is how faith grows roots."
+    "teach": "Noticing is the beginning of thanking."
    }
   ],
-  "journal": "Where have you seen God keep a promise like this?",
+  "journal": "Where do you need God’s help, like the people at this stop?",
   "talk": {
-   "kid": "What surprised you most at this stop?",
-   "grown": "How does this verse shape how we treat each other at home?"
+   "kid": "What would you pray about after hearing this verse?",
+   "grown": "Where are we waiting on God like the people here?"
   }
  },
  {
@@ -16222,25 +16222,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Pack food with hope",
+    "label": "Sit down together and eat",
     "supply": "food",
-    "teach": "Preparing is a quiet way of trusting God for tomorrow."
+    "teach": "Slowing down together is part of the road."
    },
    {
-    "label": "Thank God for rain",
+    "label": "Remember “overcome” at the well",
     "supply": "water",
-    "teach": "Water from heaven reminds us who sends every good gift."
+    "teach": "Wells in Scripture are meeting places with God."
    },
    {
-    "label": "Wonder who God is here",
+    "label": "Sit quiet for one minute",
     "supply": "wonder",
-    "teach": "Every stop shows another side of the same faithful God."
+    "teach": "Silence can be a supply too."
    }
   ],
-  "journal": "What small step of trust can you take this week?",
+  "journal": "What is one line from this verse you want to carry?",
   "talk": {
-   "kid": "How can our family remember overcome this week?",
-   "grown": "What should we remember from this stop when the road gets hard?"
+   "kid": "What surprised you most at this stop?",
+   "grown": "What gratitude does this stop stir up in us?"
   }
  },
  {
@@ -16257,25 +16257,25 @@ window.TRAIL_BOOKS=[
   ],
   "choices": [
    {
-    "label": "Share a meal and remember song",
+    "label": "Share a meal and remember “song”",
     "supply": "food",
     "teach": "Provision is a gift to share, not a prize to guard."
    },
    {
-    "label": "Drink deep and keep walking",
+    "label": "Fill every jar you carry",
     "supply": "water",
-    "teach": "Refreshment is given so the journey can continue."
+    "teach": "Carrying grace with you helps on dry stretches."
    },
    {
-    "label": "Stop and wonder at song",
+    "label": "Draw what you see in your mind",
     "supply": "wonder",
-    "teach": "Wonder keeps travelers humble and awake."
+    "teach": "Pictures in the mind help verses stay."
    }
   ],
-  "journal": "What did you notice about song at this stop?",
+  "journal": "Who could you encourage with what you learned here?",
   "talk": {
-   "kid": "What part of Song of Moses and the Lamb would you tell a friend first?",
-   "grown": "Where does Song of Moses and the Lamb meet our family's road right now?"
+   "kid": "How can our family remember “song” this week?",
+   "grown": "Who outside our family needs what this verse offers?"
   }
  },
  {
@@ -16297,20 +16297,20 @@ window.TRAIL_BOOKS=[
     "teach": "God feeds travelers one stop at a time."
    },
    {
-    "label": "Find water and wash",
+    "label": "Splash and laugh a little",
     "supply": "water",
-    "teach": "Washing is a picture of starting clean again."
+    "teach": "Joy on the road is a gift, not a distraction."
    },
    {
-    "label": "Look up and listen",
+    "label": "Thank God for this stop",
     "supply": "wonder",
-    "teach": "Listening is how travelers learn the road."
+    "teach": "Thanking turns a stop into a landmark."
    }
   ],
-  "journal": "Where do you need God's help like the people in Invited to the Feast?",
+  "journal": "What are you thankful for on this stretch of road?",
   "talk": {
-   "kid": "If you were standing at this stop, what would you see and hear?",
-   "grown": "What promise or warning here do we need to carry together?"
+   "kid": "Which person in this stop would you like to meet?",
+   "grown": "What fear does this verse answer for us?"
   }
  },
  {
@@ -16332,20 +16332,20 @@ window.TRAIL_BOOKS=[
     "teach": "A shared table is its own kind of strength."
    },
    {
-    "label": "Share your water skin",
+    "label": "Thank God for rain",
     "supply": "water",
-    "teach": "A shared drink can carry two travelers farther."
+    "teach": "Water from heaven reminds us who sends every good gift."
    },
    {
-    "label": "Tell someone what you noticed",
+    "label": "Wonder what comes next",
     "supply": "wonder",
-    "teach": "Telling the story helps the whole camp remember."
+    "teach": "Curiosity pulls travelers forward gently."
    }
   ],
-  "journal": "What is one line from this verse you want to carry?",
+  "journal": "What question would you ask God about “No More Tears”?",
   "talk": {
-   "kid": "What does tears teach us about God?",
-   "grown": "How does this stop point us to God's faithfulness over time?"
+   "kid": "What sound or picture from this stop sticks in your mind?",
+   "grown": "How will we remember this stop a month from now?"
   }
  },
  {
@@ -16367,20 +16367,20 @@ window.TRAIL_BOOKS=[
     "teach": "Gratitude turns food into a reminder of the Giver."
    },
    {
-    "label": "Rest by the stream",
+    "label": "Cup your hands and drink",
     "supply": "water",
-    "teach": "Still water and a quiet heart go together."
+    "teach": "Receiving is the first move of faith."
    },
    {
-    "label": "Hold this verse in your heart",
+    "label": "Name one thing you learned",
     "supply": "wonder",
-    "teach": "A carried verse is light for the next stretch."
+    "teach": "Naming it makes it yours to carry."
    }
   ],
-  "journal": "Who could you encourage with what you learned here?",
+  "journal": "Where have you seen God keep a promise like this?",
   "talk": {
-   "kid": "When do you feel like the people in this story?",
-   "grown": "What would trusting God look like here, in our actual week?"
+   "kid": "When is it hard to trust God like this?",
+   "grown": "Where does “Come and Drink Freely” meet our family’s road right now?"
   }
  }
 ];

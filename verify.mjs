@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache new heart', sw, 'trail-v21-new-heart'],
+  ['sw cache new heart', sw, 'trail-v22-audit'],
   ['reset only checked name', app, 'Reset or delete touches only the checked name'],
   ['delete only checked name confirm', app, 'Other names and the family trail stay untouched. This cannot be undone.'],
   ['per-name reset fresh state', app, 'prof.state = freshState()'],
@@ -147,7 +147,7 @@ const labels = [
   ['return param view only', app, 'View only — never overwrite saved progress S.i'],
   ['progress recovered from done dots', app, 'function recoverProgress(st)'],
   ['back viewing preserves progress', app, 'Viewing back never overwrites saved progress'],
-  ['progress advances only at frontier', app, 'if (viewI >= S.i)'],
+  ['progress advances only at frontier', app, 'if (viewI === S.i)'],
   ['family talk kid+grownup questions', app, '🧒 For kids:'],
   ['family talk grown-up question', app, '🧑 For grown-ups:'],
   ['family talk boundary', app, 'Trail talk-together questions — our words, not Scripture'],
@@ -240,6 +240,17 @@ ok('new heart covers NT 175 milestones', ntStart === 309 && all.length - ntStart
 ok('preview anchors are trail milestones', ['Jeremiah 31:33', 'Ezekiel 36:26']
   .every(r => all.some(m => m.ref === r && m.verse.length > 20)));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));
+/* Audit Dec 25, 2026 pins */
+ok('gather once per milestone supply', app.includes('already gathered here') && app.includes('S.gathered[viewI]'));
+ok('keyword copy honest', app.includes('Keywords for this stop') && !app.includes('watch for in the verse'));
+ok('save failure named once', app.includes('Saving hit a snag'));
+ok('tab trap uses client rects', app.includes('el.getClientRects().length'));
+ok('book complete carries road event', app.includes('bookCompletePopup(prevBook, nextM, nextM.era !== prevEra ? prevEra : \'\', road)'));
+const buildSrc = readFileSync(join(here, 'build-books.mjs'), 'utf8');
+ok('templates 16 offset quoted', buildSrc.includes('pick(WATER, 5)') && buildSrc.includes('pick(TALK_GROWN, 13)') && buildSrc.includes('“{kw}”'));
+const dupMax = arr => { const c = {}; arr.forEach(x => c[x] = (c[x] || 0) + 1); return Math.max(...Object.values(c)); };
+ok('prompt duplication halved', dupMax(all.map(m => m.journal)) <= 30 && dupMax(all.flatMap(m => m.choices.map(c => c.teach))) <= 30,
+  'journal max ' + dupMax(all.map(m => m.journal)) + ', teach max ' + dupMax(all.flatMap(m => m.choices.map(c => c.teach))));
 
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

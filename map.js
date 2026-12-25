@@ -1,15 +1,14 @@
-/* Adventure Bible Trail — whole-Bible era map (plan, not playable content).
-   Genesis is playable (16 milestones in data.js). Every other book is
-   upcoming: planned milestone counts are targets that Leroy's playtest
-   gate can shrink or grow era by era. Anchors are the opening, hinge,
-   and closing verses each book's trail will be built around. */
+/* Adventure Bible Trail — whole-Bible era map. All 66 books playable:
+   484 milestones (Genesis in data.js, Exodus–Revelation in books.js).
+   Anchors are opening, hinge, and closing verses on each book's trail.
+   Assistant manager Leroy playtests each era; his calls shape tuning. */
 window.TRAIL_MAP={
  "totalPlanned": 484,
- "playable": 16,
+ "playable": 484,
  "eras": [
   {
    "name": "Genesis \u2014 Beginnings",
-   "note": "Creation, fall, promise, and the patriarchs. Playable now.",
+   "note": "Creation, fall, promise, and the patriarchs.",
    "books": [
     {
      "name": "Genesis",
@@ -37,7 +36,7 @@ window.TRAIL_MAP={
       "Exodus 40:34"
      ],
      "note": "Rescue, Passover, and God's glory dwelling with His people.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Leviticus",
@@ -48,7 +47,7 @@ window.TRAIL_MAP={
       "Leviticus 19:18"
      ],
      "note": "Holiness, sacrifice, and loving your neighbor.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Numbers",
@@ -59,7 +58,7 @@ window.TRAIL_MAP={
       "Numbers 21:9"
      ],
      "note": "Wilderness wandering, blessing, and looking up to live.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Deuteronomy",
@@ -70,7 +69,7 @@ window.TRAIL_MAP={
       "Deuteronomy 30:19"
      ],
      "note": "Remember, listen, and choose life.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -87,7 +86,7 @@ window.TRAIL_MAP={
       "Joshua 24:15"
      ],
      "note": "Be strong and courageous; choose whom you will serve.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Judges",
@@ -98,7 +97,7 @@ window.TRAIL_MAP={
       "Judges 21:25"
      ],
      "note": "Cycles of rescue \u2014 and everyone doing what is right in his own eyes.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Ruth",
@@ -109,7 +108,7 @@ window.TRAIL_MAP={
       "Ruth 4:14"
      ],
      "note": "Loyalty, gleaning, and a redeemer in Bethlehem.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -126,7 +125,7 @@ window.TRAIL_MAP={
       "1 Samuel 17:47"
      ],
      "note": "God looks at the heart; the battle is the LORD's.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 Samuel",
@@ -137,7 +136,7 @@ window.TRAIL_MAP={
       "2 Samuel 22:2"
      ],
      "note": "A throne promised forever, and a king who repents.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "1 Kings",
@@ -148,7 +147,7 @@ window.TRAIL_MAP={
       "1 Kings 19:12"
      ],
      "note": "Wisdom, fire on Carmel, and a gentle whisper.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 Kings",
@@ -159,7 +158,7 @@ window.TRAIL_MAP={
       "2 Kings 19:15"
      ],
      "note": "Chariots of fire and more with us than with them.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "1 Chronicles",
@@ -170,7 +169,7 @@ window.TRAIL_MAP={
       "1 Chronicles 29:11"
      ],
      "note": "Give thanks; greatness and power belong to God.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 Chronicles",
@@ -181,7 +180,7 @@ window.TRAIL_MAP={
       "2 Chronicles 36:23"
      ],
      "note": "Humble prayer, God's battle, and a door opened to go up.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -198,7 +197,7 @@ window.TRAIL_MAP={
       "Ezra 10:4"
      ],
      "note": "Go up and rebuild; set your heart to study and do.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Nehemiah",
@@ -209,7 +208,7 @@ window.TRAIL_MAP={
       "Nehemiah 8:10"
      ],
      "note": "Walls rebuilt; the joy of the LORD is your strength.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Esther",
@@ -220,7 +219,7 @@ window.TRAIL_MAP={
       "Esther 9:22"
      ],
      "note": "For such a time as this.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -237,7 +236,7 @@ window.TRAIL_MAP={
       "Job 42:5"
      ],
      "note": "Blessed be the name of the LORD; my Redeemer lives.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Psalms",
@@ -248,7 +247,7 @@ window.TRAIL_MAP={
       "Psalms 150:6"
      ],
      "note": "The LORD is my shepherd; let everything praise Him.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Proverbs",
@@ -259,7 +258,7 @@ window.TRAIL_MAP={
       "Proverbs 31:30"
      ],
      "note": "The fear of the LORD is the beginning of knowledge.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Ecclesiastes",
@@ -270,7 +269,7 @@ window.TRAIL_MAP={
       "Ecclesiastes 12:13"
      ],
      "note": "A time for everything; fear God and keep His commands.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Song of Solomon",
@@ -281,7 +280,7 @@ window.TRAIL_MAP={
       "Song of Solomon 8:7"
      ],
      "note": "Love many waters cannot quench.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -298,7 +297,7 @@ window.TRAIL_MAP={
       "Isaiah 53:5"
      ],
      "note": "Here I am, send me; wounded for our transgressions.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Jeremiah",
@@ -309,7 +308,7 @@ window.TRAIL_MAP={
       "Jeremiah 31:33"
      ],
      "note": "Plans to prosper; a new covenant written on hearts.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Lamentations",
@@ -320,7 +319,7 @@ window.TRAIL_MAP={
       "Lamentations 5:21"
      ],
      "note": "Great is Your faithfulness, even in ruins.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Ezekiel",
@@ -331,7 +330,7 @@ window.TRAIL_MAP={
       "Ezekiel 37:10"
      ],
      "note": "A new heart, and dry bones live.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Daniel",
@@ -342,7 +341,7 @@ window.TRAIL_MAP={
       "Daniel 12:3"
      ],
      "note": "God is able; shine like the stars.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Hosea",
@@ -353,7 +352,7 @@ window.TRAIL_MAP={
       "Hosea 14:4"
      ],
      "note": "Mercy, not sacrifice; God heals waywardness.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Joel",
@@ -364,7 +363,7 @@ window.TRAIL_MAP={
       "Joel 3:16"
      ],
      "note": "Return to the LORD; He pours out His Spirit.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Amos",
@@ -375,7 +374,7 @@ window.TRAIL_MAP={
       "Amos 9:11"
      ],
      "note": "Let justice roll like waters.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Obadiah",
@@ -386,7 +385,7 @@ window.TRAIL_MAP={
       "Obadiah 1:21"
      ],
      "note": "Pride falls; the kingdom will be the LORD's.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Jonah",
@@ -397,7 +396,7 @@ window.TRAIL_MAP={
       "Jonah 4:2"
      ],
      "note": "Salvation belongs to the LORD \u2014 even for Nineveh.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Micah",
@@ -408,7 +407,7 @@ window.TRAIL_MAP={
       "Micah 7:18"
      ],
      "note": "Do justice, love mercy, walk humbly.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Nahum",
@@ -419,7 +418,7 @@ window.TRAIL_MAP={
       "Nahum 1:15"
      ],
      "note": "The LORD is good, a stronghold in trouble.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Habakkuk",
@@ -430,7 +429,7 @@ window.TRAIL_MAP={
       "Habakkuk 3:18"
      ],
      "note": "The righteous live by faith; rejoice anyway.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Zephaniah",
@@ -441,7 +440,7 @@ window.TRAIL_MAP={
       "Zephaniah 3:17"
      ],
      "note": "He rejoices over you with singing.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Haggai",
@@ -452,7 +451,7 @@ window.TRAIL_MAP={
       "Haggai 2:23"
      ],
      "note": "Build the house; the latter glory will be greater.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Zechariah",
@@ -463,7 +462,7 @@ window.TRAIL_MAP={
       "Zechariah 14:9"
      ],
      "note": "Not by might; your King comes on a donkey.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Malachi",
@@ -474,7 +473,7 @@ window.TRAIL_MAP={
       "Malachi 4:2"
      ],
      "note": "The sun of righteousness rises with healing.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -491,7 +490,7 @@ window.TRAIL_MAP={
       "Matthew 28:19"
      ],
      "note": "You are the light of the world; come to Me and rest.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Mark",
@@ -502,7 +501,7 @@ window.TRAIL_MAP={
       "Mark 16:6"
      ],
      "note": "Repent and believe; the Son of Man came to serve.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Luke",
@@ -513,7 +512,7 @@ window.TRAIL_MAP={
       "Luke 24:32"
      ],
      "note": "A Savior is born; joy over one who repents.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "John",
@@ -524,7 +523,7 @@ window.TRAIL_MAP={
       "John 20:31"
      ],
      "note": "In the beginning was the Word; believe and have life.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -541,7 +540,7 @@ window.TRAIL_MAP={
       "Acts 28:31"
      ],
      "note": "You will receive power and be My witnesses.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Romans",
@@ -552,7 +551,7 @@ window.TRAIL_MAP={
       "Romans 12:2"
      ],
      "note": "The gospel is God's power; be transformed.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "1 Corinthians",
@@ -563,7 +562,7 @@ window.TRAIL_MAP={
       "1 Corinthians 15:20"
      ],
      "note": "Faith, hope, love; Christ raised, the firstfruits.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 Corinthians",
@@ -574,7 +573,7 @@ window.TRAIL_MAP={
       "2 Corinthians 12:9"
      ],
      "note": "Treasure in jars of clay; a new creation.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Galatians",
@@ -585,7 +584,7 @@ window.TRAIL_MAP={
       "Galatians 6:9"
      ],
      "note": "Crucified with Christ; the fruit of the Spirit.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Ephesians",
@@ -596,7 +595,7 @@ window.TRAIL_MAP={
       "Ephesians 6:11"
      ],
      "note": "Saved by grace; put on the full armor.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Philippians",
@@ -607,7 +606,7 @@ window.TRAIL_MAP={
       "Philippians 4:13"
      ],
      "note": "He who began a good work will complete it.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Colossians",
@@ -618,7 +617,7 @@ window.TRAIL_MAP={
       "Colossians 3:23"
      ],
      "note": "All things created through Him; work heartily.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "1 Thessalonians",
@@ -629,7 +628,7 @@ window.TRAIL_MAP={
       "1 Thessalonians 5:17"
      ],
      "note": "The Lord Himself will descend; pray without ceasing.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 Thessalonians",
@@ -640,7 +639,7 @@ window.TRAIL_MAP={
       "2 Thessalonians 3:16"
      ],
      "note": "Stand firm; the Lord is faithful.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "1 Timothy",
@@ -651,7 +650,7 @@ window.TRAIL_MAP={
       "1 Timothy 6:10"
      ],
      "note": "One mediator; set an example for believers.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 Timothy",
@@ -662,7 +661,7 @@ window.TRAIL_MAP={
       "2 Timothy 4:7"
      ],
      "note": "God gave power, love, and self-control; finish the race.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Titus",
@@ -673,7 +672,7 @@ window.TRAIL_MAP={
       "Titus 3:5"
      ],
      "note": "Grace has appeared; saved by mercy, not works.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Philemon",
@@ -684,7 +683,7 @@ window.TRAIL_MAP={
       "Philemon 1:25"
      ],
      "note": "No longer a slave, but a beloved brother.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Hebrews",
@@ -695,7 +694,7 @@ window.TRAIL_MAP={
       "Hebrews 12:2"
      ],
      "note": "Faith is assurance; fix your eyes on Jesus.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "James",
@@ -706,7 +705,7 @@ window.TRAIL_MAP={
       "James 5:16"
      ],
      "note": "Ask God for wisdom; faith without works is dead.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "1 Peter",
@@ -717,7 +716,7 @@ window.TRAIL_MAP={
       "1 Peter 5:7"
      ],
      "note": "A chosen people; cast your anxiety on Him.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 Peter",
@@ -728,7 +727,7 @@ window.TRAIL_MAP={
       "2 Peter 3:18"
      ],
      "note": "Grow in grace; He is patient toward you.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "1 John",
@@ -739,7 +738,7 @@ window.TRAIL_MAP={
       "1 John 5:13"
      ],
      "note": "We love because He first loved us.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "2 John",
@@ -750,7 +749,7 @@ window.TRAIL_MAP={
       "2 John 1:9"
      ],
      "note": "Walk in love; abide in the teaching.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "3 John",
@@ -761,7 +760,7 @@ window.TRAIL_MAP={
       "3 John 1:11"
      ],
      "note": "No greater joy than children walking in truth.",
-     "status": "upcoming"
+     "status": "playable"
     },
     {
      "name": "Jude",
@@ -772,7 +771,7 @@ window.TRAIL_MAP={
       "Jude 1:24"
      ],
      "note": "Contend for the faith; He is able to keep you.",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   },
@@ -789,7 +788,7 @@ window.TRAIL_MAP={
       "Revelation 22:20"
      ],
      "note": "Alpha and Omega; He will wipe every tear. Come, Lord Jesus!",
-     "status": "upcoming"
+     "status": "playable"
     }
    ]
   }

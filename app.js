@@ -6,6 +6,21 @@
    Top docks in flow — nothing floats over text. */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Whole Bible loaded (Joshua, Dec 25, 2026 ~5:54 PM: "go ahead
+   and load all books"): one continuous trail, 66 books, 484
+   milestones. Genesis in data.js; Exodus–Revelation in books.js,
+   verses pulled programmatically from the Radar BSB bundle. */
+const TRAIL = (TRAIL || []).map(m =>
+  Object.assign({book: 'Genesis', era: 'Genesis — Beginnings'}, m))
+  .concat(window.TRAIL_BOOKS || []);
+const BOOK_START = {};
+TRAIL.forEach((m, j) => { if (!(m.book in BOOK_START)) BOOK_START[m.book] = j; });
+function bookRange(book) {
+  const start = BOOK_START[book];
+  let end = start;
+  while (end + 1 < TRAIL.length && TRAIL[end + 1].book === book) end++;
+  return [start, end];
+}
 
 /* ---------- Speak & Listen (Joshua, Dec 25, 2026 ~5:46 PM) ----------
    Listen pills read story, verse, questions, and reflection
@@ -248,7 +263,7 @@ function recoverProgress(st) {
   if (done.length) {
     const furthest = Math.max.apply(null, done);
     if (furthest >= st.i) {
-      st.i = Math.min(furthest + 1, window.TRAIL_GENESIS.length);
+      st.i = Math.min(furthest + 1, TRAIL.length);
       return true;
     }
   }
@@ -265,7 +280,7 @@ viewI = S.i;
 if (recoveredAny) save();
 
 /* Whole-Bible map lives in map.js: 10 eras, 66 books, planned counts.
-   Genesis is playable; every other book is upcoming, never claimed built. */
+   All 66 books playable, 484 milestones. */
 const ERAS = (window.TRAIL_MAP && window.TRAIL_MAP.eras) || [];
 const SUPPLY = {food:'🍞 Food', water:'💧 Water', wonder:'✨ Wonder'};
 
@@ -395,7 +410,7 @@ function familyNamesPopup() {
   if (!names.length) input.focus();
 }
 function talkPopup(m) {
-  const t = FAMILY_TALK[viewI] || FAMILY_TALK[0];
+  const t = m.talk || FAMILY_TALK[viewI] || FAMILY_TALK[0];
   const p = openPopup('Talk together — ' + m.title,
     '<p class="hint">Trail talk-together questions — our words, not Scripture. ' +
     'The exact verse stands in the Verse seed.</p>' +
@@ -475,7 +490,7 @@ try {
     const n = Number(mq.get('milestone'));
     if (Number.isInteger(n)) {
       /* View only — never overwrite saved progress S.i. */
-      viewI = Math.min(Math.max(n, 0), window.TRAIL_GENESIS.length);
+      viewI = Math.min(Math.max(n, 0), TRAIL.length);
     }
     if (mq.get('popup') === 'verse') window.__trailReturnPopup = 'verse';
     history.replaceState(null, '', location.pathname);
@@ -554,19 +569,26 @@ function chrome() {
     : (prof ? '👤 ' + prof.name : '👤 Add a name');
   $('#themeBtn').textContent = S.theme === 'dark' ? '☀ Light' : '🌙 Dark';
   document.body.className = S.theme === 'light' ? 'light' : '';
-  const total = window.TRAIL_GENESIS.length;
+  const total = TRAIL.length;
   $('#supplies').innerHTML =
     '<span class="pill">🍞 Food ' + S.food + '</span>' +
     '<span class="pill">💧 Water ' + S.water + '</span>' +
     '<span class="pill">✨ Wonder ' + S.wonder + '</span>' +
-    '<span class="pill">Milestone ' + Math.min(viewI + 1, total) + ' of ' + total + '</span>';
+    '<span class="pill">' + (TRAIL[Math.min(viewI, total - 1)] ? esc(TRAIL[Math.min(viewI, total - 1)].book) + ' · ' : '') +
+    'Milestone ' + Math.min(viewI + 1, total) + ' of ' + total + '</span>';
 }
 function dots() {
-  return '<div class="trail-dots" aria-label="Trail progress">' +
-    window.TRAIL_GENESIS.map((m, j) =>
-      '<span class="dot' + (S.done.includes(j) ? ' done' : '') + (j === viewI ? ' now' : '') +
-      '" title="' + esc(m.title) + '">' + (S.done.includes(j) ? '✓' : j + 1) + '</span>').join('') +
-    '</div>';
+  /* Dots show the current book's stops — 484 dots would bury the
+     screen. Era map carries whole-Bible progress. */
+  const cur = TRAIL[Math.min(viewI, TRAIL.length - 1)];
+  if (!cur) return '';
+  const [start, end] = bookRange(cur.book);
+  let html = '<div class="trail-dots" aria-label="' + esc(cur.book) + ' progress">';
+  for (let j = start; j <= end; j++) {
+    html += '<span class="dot' + (S.done.includes(j) ? ' done' : '') + (j === viewI ? ' now' : '') +
+      '" title="' + esc(TRAIL[j].title) + '">' + (S.done.includes(j) ? '✓' : (j - start + 1)) + '</span>';
+  }
+  return html + '</div>';
 }
 
 /* ---------- Seed popups ---------- */
@@ -681,9 +703,9 @@ function journalPopup(m) {
   /* Family journal: one shared page for the era (Genesis),
      dated entries, newest first. Saving a note dates it and
      keeps it on the family page; solo journals stay separate. */
-  const journalI = Math.min(viewI, window.TRAIL_GENESIS.length - 1);
+  const journalI = Math.min(viewI, TRAIL.length - 1);
   const entries = S.familyJournal.slice().reverse();
-  const p = openPopup('Family journal — Genesis',
+  const p = openPopup('Family journal — ' + m.book,
     '<p class="hint">Trail family journal prompt — our words, not Scripture.</p>' +
     '<p>Talk together: ' + esc(m.journal) + '</p>' +
     '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
@@ -691,9 +713,9 @@ function journalPopup(m) {
     voiceRowHTML('prompt', true) +
     whoAttributionHTML('Shared by', S.journalWho[journalI] || []) +
     '<div class="pill-row"><button class="pill primary" data-save-note>Save dated entry</button></div>' +
-    '<p class="hint">Saved on this device. Entries stay on the Genesis family page, dated, newest first.</p>' +
+    '<p class="hint">Saved on this device. Entries stay on the family journal page, dated, newest first.</p>' +
     (entries.length
-      ? '<p class="teach">Genesis family page</p>' + entries.map((e, j) =>
+      ? '<p class="teach">Family journal page</p>' + entries.map((e, j) =>
           '<button class="pill choice" data-family-entry="' + j + '">' +
           esc(e.date) + ' · ' + esc(e.title) +
           '<small>' + esc(e.ref) +
@@ -748,7 +770,7 @@ function journalPopup(m) {
    disappears on Save & continue. */
 function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }
 function reflectionPopup(m) {
-  const last4 = window.TRAIL_GENESIS.slice(viewI - 3, viewI + 1);
+  const last4 = TRAIL.slice(viewI - 3, viewI + 1);
   const gathered = !!S.reflectionGrace[viewI];
   const p = openPopup(isFamily() ? 'Shared reflection — remember together' : 'Reflection — remember the road',
     '<p class="hint">Trail reflection prompt — our words, not Scripture. ' +
@@ -793,19 +815,26 @@ function reflectionPopup(m) {
 }
 function eraStops(e) { return e.books.reduce((a, b) => a + b.count, 0); }
 function eraStatus(e) {
-  return e.books.some(b => b.status === 'playable') ? 'Playable now' : 'Upcoming';
+  return 'Playable now';
+}
+function bookProgress(book) {
+  const [start, end] = bookRange(book);
+  const done = S.done.filter(j => j >= start && j <= end).length;
+  const total = end - start + 1;
+  return done >= total ? 'complete ✓' : done + ' of ' + total + ' walked';
 }
 function mapPopup() {
   const total = window.TRAIL_MAP ? window.TRAIL_MAP.totalPlanned : 0;
   const p = openPopup('Era map — whole Bible',
-    '<p class="teach">66 books mapped · ' + total + ' planned milestones.</p>' +
-    '<p>Genesis is playable now — 16 milestones. Every other book is upcoming: ' +
-    'mapped with planned counts and anchor verses, built era by era after ' +
-    'assistant manager Leroy playtests the era before it.</p>' +
+    '<p class="teach">66 books · ' + total + ' milestones · all playable now.</p>' +
+    '<p>The whole Bible is loaded, era by era, Genesis to Revelation. ' +
+    'Tap an era, then a book, to walk from its first milestone — viewing ' +
+    'never overwrites saved progress. Assistant manager Leroy playtests ' +
+    'each era and his calls shape what gets tuned.</p>' +
     ERAS.map((e, j) =>
       '<button class="pill era" data-era="' + j + '">' + esc(e.name) +
       '<small>' + e.books.length + (e.books.length === 1 ? ' book' : ' books') +
-      ' · ' + eraStops(e) + ' planned milestones · ' + eraStatus(e) + '</small></button>').join('') +
+      ' · ' + eraStops(e) + ' milestones · ' + eraStatus(e) + '</small></button>').join('') +
     '<p class="hint">At the Jesus era a new heart unlocks, and the journey turns inward — formation, not just travel.</p>');
   if (!p) return;
   p.backdrop.querySelectorAll('[data-era]').forEach(btn => {
@@ -829,11 +858,11 @@ function eraPopup(e) {
       '<h2>' + esc(e.name) + '</h2>' +
       '<p>' + esc(e.note) + '</p>' +
       '<p class="teach">' + e.books.length + (e.books.length === 1 ? ' book' : ' books') +
-      ' · ' + eraStops(e) + ' planned milestones · ' + eraStatus(e) + '</p>' +
+      ' · ' + eraStops(e) + ' milestones · ' + eraStatus(e) + '</p>' +
       e.books.map((b, j) =>
         '<button class="pill era" data-book="' + j + '">' + esc(b.name) +
-        '<small>' + b.count + ' planned milestones · ' +
-        (b.status === 'playable' ? 'Playable now' : 'Upcoming') + '</small></button>').join('') +
+        '<small>' + b.count + ' milestones · ' +
+        bookProgress(b.name) + '</small></button>').join('') +
       '<div class="pill-row"><button class="pill primary" data-close-nested>Back to era map</button></div>';
     wireClose();
     section.querySelector('[data-close-nested]').addEventListener('click', p.close);
@@ -848,22 +877,22 @@ function eraPopup(e) {
     section.innerHTML =
       '<button class="close" aria-label="Close">✕</button>' +
       '<h2>' + esc(b.name) + '</h2>' +
-      '<p class="teach">' + b.count + ' planned milestones · ' +
-      (b.status === 'playable' ? 'Playable now' : 'Upcoming — mapped, not built yet') + '</p>' +
+      '<p class="teach">' + b.count + ' milestones · ' + bookProgress(b.name) + '</p>' +
       '<p>' + esc(b.note) + '</p>' +
-      '<p>Anchor verses this trail will be built around:<br>' +
+      '<p>Anchor verses on this book\'s trail:<br>' +
       b.anchors.map(a => '<span class="kw">' + esc(a) + '</span>').join(' ') + '</p>' +
-      (b.status === 'playable'
-        ? '<div class="pill-row"><button class="pill primary" data-play>▶ Walk Genesis</button></div>'
-        : '<p class="hint">Grace with setbacks — the journey always continues. ' +
-          'This book opens after its era is built and Leroy playtests the era before it. ' +
-          'Its anchor verses already open in Radar for Truth today.</p>' +
-          radarPill(b.anchors[1] || b.anchors[0])) +
+      '<div class="pill-row"><button class="pill primary" data-play>▶ Walk ' + esc(b.name) + '</button></div>' +
+      '<p class="hint">Walking a book moves your view to its first milestone — ' +
+      'saved progress is never overwritten.</p>' +
+      radarPill(b.anchors[1] || b.anchors[0]) +
       '<div class="pill-row"><button class="pill" data-back-era>← Back to ' + esc(e.name) + '</button></div>';
     wireClose();
     section.querySelector('[data-back-era]').addEventListener('click', showEra);
     const play = section.querySelector('[data-play]');
-    if (play) play.addEventListener('click', () => { closeTopPopup(); closeTopPopup(); render(); scrollTo(0, 0); });
+    if (play) play.addEventListener('click', () => {
+      viewI = BOOK_START[b.name] || 0;
+      closeTopPopup(); closeTopPopup(); render(); scrollTo(0, 0);
+    });
     const back = section.querySelector('[data-back-era]');
     if (back) back.focus();
   }
@@ -875,7 +904,7 @@ function eraPopup(e) {
    only on the checked (selected) name, after a plain confirm —
    other names and the family trail stay untouched. */
 function profilePopup() {
-  const total = window.TRAIL_GENESIS.length;
+  const total = TRAIL.length;
   const checked = activeProfile();
   const p = openPopup('Who is walking?',
     '<p>Each name keeps its own trail — progress, supplies, journal, and reflections. ' +
@@ -884,7 +913,7 @@ function profilePopup() {
       '<button class="pill choice" data-profile="' + esc(prof.id) + '">' +
       (prof.id === ROOT.activeProfile ? '✓ ' : '') + esc(prof.name) +
       '<small>Milestone ' + Math.min(prof.state.i + 1, total) + ' of ' + total +
-      (prof.state.i >= total ? ' · Genesis complete 🎉' : '') + '</small></button>').join('') +
+      (prof.state.i >= total ? ' · Whole Bible complete 🎉' : '') + '</small></button>').join('') +
     (checked
       ? '<p class="teach">Checked name: ' + esc(checked.name) + '</p>' +
         '<div class="pill-row">' +
@@ -963,13 +992,13 @@ function profilePopup() {
 function guidePopup() {
   const topics = [
     ['How to walk', 'Each milestone is a seed. Tap Story, Verse, Deep dive, and Journal pills — each breaks open, then closes back to the trail. Save & continue moves to the next milestone.'],
-    ['Reflection — the grace mechanic', 'After every 4 milestones (4, 8, 12, 16) a Reflection pill appears under Deep dive. It helps you remember what you learned: look back at the last four stops, talk or write a line if you want. Saving a reflection gathers grace — any supply below 3 refills to 3, once at that milestone. It is a gift, not a wage: skipping costs nothing, nothing is punished, and the pill disappears when you Save & continue.'],
+    ['Reflection — the grace mechanic', 'After every 4 milestones a Reflection pill appears under Deep dive. It helps you remember what you learned: look back at the last four stops, talk or write a line if you want. Saving a reflection gathers grace — any supply below 3 refills to 3, once at that milestone. It is a gift, not a wage: skipping costs nothing, nothing is punished, and the pill disappears when you Save & continue.'],
     ['Grace, no game over', 'Road setbacks are Trail game events, invented for the walk — not Bible events, and never a punishment for a choice or a claim that hardship came from sin. Every fourth milestone the road costs a little of each supply; if supplies run low, grace refills them. There is no game over — notice whose hand it is.'],
     ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Every deep-dive choice gathers +1 of its supply; none is wrong and none is punished, in supplies or in tone.'],
     ['Family depth', 'Family mode walks deeper together, solo unchanged. Talk together gives a kid question and a grown-up question at every milestone. Family roles — Reader, Verse finder, and Prayer — rotate turns every stop, with a lead role named at each milestone and a Rotate roles pill any time. Add family names with the Family names pill up top and the role turns assign by name, rotating every stop; names can also optionally sign who shared in Talk together, the shared reflection, and the family journal. One shared trail — family names never get separate progress, and removing a name only takes it out of future turns while past entries keep the name as written. Every 4 milestones the Reflection becomes a shared reflection: talk together, save one shared line, and grace refills low supplies once. The family journal is one shared, dated page for the era. Deep-dive choices are together choices: after picking, each person names why, and the family whys save with the milestone. All of it is Trail words, not Scripture.'],
     ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, journal prompts, reflection prompts, talk-together questions, family roles, and together-choice whys are Trail words about the verse, labeled as such.'],
     ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
-    ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
+    ['Whole-Bible map', 'All 66 books are loaded and playable: 10 eras, 484 milestones, Genesis to Revelation, one continuous trail. Tap Era map, then an era, then a book to walk from its first milestone — viewing never overwrites saved progress, and each book shows how many of its stops you have walked. Assistant manager Leroy playtests each era — what broke, confused, bored, and worked, plus one change — and his calls shape what gets tuned.'],
     ['Solo or family', 'Family mode is shared and needs no name — family names are optional, added with the Family names pill, and only assign role turns and optionally sign shared entries on the one shared trail, never separate progress — and it walks deeper: Talk together questions, rotating Reader/Verse finder/Prayer roles, shared reflection every 4, a dated family journal page for the era, and together deep-dive choices where each person names why. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. In that same popup, Reset this name or Delete this name acts only on the checked name after a plain confirm — other names and the family trail stay untouched. Switch modes any time with the mode pill.'],
     ['Speak & Listen', 'Listen pills read the story, verse, deep-dive choices, talk-together questions, and reflection prompt aloud with your browser or device voice. Speak pills dictate into journal, reflection, and together-why notes where the browser supports speech recognition. Honest privacy: the Trail records and stores no audio — only words you save stay on this device — but Speak is the browser’s speech service and may send your voice to the browser maker to turn it into text, and the browser may ask for microphone permission. The Trail adds no permission of its own beyond the browser. Where Speak or Listen is not available, the pill says so plainly and reading or typing works instead — typing always works.'],
     ['Your journal', 'Notes, solo names, and family names save on this device as you write. No account, no ads. The one exception to nothing leaving the phone is optional Speak dictation: the browser speech service may send your voice to the browser maker — typing always works instead.'],
@@ -991,6 +1020,18 @@ function guidePopup() {
     });
   });
 }
+function bookCompletePopup(prevBook, nextM, prevEra) {
+  const p = openPopup(prevBook + ' complete 🎉',
+    '<p class="teach">Grace with setbacks — the journey always continues.</p>' +
+    (prevEra ? '<p>Era complete: ' + esc(prevEra) + '. Next era: ' + esc(nextM.era) + '.</p>' : '') +
+    '<p>Next book: <span class="kw">' + esc(nextM.book) + '</span> — first stop ' +
+    esc(nextM.title) + ' · ' + esc(nextM.ref) + '.</p>' +
+    '<p class="hint">Assistant manager Leroy: playtest note for ' + esc(prevBook) +
+    ' — what broke, confused, bored, worked, one change.</p>' +
+    '<div class="pill-row"><button class="pill primary" data-keep-walking>Keep walking →</button></div>');
+  if (!p) return;
+  p.backdrop.querySelector('[data-keep-walking]').addEventListener('click', p.close);
+}
 function roadPopup(text) {
   const p = openPopup('On the road',
     '<p class="hint">Trail road event — a game setback, not a Bible event and not a punishment for any choice.</p>' +
@@ -1005,38 +1046,39 @@ function roadPopup(text) {
 /* ---------- Trail screen ---------- */
 function render() {
   chrome();
-  const total = window.TRAIL_GENESIS.length;
-  const m = window.TRAIL_GENESIS[viewI];
+  const total = TRAIL.length;
+  const m = TRAIL[viewI];
   if (!m) {
     $('#app').innerHTML =
-      '<section class="card"><h2>Genesis complete 🎉</h2>' +
-      '<p>Grace with setbacks — the journey always continues. Exodus &amp; Law is the next era on the whole-Bible map — 65 books mapped, upcoming era by era.</p>' +
+      '<section class="card"><h2>Whole Bible complete 🎉</h2>' +
+      '<p>Grace with setbacks — the journey always continues. Genesis to Revelation, ' +
+      '66 books, 484 milestones walked.</p>' +
       dots() +
       '<p>Assistant manager Leroy: playtest report goes to Dad — what broke, confused, bored, worked, one change.</p>' +
       '<div class="seed-grid">' +
-        '<button class="pill seed" id="againBtn">↺ Walk Genesis again<small>start at Creation</small></button>' +
+        '<button class="pill seed" id="againBtn">↺ Walk the Trail again<small>start at Creation</small></button>' +
         '<button class="pill seed" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
         (isFamily()
-          ? '<button class="pill seed" id="completeJournalBtn">◎ Family journal<small>Genesis page · dated entries</small></button>'
+          ? '<button class="pill seed" id="completeJournalBtn">◎ Family journal<small>dated entries</small></button>'
           : '') +
       '</div>' +
-      radarPill('Genesis 50:20', total) +
-      '<p class="hint">Keep reading where Genesis ends, in Radar for Truth — same exact BSB text.</p>' +
+      radarPill(TRAIL[total - 1].ref, total) +
+      '<p class="hint">Keep reading in Radar for Truth — same exact BSB text.</p>' +
       '</section>';
     $('#againBtn').addEventListener('click', () => {
-      /* The one intentional reset: Walk Genesis again. */
+      /* The one intentional reset: Walk the Trail again. */
       S.i = 0; viewI = 0; S.done = []; S.reflectionGrace = {};
       save(); render(); scrollTo(0, 0);
     });
     $('#completeMapBtn').addEventListener('click', mapPopup);
     const completeJournalBtn = $('#completeJournalBtn');
     if (completeJournalBtn) completeJournalBtn.addEventListener('click', () =>
-      journalPopup(window.TRAIL_GENESIS[total - 1]));
+      journalPopup(TRAIL[total - 1]));
     return;
   }
   $('#app').innerHTML =
     '<section class="card">' +
-      '<p class="ref">Milestone ' + (viewI + 1) + ' of ' + total + ' · ' + esc(m.ref) + '</p>' +
+      '<p class="ref">' + esc(m.era) + ' · ' + esc(m.book) + '<br>Milestone ' + (viewI + 1) + ' of ' + total + ' · ' + esc(m.ref) + '</p>' +
       '<h2>' + esc(m.title) + '</h2>' +
       dots() +
       '<div class="seed-grid">' +
@@ -1095,8 +1137,12 @@ function render() {
       }
       S.i = viewI + 1;
     }
+    const prevBook = m.book, prevEra = m.era;
     viewI++; save(); render(); scrollTo(0, 0);
-    if (road) roadPopup(road);
+    const nextM = TRAIL[viewI];
+    if (nextM && nextM.book !== prevBook) {
+      bookCompletePopup(prevBook, nextM, nextM.era !== prevEra ? prevEra : '');
+    } else if (road) roadPopup(road);
   });
 }
 
@@ -1200,8 +1246,8 @@ try {
       } catch (e) {}
     }
   }
-  if (wantVerse && window.TRAIL_GENESIS[viewI]) {
-    versePopup(window.TRAIL_GENESIS[viewI], true);
+  if (wantVerse && TRAIL[viewI]) {
+    versePopup(TRAIL[viewI], true);
   }
   sessionStorage.removeItem('trailReturnPopup');
   localStorage.removeItem('trailReturnPopup');

@@ -34,24 +34,57 @@ for (const m of g) {
 ok('deep-dive choices', choices === 48 && choiceShape,
   '48 choices, food/water/wonder each milestone, each +1, none punished');
 
-/* Exact BSB byte-check when a bundle path is given */
+/* All books loaded: Exodus–Revelation in books.js */
+eval(read('books.js'));
+const rest = globalThis.window.TRAIL_BOOKS || [];
+eval(read('map.js'));
+const mapEras = globalThis.window.TRAIL_MAP.eras;
+const all = g.map(m => Object.assign({book: 'Genesis'}, m)).concat(rest);
+ok('all books milestones', all.length === 484, all.length + ' milestones, 66 books');
+const perBook = {};
+for (const m of all) perBook[m.book] = (perBook[m.book] || 0) + 1;
+let countsOk = Object.keys(perBook).length === 66;
+for (const e of mapEras) for (const b of e.books)
+  if (perBook[b.name] !== b.count || b.status !== 'playable') countsOk = false;
+ok('per-book counts match map, all playable', countsOk,
+  mapEras.map(e => e.books.reduce((a, b) => a + b.count, 0)).join('+') + '=484');
+const allRefs = all.map(m => m.ref);
+ok('all refs unique single verses', new Set(allRefs).size === 484 &&
+  allRefs.every(r => /^.+ \d+:\d+$/.test(r)), allRefs[0] + ' → ' + allRefs[483]);
+let allChoices = 0, allShape = true;
+for (const m of all) {
+  allChoices += m.choices.length;
+  if (m.choices.map(c => c.supply).sort().join(',') !== 'food,water,wonder') allShape = false;
+  if (!m.title || !m.verse || !m.context || !m.journal || !m.book) allShape = false;
+  if (m.book !== 'Genesis' && (!m.talk || !m.talk.kid || !m.talk.grown)) allShape = false;
+}
+ok('all deep-dive choices', allChoices === 484 * 3 && allShape,
+  allChoices + ' choices, food/water/wonder each, none punished, talk kid+grownup each stop');
+
+/* Exact BSB byte-check when a bundle path is given: pass the Radar
+   genesis.js path; sibling book files byte-check all 484 verses. */
 const bundlePath = process.argv[2];
 if (bundlePath) {
   if (!existsSync(bundlePath)) { ok('BSB bundle found', false, bundlePath); }
   else {
-    globalThis.window.RADAR_BOOKS = {};
-    eval(readFileSync(bundlePath, 'utf8'));
-    const book = globalThis.window.RADAR_BOOKS.Genesis;
+    const booksDir = dirname(bundlePath);
+    const slug = b => b === 'Psalms' ? 'psalm' : b.toLowerCase().replace(/\s+/g, '-');
+    const cache = {};
     let exact = 0;
-    for (const m of g) {
-      const mm = m.ref.match(/Genesis (\d+):(\d+)/);
-      if (book.chapters[+mm[1] - 1][+mm[2] - 1] === m.verse) exact++;
+    for (const m of all) {
+      const mm = m.ref.match(/^(.+?) (\d+):(\d+)$/);
+      if (!cache[mm[1]]) {
+        globalThis.window.RADAR_BOOKS = {};
+        eval(readFileSync(join(booksDir, slug(mm[1]) + '.js'), 'utf8'));
+        cache[mm[1]] = globalThis.window.RADAR_BOOKS[mm[1]] || globalThis.window.RADAR_BOOKS.Psalm;
+      }
+      if (cache[mm[1]].chapters[+mm[2] - 1][+mm[3] - 1] === m.verse) exact++;
       else console.log('     mismatch ' + m.ref);
     }
-    ok('verses byte-exact vs BSB bundle', exact === 16, exact + '/16 whole verses, 0 truncated');
+    ok('verses byte-exact vs BSB bundle', exact === 484, exact + '/484 whole verses, 0 truncated');
   }
 } else {
-  console.log('info pass a Radar genesis.js path to byte-check verses against the BSB bundle');
+  console.log('info pass a Radar genesis.js path to byte-check all 484 verses against the BSB bundle');
 }
 
 /* Honesty label strings pinned in shipped copy */
@@ -68,7 +101,7 @@ const labels = [
   ['Radar jump condition', app, 'unless Radar is already downloaded on this device'],
   ['offline condition in meta', index, 'Works offline after first visit'],
   ['honesty section in README', readme, '## Honesty labels'],
-  ['sw caches data+map', sw, "'data.js','map.js'"],
+  ['sw caches data+books+map', sw, "'data.js','books.js','map.js'"],
   ['Radar link carries return road', app, "from: 'trail'"],
   ['Radar link carries milestone', app, "q.set('milestone'"],
   ['return restores milestone', app, "mq.has('milestone')"],
@@ -90,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache speak listen', sw, 'trail-v19-speak-listen'],
+  ['sw cache all books', sw, 'trail-v20-all-books'],
   ['reset only checked name', app, 'Reset or delete touches only the checked name'],
   ['delete only checked name confirm', app, 'Other names and the family trail stay untouched. This cannot be undone.'],
   ['per-name reset fresh state', app, 'prof.state = freshState()'],
@@ -102,7 +135,7 @@ const labels = [
   ['instant return scroll after render', app, 'if (window.__trailReturnScroll) scrollTo(0, window.__trailReturnScroll)'],
   ['popup state preserved on pagehide', app, "sessionStorage.setItem('trailReturnPopup'"],
   ['verse popup kind tracked', app, "{kind: 'verse', restored: !!restored}"],
-  ['verse popup reopened instantly on return', app, 'versePopup(window.TRAIL_GENESIS[viewI], true)'],
+  ['verse popup reopened instantly on return', app, 'versePopup(TRAIL[viewI], true)'],
   ['bfcache return unsticks opening feedback', app, 'delete a.dataset.opening'],
   ['opening feedback on Radar tap', app, "small.textContent = 'Opening Radar…'"],
   ['sw assets cache-first no fetch storm', sw, "if(hit && e.request.mode!=='navigate')return hit;"],
@@ -126,7 +159,7 @@ const labels = [
   ['family roles seed family only', app, 'id="rolesBtn">🧭 Family roles'],
   ['shared reflection family title', app, 'Shared reflection — remember together'],
   ['shared reflection save label', app, 'Save shared reflection'],
-  ['family journal dated page', app, 'Family journal — Genesis'],
+  ['family journal dated page', app, "'Family journal — ' + m.book"],
   ['family journal entries dated', app, 'S.familyJournal.push({date: today'],
   ['family journal boundary', app, 'Trail family journal prompt — our words, not Scripture'],
   ['together choice each names why', app, 'Together choice: each person names why.'],
@@ -173,6 +206,10 @@ const labels = [
   ['speak privacy in footer', index, 'optional Speak dictation may send your voice to the browser maker'],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
+ok('all books loaded copy', app.includes('66 books · ') && app.includes('all playable now'));
+ok('book complete celebration', app.includes('function bookCompletePopup'));
+ok('era map walk any book', app.includes('viewI = BOOK_START[b.name]'));
+ok('no upcoming claim', !/upcoming/i.test(app));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));
 
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');

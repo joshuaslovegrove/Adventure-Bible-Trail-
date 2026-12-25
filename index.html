@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adventure Bible Trail — Free BSB Bible Game</title>
+<meta name="description" content="Free Bible trail game: walk Genesis milestone by milestone, exact BSB verses, grace with setbacks, no game over. Solo or family. Works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🧭 Adventure Bible Trail</h1>
+  <p class="tag">Grace with setbacks. But the journey always continues.</p>
+  <div class="pill-row" role="group" aria-label="Game settings">
+    <button class="pill" id="modeBtn"></button>
+    <button class="pill" id="themeBtn"></button>
+    <button class="pill" id="mapBtn">🗺 Era map</button>
+  </div>
+  <div class="pill-row supplies" id="supplies" aria-live="polite"></div>
+</header>
+<main id="app"></main>
+<div class="top-dock" id="topDock" hidden>
+  <button class="pill" id="topBtn">↑ Top</button>
+</div>
+<div class="guide-dock">
+  <button class="pill guide-pill" id="guideBtn">Guide — how the Trail works</button>
+</div>
+<footer>
+  <p>Scripture: Berean Standard Bible (BSB), public domain, quoted exactly — the same BSB text as <a href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Radar for Truth</a>, Joshua's free Bible study app. Every Verse seed opens its exact reference there. Game design by Joshua Lovegrove; assistant manager &amp; playtester: Leroy. No account, no ads. Progress and journal stay on this device.</p>
+</footer>
+<div id="popupRoot"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

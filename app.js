@@ -1,0 +1,278 @@
+'use strict';
+/* Adventure Bible Trail — Radar pill system.
+   Centered seed pills break open into centered popups; choices
+   inside are pilled with at most one nested popup level. Popups
+   exist only to remove scrolling. Guide docks on an opaque band,
+   Top docks in flow — nothing floats over text. */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S;
+try { S = JSON.parse(localStorage.getItem('trail')); } catch (e) { S = null; }
+if (!S || typeof S !== 'object') S = {};
+S = Object.assign({i:0, food:3, water:3, wonder:3, mode:'family', theme:'dark', journal:{}, done:[]}, S);
+const save = () => { try { localStorage.setItem('trail', JSON.stringify(S)); } catch (e) {} };
+
+const ERAS = [
+  ['Genesis', 'Playable — 16 milestones'],
+  ['Exodus', 'Upcoming'],
+  ['Wilderness & Law', 'Upcoming'],
+  ['Promised Land', 'Upcoming'],
+  ['Judges & Kings', 'Upcoming'],
+  ['Prophets & Exile', 'Upcoming'],
+  ['Return', 'Upcoming'],
+  ['Jesus — a new heart unlocks', 'Upcoming'],
+  ['Church & Letters', 'Upcoming'],
+  ['Revelation — journey turns inward', 'Upcoming']
+];
+const SUPPLY = {food:'🍞 Food', water:'💧 Water', wonder:'✨ Wonder'};
+
+/* ---------- Connection: Radar for Truth ----------
+   Same exact BSB text. Every Verse seed opens the exact
+   reference in Radar, where any word can be tapped for its
+   Hebrew/Greek root. Radar deep link: ?book=&chapter=&verse=&mode=kid —
+   Kid mode for that visit, saved mode untouched. */
+const RADAR_URL = 'https://joshuaslovegrove.github.io/Radar-for-Truth/';
+function radarUrl(ref) {
+  const m = String(ref).match(/^(.+?)\s+(\d+):(\d+)$/);
+  if (!m) return RADAR_URL;
+  const q = new URLSearchParams({book: m[1], chapter: m[2], verse: m[3], mode: 'kid'});
+  return RADAR_URL + '?' + q.toString();
+}
+function radarPill(ref) {
+  return '<a class="pill primary radar-link" href="' + esc(radarUrl(ref)) +
+    '" target="_blank" rel="noopener">◎ Open in Radar — ' + esc(ref) +
+    '<small>opens in Kid mode · read the whole chapter</small></a>';
+}
+
+/* ---------- Popup system: seed level + one nested level ---------- */
+const stack = []; // [{backdrop, returnFocus}]
+function openPopup(title, bodyHTML, opts) {
+  opts = opts || {};
+  if (stack.length >= 2) return null; // one nested level max, no popup maze
+  const backdrop = document.createElement('div');
+  backdrop.className = 'popup-backdrop' + (stack.length ? ' nested' : '');
+  backdrop.innerHTML =
+    '<section class="popup" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+      '<button class="close" aria-label="Close">✕</button>' +
+      '<h2>' + esc(title) + '</h2>' + bodyHTML +
+    '</section>';
+  $('#popupRoot').appendChild(backdrop);
+  const entry = {backdrop, returnFocus: document.activeElement};
+  stack.push(entry);
+  const close = () => closePopup(entry);
+  backdrop.querySelector('.close').addEventListener('click', close);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
+  if (opts.onOpen) opts.onOpen(backdrop, close);
+  const first = backdrop.querySelector('[data-autofocus]') || backdrop.querySelector('.close');
+  if (first) first.focus();
+  return {backdrop, close};
+}
+function closePopup(entry) {
+  const idx = stack.indexOf(entry);
+  if (idx === -1) return;
+  stack.splice(idx).forEach(e => e.backdrop.remove());
+  if (entry.returnFocus && entry.returnFocus.focus) entry.returnFocus.focus();
+}
+function closeTopPopup() { if (stack.length) closePopup(stack[stack.length - 1]); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeTopPopup();
+  if (e.key === 'Tab' && stack.length) {
+    const top = stack[stack.length - 1].backdrop;
+    const items = [...top.querySelectorAll('button:not(:disabled), a[href], textarea, [tabindex]')]
+      .filter(el => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ---------- Chrome ---------- */
+function chrome() {
+  $('#modeBtn').textContent = S.mode === 'family' ? '👨‍👩‍👦 Family mode' : '🧍 Solo mode';
+  $('#themeBtn').textContent = S.theme === 'dark' ? '☀ Light' : '🌙 Dark';
+  document.body.className = S.theme === 'light' ? 'light' : '';
+  const total = window.TRAIL_GENESIS.length;
+  $('#supplies').innerHTML =
+    '<span class="pill">🍞 Food ' + S.food + '</span>' +
+    '<span class="pill">💧 Water ' + S.water + '</span>' +
+    '<span class="pill">✨ Wonder ' + S.wonder + '</span>' +
+    '<span class="pill">Milestone ' + Math.min(S.i + 1, total) + ' of ' + total + '</span>';
+}
+function dots() {
+  return '<div class="trail-dots" aria-label="Trail progress">' +
+    window.TRAIL_GENESIS.map((m, j) =>
+      '<span class="dot' + (S.done.includes(j) ? ' done' : '') + (j === S.i ? ' now' : '') +
+      '" title="' + esc(m.title) + '">' + (S.done.includes(j) ? '✓' : j + 1) + '</span>').join('') +
+    '</div>';
+}
+
+/* ---------- Seed popups ---------- */
+function storyPopup(m) {
+  openPopup('Story — ' + m.title,
+    '<p>' + esc(m.context) + '</p>' +
+    '<p>' + m.keywords.map(k => '<span class="kw">' + esc(k) + '</span>').join(' ') + '</p>' +
+    '<p class="hint">Keywords to watch for in the verse.</p>');
+}
+function versePopup(m) {
+  openPopup('Verse — ' + m.ref,
+    '<blockquote class="verse">“' + esc(m.verse) + '”<br>' +
+    '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
+    radarPill(m.ref) +
+    '<p class="hint">Berean Standard Bible, quoted exactly — the same BSB text ' +
+    'Radar for Truth reads. Radar opens this exact verse in its chapter; ' +
+    'tap any word there for its Hebrew root. Opens in a new tab; your trail place stays here.</p>');
+}
+function deepDivePopup(m) {
+  const p = openPopup('Deep dive — choose one',
+    '<p>None is wrong. Each choice gathers a supply.</p>' +
+    m.choices.map((c, j) =>
+      '<button class="pill choice" data-choice="' + j + '">' + esc(c.label) +
+      '<small>+1 ' + esc(c.supply) + '</small></button>').join(''));
+  if (!p) return;
+  p.backdrop.querySelectorAll('[data-choice]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const c = m.choices[Number(btn.dataset.choice)];
+      S[c.supply]++; save(); chrome();
+      /* Nested level: the teaching breaks open over the choices */
+      openPopup(SUPPLY[c.supply] + ' gathered',
+        '<p class="teach">✨ ' + esc(c.teach) + '</p>' +
+        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to choices</button></div>',
+        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
+    });
+  });
+}
+function journalPopup(m) {
+  const p = openPopup('Trail journal',
+    '<p>' + (S.mode === 'family' ? 'Talk together: ' : '') + esc(m.journal) + '</p>' +
+    '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
+    esc(S.journal[S.i] || '') + '</textarea>' +
+    '<div class="pill-row"><button class="pill primary" data-save-note>Save note</button></div>' +
+    '<p class="hint">Saved on this device as you write.</p>');
+  if (!p) return;
+  const note = p.backdrop.querySelector('#note');
+  note.addEventListener('input', () => { S.journal[S.i] = note.value; save(); });
+  p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
+    S.journal[S.i] = note.value; save(); p.close();
+  });
+}
+function mapPopup() {
+  const p = openPopup('Era map — whole Bible',
+    ERAS.map((e, j) =>
+      '<button class="pill era" data-era="' + j + '">' + esc(e[0]) +
+      '<small>' + esc(e[1]) + '</small></button>').join('') +
+    '<p class="hint">At the New Testament a new heart unlocks, and the journey turns inward — formation, not just travel.</p>');
+  if (!p) return;
+  p.backdrop.querySelectorAll('[data-era]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const e = ERAS[Number(btn.dataset.era)];
+      if (e[0] === 'Genesis') { p.close(); render(); scrollTo(0, 0); return; }
+      openPopup(e[0],
+        '<p class="teach">Upcoming on the trail.</p>' +
+        '<p>Grace with setbacks — the journey always continues. Genesis is playable now; ' +
+        'assistant manager Leroy helps decide what each era needs.</p>' +
+        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to era map</button></div>',
+        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
+    });
+  });
+}
+function guidePopup() {
+  const topics = [
+    ['How to walk', 'Each milestone is a seed. Tap Story, Verse, Deep dive, and Journal pills — each breaks open, then closes back to the trail. Save & continue moves to the next milestone.'],
+    ['Grace, no game over', 'Setbacks may cost a supply on the road, but there is no game over. If supplies run low, grace refills them — notice whose hand it is.'],
+    ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Deep-dive choices gather one supply each, and none of the choices is wrong.'],
+    ['Solo or family', 'Family mode turns journal prompts into talk-together questions. Solo mode keeps them as quiet reflection. Switch any time with the mode pill.'],
+    ['Your journal', 'Notes save on this device as you write. No account, no ads, nothing leaves the phone.'],
+    ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit — your saved Radar mode stays as it was — in a new tab, so your trail place and journal stay right here. Radar is free too: no account, no ads, works offline.']
+  ];
+  const p = openPopup('Guide — how the Trail works',
+    topics.map((t, j) => '<button class="pill choice" data-topic="' + j + '">' + esc(t[0]) + '</button>').join(''));
+  if (!p) return;
+  p.backdrop.querySelectorAll('[data-topic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = topics[Number(btn.dataset.topic)];
+      openPopup(t[0],
+        '<p class="teach">' + esc(t[1]) + '</p>' +
+        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to Guide</button></div>',
+        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
+    });
+  });
+}
+function roadPopup(text) {
+  openPopup('On the road',
+    '<p class="teach">' + esc(text) + '</p>' +
+    '<div class="pill-row"><button class="pill primary" data-close-road>Keep walking</button></div>',
+    {onOpen: (bd, close) => bd.querySelector('[data-close-road]').addEventListener('click', close)});
+}
+
+/* ---------- Trail screen ---------- */
+function render() {
+  chrome();
+  const total = window.TRAIL_GENESIS.length;
+  const m = window.TRAIL_GENESIS[S.i];
+  if (!m) {
+    $('#app').innerHTML =
+      '<section class="card"><h2>Genesis complete 🎉</h2>' +
+      '<p>Grace with setbacks — the journey always continues. Exodus is upcoming on the era map.</p>' +
+      dots() +
+      '<p>Assistant manager Leroy: playtest report goes to Dad — what broke, confused, bored, worked, one change.</p>' +
+      '<div class="seed-grid">' +
+        '<button class="pill seed" id="againBtn">↺ Walk Genesis again<small>start at Creation</small></button>' +
+        '<button class="pill seed" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
+      '</div>' +
+      radarPill('Genesis 50:20') +
+      '<p class="hint">Keep reading where Genesis ends, in Radar for Truth — same exact BSB text.</p>' +
+      '</section>';
+    $('#againBtn').addEventListener('click', () => { S.i = 0; save(); render(); scrollTo(0, 0); });
+    $('#completeMapBtn').addEventListener('click', mapPopup);
+    return;
+  }
+  $('#app').innerHTML =
+    '<section class="card">' +
+      '<p class="ref">Milestone ' + (S.i + 1) + ' of ' + total + ' · ' + esc(m.ref) + '</p>' +
+      '<h2>' + esc(m.title) + '</h2>' +
+      dots() +
+      '<div class="seed-grid">' +
+        '<button class="pill seed" id="storyBtn">▲ Story<small>what happened</small></button>' +
+        '<button class="pill seed" id="verseBtn">★ Verse<small>' + esc(m.ref) + ' · BSB</small></button>' +
+        '<button class="pill seed" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
+        '<button class="pill seed" id="journalBtn">◎ Journal<small>' +
+          (S.journal[S.i] ? 'note saved ✓' : 'write a line') + '</small></button>' +
+      '</div>' +
+      '<div class="pill-row">' +
+        '<button class="pill" id="backBtn"' + (S.i === 0 ? ' disabled' : '') + '>← Back</button>' +
+        '<button class="pill primary" id="nextBtn">Save &amp; continue →</button>' +
+      '</div>' +
+      '<p class="hint">Tap a seed to open it. Nothing dumps; open only what you need.</p>' +
+    '</section>';
+  $('#storyBtn').addEventListener('click', () => storyPopup(m));
+  $('#verseBtn').addEventListener('click', () => versePopup(m));
+  $('#diveBtn').addEventListener('click', () => deepDivePopup(m));
+  $('#journalBtn').addEventListener('click', () => journalPopup(m));
+  $('#backBtn').addEventListener('click', () => { S.i = Math.max(0, S.i - 1); save(); render(); scrollTo(0, 0); });
+  $('#nextBtn').addEventListener('click', () => {
+    if (!S.done.includes(S.i)) S.done.push(S.i);
+    let road = '';
+    if (S.i % 4 === 3) {
+      let refilled = false;
+      ['food', 'water', 'wonder'].forEach(k => { S[k]--; if (S[k] < 1) { S[k] = 3; refilled = true; } });
+      road = refilled
+        ? 'Supplies ran low on the road — and grace refilled them. Notice whose hand it is.'
+        : 'The road cost a little of each supply. Still walking — there is no game over.';
+    }
+    S.i++; save(); render(); scrollTo(0, 0);
+    if (road) roadPopup(road);
+  });
+}
+
+/* ---------- Header, Guide dock, Top dock ---------- */
+$('#modeBtn').addEventListener('click', () => { S.mode = S.mode === 'family' ? 'solo' : 'family'; save(); render(); });
+$('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); chrome(); });
+$('#mapBtn').addEventListener('click', mapPopup);
+$('#guideBtn').addEventListener('click', guidePopup);
+$('#topBtn').addEventListener('click', () => scrollTo({top: 0, behavior: 'smooth'}));
+addEventListener('scroll', () => { $('#topDock').hidden = scrollY <= 600; }, {passive: true});
+
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

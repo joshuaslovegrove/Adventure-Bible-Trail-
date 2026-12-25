@@ -19,6 +19,7 @@ function cleanState(raw) {
   if (!Array.isArray(s.done)) s.done = [];
   if (!s.reflections || typeof s.reflections !== 'object') s.reflections = {};
   if (!s.reflectionGrace || typeof s.reflectionGrace !== 'object') s.reflectionGrace = {};
+  s.returnFixRecovered = !!(raw && raw.returnFixRecovered === true);
   return s;
 }
 let ROOT;
@@ -55,11 +56,37 @@ function bindState() {
   S.mode = ROOT.mode;
   S.theme = ROOT.theme;
 }
+/* Progress recovery (Joshua, Dec 25, 2026 ~5:21 PM: return
+   reset him to milestone 1). The return parameter and the
+   Back button used to write straight into S.i, overwriting
+   saved progress. Completed dots survive that reset, so on
+   first load after this fix, progress is recovered from the
+   furthest completed milestone — once, per profile/family.
+   From here on S.i is progress only; viewI is what is on
+   screen, and viewing/returning never overwrites S.i. */
+let viewI = 0;
+function recoverProgress(st) {
+  if (st.returnFixRecovered) return false;
+  st.returnFixRecovered = true;
+  const done = (st.done || []).filter(Number.isInteger);
+  if (done.length) {
+    const furthest = Math.max.apply(null, done);
+    if (furthest >= st.i) {
+      st.i = Math.min(furthest + 1, window.TRAIL_GENESIS.length);
+      return true;
+    }
+  }
+  return false;
+}
 bindState();
 const save = () => {
   ROOT.mode = S.mode; ROOT.theme = S.theme;
   try { localStorage.setItem('trail', JSON.stringify(ROOT)); } catch (e) {}
 };
+let recoveredAny = recoverProgress(ROOT.family);
+ROOT.profiles.forEach(prof => { if (recoverProgress(prof.state)) recoveredAny = true; });
+viewI = S.i;
+if (recoveredAny) save();
 
 /* Whole-Bible map lives in map.js: 10 eras, 66 books, planned counts.
    Genesis is playable; every other book is upcoming, never claimed built. */
@@ -72,15 +99,23 @@ const SUPPLY = {food:'🍞 Food', water:'💧 Water', wonder:'✨ Wonder'};
    Hebrew/Greek root. Radar deep link: ?book=&chapter=&verse=&mode=kid —
    Kid mode for that visit, saved mode untouched. */
 const RADAR_URL = 'https://joshuaslovegrove.github.io/Radar-for-Truth/';
-function radarUrl(ref, milestone) {
+function radarUrl(ref, milestone, popup) {
   const m = String(ref).match(/^(.+?)\s+(\d+):(\d+)$/);
   if (!m) return RADAR_URL;
   const q = new URLSearchParams({book: m[1], chapter: m[2], verse: m[3], mode: 'kid', from: 'trail'});
   if (Number.isInteger(milestone)) q.set('milestone', String(milestone));
+  /* The popup kind rides in the URL itself, so the return road
+     does not depend on pagehide or sessionStorage surviving
+     the switch (Joshua, Dec 25, 2026 ~5:20 PM: Verse popup
+     still closed on return at milestone 1). */
+  if (popup) q.set('popup', popup);
   return RADAR_URL + '?' + q.toString();
 }
-function radarPill(ref, milestone) {
-  return '<a class="pill primary radar-link" href="' + esc(radarUrl(ref, milestone)) +
+function radarPill(ref, milestone, popup) {
+  return '<a class="pill primary radar-link" data-milestone="' +
+    (Number.isInteger(milestone) ? milestone : '') +
+    '" data-popup="' + esc(popup || '') +
+    '" href="' + esc(radarUrl(ref, milestone, popup)) +
     '">◎ Open in Radar — ' + esc(ref) +
     '<small>opens in Kid mode with focus guard · Back to Trail pill returns here</small></a>';
 }
@@ -92,9 +127,10 @@ try {
   if (mq.has('milestone')) {
     const n = Number(mq.get('milestone'));
     if (Number.isInteger(n)) {
-      S.i = Math.min(Math.max(n, 0), window.TRAIL_GENESIS.length);
-      save();
+      /* View only — never overwrite saved progress S.i. */
+      viewI = Math.min(Math.max(n, 0), window.TRAIL_GENESIS.length);
     }
+    if (mq.get('popup') === 'verse') window.__trailReturnPopup = 'verse';
     history.replaceState(null, '', location.pathname);
     /* Instant return: capture scroll now, apply it synchronously
        right after the first render below — no rAF jump, no hang
@@ -136,7 +172,13 @@ function closePopup(entry) {
   const idx = stack.indexOf(entry);
   if (idx === -1) return;
   stack.splice(idx).forEach(e => e.backdrop.remove());
-  if (!stack.length) openSeedKind = null;
+  if (!stack.length) {
+    openSeedKind = null;
+    try {
+      sessionStorage.removeItem('trailReturnPopup');
+      localStorage.removeItem('trailReturnPopup');
+    } catch (e) {}
+  }
   if (entry.returnFocus && entry.returnFocus.focus) entry.returnFocus.focus();
 }
 function closeTopPopup() { if (stack.length) closePopup(stack[stack.length - 1]); }
@@ -167,12 +209,12 @@ function chrome() {
     '<span class="pill">🍞 Food ' + S.food + '</span>' +
     '<span class="pill">💧 Water ' + S.water + '</span>' +
     '<span class="pill">✨ Wonder ' + S.wonder + '</span>' +
-    '<span class="pill">Milestone ' + Math.min(S.i + 1, total) + ' of ' + total + '</span>';
+    '<span class="pill">Milestone ' + Math.min(viewI + 1, total) + ' of ' + total + '</span>';
 }
 function dots() {
   return '<div class="trail-dots" aria-label="Trail progress">' +
     window.TRAIL_GENESIS.map((m, j) =>
-      '<span class="dot' + (S.done.includes(j) ? ' done' : '') + (j === S.i ? ' now' : '') +
+      '<span class="dot' + (S.done.includes(j) ? ' done' : '') + (j === viewI ? ' now' : '') +
       '" title="' + esc(m.title) + '">' + (S.done.includes(j) ? '✓' : j + 1) + '</span>').join('') +
     '</div>';
 }
@@ -190,7 +232,7 @@ function versePopup(m, restored) {
   openPopup('Verse — ' + m.ref,
     '<blockquote class="verse">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
-    radarPill(m.ref, S.i) +
+    radarPill(m.ref, viewI, 'verse') +
     '<p class="hint">Whole verse, Berean Standard Bible, quoted exactly — never part of a verse, ' +
     'never a range dressed as one verse. Same BSB text Radar for Truth reads; ' +
     'Radar opens this exact verse in its chapter, where any word can be tapped for its root. ' +
@@ -225,14 +267,14 @@ function journalPopup(m) {
     '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
     '<p>' + (S.mode === 'family' ? 'Talk together: ' : '') + esc(m.journal) + '</p>' +
     '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
-    esc(S.journal[S.i] || '') + '</textarea>' +
+    esc(S.journal[viewI] || '') + '</textarea>' +
     '<div class="pill-row"><button class="pill primary" data-save-note>Save note</button></div>' +
     '<p class="hint">Saved on this device as you write.</p>');
   if (!p) return;
   const note = p.backdrop.querySelector('#note');
-  note.addEventListener('input', () => { S.journal[S.i] = note.value; save(); });
+  note.addEventListener('input', () => { S.journal[viewI] = note.value; save(); });
   p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
-    S.journal[S.i] = note.value; save(); p.close();
+    S.journal[viewI] = note.value; save(); p.close();
   });
 }
 /* Reflection — the grace mechanic. After every 4 milestones
@@ -244,8 +286,8 @@ function journalPopup(m) {
    disappears on Save & continue. */
 function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }
 function reflectionPopup(m) {
-  const last4 = window.TRAIL_GENESIS.slice(S.i - 3, S.i + 1);
-  const gathered = !!S.reflectionGrace[S.i];
+  const last4 = window.TRAIL_GENESIS.slice(viewI - 3, viewI + 1);
+  const gathered = !!S.reflectionGrace[viewI];
   const p = openPopup('Reflection — remember the road',
     '<p class="hint">Trail reflection prompt — our words, not Scripture. ' +
     'The exact verses stand in the Verse seeds.</p>' +
@@ -254,7 +296,7 @@ function reflectionPopup(m) {
     '<p>' + (S.mode === 'family' ? 'Talk together: ' : '') +
     'What do you remember from these four stops? Which verse stayed with you, and why?</p>' +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
-    esc(S.reflections[S.i] || '') + '</textarea>' +
+    esc(S.reflections[viewI] || '') + '</textarea>' +
     '<div class="pill-row"><button class="pill primary" data-save-reflection>Save reflection</button></div>' +
     '<p class="hint">' + (gathered
       ? 'Grace already gathered here — supplies were refilled. Your note saves on this device as you write.'
@@ -262,12 +304,12 @@ function reflectionPopup(m) {
         'It is a gift, not a wage — skipping costs nothing, and the pill disappears when you Save &amp; continue.') + '</p>');
   if (!p) return;
   const note = p.backdrop.querySelector('#reflectionNote');
-  note.addEventListener('input', () => { S.reflections[S.i] = note.value; save(); });
+  note.addEventListener('input', () => { S.reflections[viewI] = note.value; save(); });
   p.backdrop.querySelector('[data-save-reflection]').addEventListener('click', () => {
-    S.reflections[S.i] = note.value;
-    if (!S.reflectionGrace[S.i]) {
+    S.reflections[viewI] = note.value;
+    if (!S.reflectionGrace[viewI]) {
       ['food', 'water', 'wonder'].forEach(k => { if (S[k] < 3) S[k] = 3; });
-      S.reflectionGrace[S.i] = true;
+      S.reflectionGrace[viewI] = true;
     }
     save(); chrome();
     const btn = document.querySelector('#reflectionBtn small');
@@ -375,7 +417,7 @@ function profilePopup() {
   const choose = id => {
     ROOT.activeProfile = id;
     ROOT.mode = 'solo';
-    bindState(); save(); p.close(); render(); scrollTo(0, 0);
+    bindState(); viewI = S.i; save(); p.close(); render(); scrollTo(0, 0);
   };
   p.backdrop.querySelectorAll('[data-profile]').forEach(btn => {
     btn.addEventListener('click', () => choose(btn.dataset.profile));
@@ -436,7 +478,7 @@ function roadPopup(text) {
 function render() {
   chrome();
   const total = window.TRAIL_GENESIS.length;
-  const m = window.TRAIL_GENESIS[S.i];
+  const m = window.TRAIL_GENESIS[viewI];
   if (!m) {
     $('#app').innerHTML =
       '<section class="card"><h2>Genesis complete 🎉</h2>' +
@@ -450,13 +492,17 @@ function render() {
       radarPill('Genesis 50:20', total) +
       '<p class="hint">Keep reading where Genesis ends, in Radar for Truth — same exact BSB text.</p>' +
       '</section>';
-    $('#againBtn').addEventListener('click', () => { S.i = 0; save(); render(); scrollTo(0, 0); });
+    $('#againBtn').addEventListener('click', () => {
+      /* The one intentional reset: Walk Genesis again. */
+      S.i = 0; viewI = 0; S.done = []; S.reflectionGrace = {};
+      save(); render(); scrollTo(0, 0);
+    });
     $('#completeMapBtn').addEventListener('click', mapPopup);
     return;
   }
   $('#app').innerHTML =
     '<section class="card">' +
-      '<p class="ref">Milestone ' + (S.i + 1) + ' of ' + total + ' · ' + esc(m.ref) + '</p>' +
+      '<p class="ref">Milestone ' + (viewI + 1) + ' of ' + total + ' · ' + esc(m.ref) + '</p>' +
       '<h2>' + esc(m.title) + '</h2>' +
       dots() +
       '<div class="seed-grid">' +
@@ -464,15 +510,15 @@ function render() {
         '<button class="pill seed" id="verseBtn">★ Verse<small>' + esc(m.ref) + ' · BSB</small></button>' +
         '<button class="pill seed" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
         '<button class="pill seed" id="journalBtn">◎ Journal<small>' +
-          (S.journal[S.i] ? 'note saved ✓' : 'write a line') + '</small></button>' +
-        (isReflectionMilestone(S.i)
+          (S.journal[viewI] ? 'note saved ✓' : 'write a line') + '</small></button>' +
+        (isReflectionMilestone(viewI)
           ? '<button class="pill seed" id="reflectionBtn">🌱 Reflection<small>' +
-            (S.reflectionGrace[S.i] ? 'remembered ✓ · grace gathered' : 'remember the last four · grace') +
+            (S.reflectionGrace[viewI] ? 'remembered ✓ · grace gathered' : 'remember the last four · grace') +
             '</small></button>'
           : '') +
       '</div>' +
       '<div class="pill-row">' +
-        '<button class="pill" id="backBtn"' + (S.i === 0 ? ' disabled' : '') + '>← Back</button>' +
+        '<button class="pill" id="backBtn"' + (viewI === 0 ? ' disabled' : '') + '>← Back</button>' +
         '<button class="pill primary" id="nextBtn">Save &amp; continue →</button>' +
       '</div>' +
       '<p class="hint">Tap a seed to open it. Nothing dumps; open only what you need.</p>' +
@@ -483,18 +529,27 @@ function render() {
   $('#journalBtn').addEventListener('click', () => journalPopup(m));
   const reflectionBtn = $('#reflectionBtn');
   if (reflectionBtn) reflectionBtn.addEventListener('click', () => reflectionPopup(m));
-  $('#backBtn').addEventListener('click', () => { S.i = Math.max(0, S.i - 1); save(); render(); scrollTo(0, 0); });
+  $('#backBtn').addEventListener('click', () => {
+    /* Viewing back never overwrites saved progress. */
+    viewI = Math.max(0, viewI - 1); render(); scrollTo(0, 0);
+  });
   $('#nextBtn').addEventListener('click', () => {
-    if (!S.done.includes(S.i)) S.done.push(S.i);
+    /* Progress advances only at or past the saved frontier.
+       Re-walking an earlier milestone just moves the view —
+       no road cost, no progress change. */
     let road = '';
-    if (S.i % 4 === 3) {
-      let refilled = false;
-      ['food', 'water', 'wonder'].forEach(k => { S[k]--; if (S[k] < 1) { S[k] = 3; refilled = true; } });
-      road = refilled
-        ? 'Supplies ran low on the road — and grace refilled them. Notice whose hand it is.'
-        : 'The road cost a little of each supply. Still walking — there is no game over.';
+    if (viewI >= S.i) {
+      if (!S.done.includes(viewI)) S.done.push(viewI);
+      if (viewI % 4 === 3) {
+        let refilled = false;
+        ['food', 'water', 'wonder'].forEach(k => { S[k]--; if (S[k] < 1) { S[k] = 3; refilled = true; } });
+        road = refilled
+          ? 'Supplies ran low on the road — and grace refilled them. Notice whose hand it is.'
+          : 'The road cost a little of each supply. Still walking — there is no game over.';
+      }
+      S.i = viewI + 1;
     }
-    S.i++; save(); render(); scrollTo(0, 0);
+    viewI++; save(); render(); scrollTo(0, 0);
     if (road) roadPopup(road);
   });
 }
@@ -507,7 +562,7 @@ $('#modeBtn').addEventListener('click', () => {
   } else {
     ROOT.mode = 'family';
   }
-  bindState(); save(); render(); scrollTo(0, 0);
+  bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
 });
 $('#profileBtn').addEventListener('click', profilePopup);
 $('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); chrome(); });
@@ -516,10 +571,33 @@ $('#guideBtn').addEventListener('click', guidePopup);
 $('#topBtn').addEventListener('click', () => scrollTo({top: 0, behavior: 'smooth'}));
 addEventListener('scroll', () => { $('#topDock').hidden = scrollY <= 600; }, {passive: true});
 
+function saveReturnPopup(milestone) {
+  const kind = openSeedKind;
+  try {
+    if (kind) {
+      const rec = JSON.stringify({kind, milestone, ts: Date.now()});
+      sessionStorage.setItem('trailReturnPopup', rec);
+      localStorage.setItem('trailReturnPopup', rec);
+    } else {
+      sessionStorage.removeItem('trailReturnPopup');
+      localStorage.removeItem('trailReturnPopup');
+    }
+  } catch (e) {}
+}
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a.radar-link');
   if (!a) return;
   try { sessionStorage.setItem('trailReturnScroll', String(scrollY)); } catch (err) {}
+  /* Save popup state at tap time, synchronously — pagehide
+     alone was not enough on Joshua's phone. The pill carries
+     its exact milestone (0-based; milestone 1 is index 0). */
+  const ms = Number(a.dataset.milestone);
+  if (a.dataset.popup && Number.isInteger(ms)) {
+    openSeedKind = a.dataset.popup;
+    saveReturnPopup(ms);
+  } else if (openSeedKind) {
+    saveReturnPopup(viewI);
+  }
   /* Instant feedback: the tap answers at once, even while the
      next app commits — no frozen Verse popup, no double tap. */
   if (a.dataset.opening) { e.preventDefault(); return; }
@@ -532,19 +610,18 @@ document.addEventListener('click', e => {
    Verse popup open returns to that same Verse popup, reopened
    instantly on landing — never a hang, then a closed popup. */
 addEventListener('pagehide', () => {
-  try {
-    sessionStorage.setItem('trailReturnScroll', String(scrollY));
-    if (openSeedKind) {
-      sessionStorage.setItem('trailReturnPopup',
-        JSON.stringify({kind: openSeedKind, milestone: S.i}));
-    } else {
-      sessionStorage.removeItem('trailReturnPopup');
-    }
-  } catch (e) {}
+  try { sessionStorage.setItem('trailReturnScroll', String(scrollY)); } catch (e) {}
+  saveReturnPopup(viewI);
+});
+addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveReturnPopup(viewI);
 });
 addEventListener('pageshow', e => {
   if (!e.persisted) return;
-  try { sessionStorage.removeItem('trailReturnPopup'); } catch (err) {}
+  try {
+    sessionStorage.removeItem('trailReturnPopup');
+    localStorage.removeItem('trailReturnPopup');
+  } catch (err) {}
   /* bfcache return: popup is still standing as left. Just
      unstick the Opening feedback so the pill is live again. */
   document.querySelectorAll('a.radar-link[data-opening]').forEach(a => {
@@ -557,16 +634,30 @@ addEventListener('pageshow', e => {
 });
 render();
 if (window.__trailReturnScroll) scrollTo(0, window.__trailReturnScroll);
-/* Fresh return load (?milestone=N from Radar's Back pill):
-   reopen the Verse popup synchronously, before first paint
-   settles — same milestone, same popup, no hang. */
+/* Fresh return load (?milestone=N&popup=verse from Radar's
+   Back pill): reopen the Verse popup synchronously, before
+   first paint settles — same milestone, same popup, no hang.
+   The URL popup flag is the primary road; session/local
+   storage (saved at tap time, recent only) is the fallback
+   for older links. Milestone 0 is a true milestone. */
 try {
-  const savedPopup = JSON.parse(sessionStorage.getItem('trailReturnPopup') || 'null');
-  if (savedPopup && savedPopup.kind === 'verse' &&
-      savedPopup.milestone === S.i && window.TRAIL_GENESIS[S.i]) {
-    versePopup(window.TRAIL_GENESIS[S.i], true);
+  let wantVerse = window.__trailReturnPopup === 'verse';
+  if (!wantVerse) {
+    for (const store of [sessionStorage, localStorage]) {
+      try {
+        const rec = JSON.parse(store.getItem('trailReturnPopup') || 'null');
+        if (rec && rec.kind === 'verse' && rec.milestone === viewI &&
+            (!rec.ts || Date.now() - rec.ts < 2 * 60 * 60 * 1000)) {
+          wantVerse = true; break;
+        }
+      } catch (e) {}
+    }
+  }
+  if (wantVerse && window.TRAIL_GENESIS[viewI]) {
+    versePopup(window.TRAIL_GENESIS[viewI], true);
   }
   sessionStorage.removeItem('trailReturnPopup');
+  localStorage.removeItem('trailReturnPopup');
 } catch (e) {}
 /* Warm Radar's shell only when idle, so the prefetch never
    competes with this page's own return landing. */

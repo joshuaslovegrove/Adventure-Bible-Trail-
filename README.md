@@ -5,7 +5,7 @@ Free Bible trail game — walk the Bible era by era, Oregon Trail style.
 
 Play: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/
 
-All 66 books are playable: 484 milestones Genesis to Revelation, one continuous trail, exact Berean Standard Bible (BSB) verse at every stop, context and keywords first, deep dive with 3 choices (none wrong — food, water, or wonder), trail journal saved on your device. After every 4 milestones a **Reflection** pill appears under Deep dive — the grace mechanic: look back at the last four stops, talk or write what you remember, and saving gathers grace (supplies below 3 refill to 3, once per reflection milestone). Skipping costs nothing; the pill disappears on Save & continue. Solo or family mode — solo walkers each put in their own name (add and switch names from the name pill; every kid keeps separate progress, supplies, journal, and reflections on this device; reset or delete acts only on the checked name after a plain confirm, leaving other names and the family trail untouched), while family mode is shared, needs no name (family names are optional: add and remove names from the Family names pill; they take turns in the roles by name and can optionally sign who shared in talk, reflection, and journal entries — one shared trail, never separate progress), and walks deeper together: a **Talk together** seed with a kid question and a grown-up question at every milestone, rotating **Family roles** (Reader · Verse finder · Prayer, turns rotate every stop with a lead role named, assigned by family name when names are added), a **shared reflection** every 4 milestones with the same grace refill, a dated **family journal** page for the era, and **together deep-dive choices** where each person names why. Solo mode is unchanged by all five. **Speak & Listen** where appropriate, family and solo: Listen pills read the story, verse, deep-dive choices and teaching, talk-together questions, roles, journal and reflection prompts, family journal entries, Guide topics, and road events aloud with the browser/device voice; Speak pills dictate into journal, reflection, and together-why notes where the browser supports speech recognition. Honest voice privacy: the Trail records and stores no audio — only saved words stay on the device — but Speak is the browser's speech service and may send your voice to the browser maker, and the browser may ask for microphone permission; the Trail PWA adds no permission of its own beyond the browser. Unsupported browsers get a plain note on the pill, and reading/typing always works. Large print, dark/light, works offline after your first visit, no account, no ads.
+All 66 books are playable: 484 milestones Genesis to Revelation, one continuous trail, exact Berean Standard Bible (BSB) verse at every stop, context and keywords first, deep dive with 3 choices (none wrong — food, water, or wonder in the Old Testament; faith, hope, or love in New Heart mode), trail journal saved on your device. After every 4 milestones a **Reflection** pill appears under Deep dive — the grace mechanic: look back at the last four stops, talk or write what you remember, and saving gathers grace (supplies below 3 refill to 3, once per reflection milestone). Skipping costs nothing; the pill disappears on Save & continue. Solo or family mode — solo walkers each put in their own name (add and switch names from the name pill; every kid keeps separate progress, supplies, journal, and reflections on this device; reset or delete acts only on the checked name after a plain confirm, leaving other names and the family trail untouched), while family mode is shared, needs no name (family names are optional: add and remove names from the Family names pill; they take turns in the roles by name and can optionally sign who shared in talk, reflection, and journal entries — one shared trail, never separate progress), and walks deeper together: a **Talk together** seed with a kid question and a grown-up question at every milestone, rotating **Family roles** (Reader · Verse finder · Prayer, turns rotate every stop with a lead role named, assigned by family name when names are added), a **shared reflection** every 4 milestones with the same grace refill, a dated **family journal** page for the era, and **together deep-dive choices** where each person names why. Solo mode is unchanged by all five. **Speak & Listen** where appropriate, family and solo: Listen pills read the story, verse, deep-dive choices and teaching, talk-together questions, roles, journal and reflection prompts, family journal entries, Guide topics, and road events aloud with the browser/device voice; Speak pills dictate into journal, reflection, and together-why notes where the browser supports speech recognition. Honest voice privacy: the Trail records and stores no audio — only saved words stay on the device — but Speak is the browser's speech service and may send your voice to the browser maker, and the browser may ask for microphone permission; the Trail PWA adds no permission of its own beyond the browser. Unsupported browsers get a plain note on the pill, and reading/typing always works. Large print, dark/light, works offline after your first visit, no account, no ads.
 
 Same pill system as Radar for Truth: centered seed pills (Story · Verse · Deep dive · Journal) break open into centered popups, choices inside are pilled with one nested level, and popups exist only to remove scrolling. Guide docks on an opaque band and Top docks in flow — nothing floats over text.
 
@@ -21,8 +21,26 @@ programmatically from the Radar BSB bundle and machine-checked byte-for-byte
 open into book pills (one nested level), each book shows walked progress and a
 Walk pill to its first milestone — viewing never overwrites saved progress.
 Assistant manager Leroy playtests each era (broke / confused / bored / worked /
-one change) and his calls shape tuning. At the Jesus era a new heart unlocks
-and the journey turns inward through Revelation.
+one change) and his calls shape tuning.
+
+## New Heart mode — New Testament
+
+**New Heart mode** is built in for the New Testament, Matthew through
+Revelation (175 milestones). The journey turns inward through Jesus,
+Church & Letters, and Revelation: every stop carries a **❤️ New Heart**
+seed with an inward prompt (solo quiet line, or family kid + grown-up
+talk with optional signing), supplies shift from Food/Water/Wonder to
+**🕊 Faith · 🌅 Hope · ❤️ Love**, deep-dive choices gather +1 of the
+shifted supply (none wrong, none punished), road costs and reflection
+grace work the same on the shifted supplies, and reflection every 4 asks
+what is changing inside. Jeremiah 31:33 and Ezekiel 36:26 stand inside
+the New Heart seed as Old Testament preview anchors — exact BSB verses
+quoted whole from the Trail's own milestones, with Open in Radar pills.
+Progress is compatible: solo names, the shared family trail, journals,
+reflections, and done dots carry straight across the boundary, existing
+travelers start Faith/Hope/Love at 3, and walking back to an Old
+Testament stop shows Food/Water/Wonder again. New Heart prompts are
+Trail words, not Scripture.
 
 Design: Joshua Lovegrove. Assistant manager & playtester: Leroy.
 
@@ -31,7 +49,7 @@ Design: Joshua Lovegrove. Assistant manager & playtester: Leroy.
 Only the Verse seed is Scripture: the **whole verse**, BSB, quoted exactly —
 never part of a verse, never a range dressed as one verse (all 484 verses machine-checked byte-for-byte against the BSB bundle; see
 `node verify.mjs`). Story summaries, deep-dive teachings, road setbacks, and
-journal prompts, reflection prompts, talk-together questions, family roles, and together-choice whys are Trail words about the verse, labeled in-game. Deep-dive
+journal prompts, reflection prompts, talk-together questions, New Heart prompts, family roles, and together-choice whys are Trail words about the verse, labeled in-game. Deep-dive
 choices are none-wrong and none-punished: each gathers +1 supply, and road
 costs come with distance (every fourth milestone), never from a choice.
 Road setbacks are invented game events, labeled as such — not Bible events,

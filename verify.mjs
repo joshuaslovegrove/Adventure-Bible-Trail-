@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache all books', sw, 'trail-v20-all-books'],
+  ['sw cache new heart', sw, 'trail-v21-new-heart'],
   ['reset only checked name', app, 'Reset or delete touches only the checked name'],
   ['delete only checked name confirm', app, 'Other names and the family trail stay untouched. This cannot be undone.'],
   ['per-name reset fresh state', app, 'prof.state = freshState()'],
@@ -210,6 +210,35 @@ ok('all books loaded copy', app.includes('66 books · ') && app.includes('all pl
 ok('book complete celebration', app.includes('function bookCompletePopup'));
 ok('era map walk any book', app.includes('viewI = BOOK_START[b.name]'));
 ok('no upcoming claim', !/upcoming/i.test(app));
+const newHeartLabels = [
+  ['trail genesis global wired', app, 'window.TRAIL_GENESIS || []'],
+  ['new heart NT start Matthew', app, 'const NT_START = BOOK_START.Matthew'],
+  ['new heart supply shift map', app, "const NEW_HEART_SUPPLY = {food:'faith', water:'hope', wonder:'love'}"],
+  ['new heart state counters', app, 'faith:3, hope:3, love:3'],
+  ['new heart notes state', app, 'newHeart:{}, newHeartWho:{}'],
+  ['new heart seed every NT stop', app, 'id="newHeartBtn">❤️ New Heart'],
+  ['new heart prompt boundary', app, 'New Heart prompt — Trail words, not Scripture'],
+  ['new heart phases Jesus Church Revelation', app, 'Church & Letters — the new-heart life together'],
+  ['new heart preview anchors', app, "['Jeremiah 31:33', 'Ezekiel 36:26']"],
+  ['preview anchors exact from trail', app, 'function previewAnchor(ref) { return TRAIL.find'],
+  ['preview anchor scripture label', app, 'Exact BSB verse from the Trail’s'],
+  ['new heart family talk inward', app, 'New Heart family talk — Trail questions'],
+  ['new heart reflection inward', app, 'What is changing inside you across these four stops?'],
+  ['new heart reflection grace shifted supplies', app, 'supplyKeys(viewI).forEach(k => { if (S[k] < 3)'],
+  ['new heart road cost shifted supplies', app, 'supplyKeys(viewI).forEach(k => { S[k]--;'],
+  ['new heart chrome supplies', app, '🕊 Faith '],
+  ['new heart unlock at Matthew', app, '❤️ New Heart mode unlocks'],
+  ['new heart guide topic', app, "['New Heart mode',"],
+  ['new heart in README', readme, '## New Heart mode — New Testament'],
+  ['new heart progress compatible README', readme, 'Progress is compatible'],
+];
+for (const [name, src, needle] of newHeartLabels) ok(name, src.includes(needle));
+/* New Heart coverage: Matthew..Revelation = 175 stops, anchors exist */
+const ntStart = all.findIndex(m => m.book === 'Matthew');
+ok('new heart covers NT 175 milestones', ntStart === 309 && all.length - ntStart === 175,
+  'Matthew at milestone ' + (ntStart + 1) + ', ' + (all.length - ntStart) + ' NT stops');
+ok('preview anchors are trail milestones', ['Jeremiah 31:33', 'Ezekiel 36:26']
+  .every(r => all.some(m => m.ref === r && m.verse.length > 20)));
 ok('no bare works-offline claim', !/works offline(?!\s+after)/.test(app + index + readme));
 
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');

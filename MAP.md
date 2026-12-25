@@ -140,7 +140,7 @@ God speaks, warns, comforts — and promises a new heart.
 
 ## Jesus — a new heart unlocks — 4 books, 51 milestones
 
-The King arrives. The journey turns from travel to transformation.
+The King arrives. New Heart mode begins: the journey turns from travel to transformation, supplies shift to Faith/Hope/Love.
 
 | Book | Milestones | Anchors (opening · hinge · closing) | Trail note | Status |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ The King arrives. The journey turns from travel to transformation.
 
 ## Church & Letters — 22 books, 112 milestones
 
-The Spirit sends the church; letters teach the new-heart life.
+The Spirit sends the church; letters teach the new-heart life. New Heart mode continues — inward prompts, Faith/Hope/Love supplies.
 
 | Book | Milestones | Anchors (opening · hinge · closing) | Trail note | Status |
 |---|---|---|---|---|
@@ -180,7 +180,7 @@ The Spirit sends the church; letters teach the new-heart life.
 
 ## Revelation — journey turns inward — 1 book, 12 milestones
 
-The Lamb wins. The trail ends where the city comes down.
+The Lamb wins. New Heart mode holds to the end — hope holds the heart where the city comes down.
 
 | Book | Milestones | Anchors (opening · hinge · closing) | Trail note | Status |
 |---|---|---|---|---|

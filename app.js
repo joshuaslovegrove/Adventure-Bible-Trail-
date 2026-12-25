@@ -24,17 +24,32 @@ const SUPPLY = {food:'🍞 Food', water:'💧 Water', wonder:'✨ Wonder'};
    Hebrew/Greek root. Radar deep link: ?book=&chapter=&verse=&mode=kid —
    Kid mode for that visit, saved mode untouched. */
 const RADAR_URL = 'https://joshuaslovegrove.github.io/Radar-for-Truth/';
-function radarUrl(ref) {
+function radarUrl(ref, milestone) {
   const m = String(ref).match(/^(.+?)\s+(\d+):(\d+)$/);
   if (!m) return RADAR_URL;
-  const q = new URLSearchParams({book: m[1], chapter: m[2], verse: m[3], mode: 'kid'});
+  const q = new URLSearchParams({book: m[1], chapter: m[2], verse: m[3], mode: 'kid', from: 'trail'});
+  if (Number.isInteger(milestone)) q.set('milestone', String(milestone));
   return RADAR_URL + '?' + q.toString();
 }
-function radarPill(ref) {
-  return '<a class="pill primary radar-link" href="' + esc(radarUrl(ref)) +
-    '" target="_blank" rel="noopener">◎ Open in Radar — ' + esc(ref) +
-    '<small>opens in Kid mode · read the whole chapter</small></a>';
+function radarPill(ref, milestone) {
+  return '<a class="pill primary radar-link" href="' + esc(radarUrl(ref, milestone)) +
+    '">◎ Open in Radar — ' + esc(ref) +
+    '<small>opens in Kid mode · Back to Trail pill returns here</small></a>';
 }
+/* Return road: Radar's Back to Trail pill lands here with
+   ?milestone=N — restore that exact milestone (16 = Genesis
+   complete), then clean the URL so refresh stays put. */
+try {
+  const mq = new URLSearchParams(location.search);
+  if (mq.has('milestone')) {
+    const n = Number(mq.get('milestone'));
+    if (Number.isInteger(n)) {
+      S.i = Math.min(Math.max(n, 0), window.TRAIL_GENESIS.length);
+      save();
+    }
+    history.replaceState(null, '', location.pathname);
+  }
+} catch (e) {}
 
 /* ---------- Popup system: seed level + one nested level ---------- */
 const stack = []; // [{backdrop, returnFocus}]
@@ -112,11 +127,12 @@ function versePopup(m) {
   openPopup('Verse — ' + m.ref,
     '<blockquote class="verse">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
-    radarPill(m.ref) +
+    radarPill(m.ref, S.i) +
     '<p class="hint">Whole verse, Berean Standard Bible, quoted exactly — never part of a verse, ' +
     'never a range dressed as one verse. Same BSB text Radar for Truth reads; ' +
     'Radar opens this exact verse in its chapter, where any word can be tapped for its root. ' +
-    'Opens in a new tab; your trail place stays here. The Radar jump needs a connection ' +
+    'Radar carries a Back to Adventure Trail pill that returns to this exact milestone; ' +
+    'your trail place and journal are saved here. The Radar jump needs a connection ' +
     'unless Radar is already downloaded on this device — the Trail itself works offline after your first visit.</p>');
 }
 function deepDivePopup(m) {
@@ -243,7 +259,7 @@ function guidePopup() {
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
     ['Solo or family', 'Family mode turns journal prompts into talk-together questions. Solo mode keeps them as quiet reflection. Switch any time with the mode pill.'],
     ['Your journal', 'Notes save on this device as you write. No account, no ads, nothing leaves the phone.'],
-    ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit — your saved Radar mode stays as it was — in a new tab, so your trail place and journal stay right here. Radar is free too: no account, no ads, works offline after its first visit or download.']
+    ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit — your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];
   const p = openPopup('Guide — how the Trail works',
     topics.map((t, j) => '<button class="pill choice" data-topic="' + j + '">' + esc(t[0]) + '</button>').join(''));
@@ -281,7 +297,7 @@ function render() {
         '<button class="pill seed" id="againBtn">↺ Walk Genesis again<small>start at Creation</small></button>' +
         '<button class="pill seed" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
       '</div>' +
-      radarPill('Genesis 50:20') +
+      radarPill('Genesis 50:20', total) +
       '<p class="hint">Keep reading where Genesis ends, in Radar for Truth — same exact BSB text.</p>' +
       '</section>';
     $('#againBtn').addEventListener('click', () => { S.i = 0; save(); render(); scrollTo(0, 0); });

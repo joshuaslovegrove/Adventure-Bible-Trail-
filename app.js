@@ -11,7 +11,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
    journal, and reflections on this device. Family mode is shared
    and needs no name. Names never leave the device — no account. */
 function freshState() {
-  return {i:0, food:3, water:3, wonder:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, returnFixRecovered:true};
+  return {i:0, food:3, water:3, wonder:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, returnFixRecovered:true};
 }
 function cleanState(raw) {
   const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
@@ -19,6 +19,9 @@ function cleanState(raw) {
   if (!Array.isArray(s.done)) s.done = [];
   if (!s.reflections || typeof s.reflections !== 'object') s.reflections = {};
   if (!s.reflectionGrace || typeof s.reflectionGrace !== 'object') s.reflectionGrace = {};
+  if (!Array.isArray(s.familyJournal)) s.familyJournal = [];
+  if (!s.togetherWhy || typeof s.togetherWhy !== 'object') s.togetherWhy = {};
+  if (!Number.isInteger(s.familyRoleOffset)) s.familyRoleOffset = 0;
   s.returnFixRecovered = !!(raw && raw.returnFixRecovered === true);
   return s;
 }
@@ -92,6 +95,67 @@ if (recoveredAny) save();
    Genesis is playable; every other book is upcoming, never claimed built. */
 const ERAS = (window.TRAIL_MAP && window.TRAIL_MAP.eras) || [];
 const SUPPLY = {food:'🍞 Food', water:'💧 Water', wonder:'✨ Wonder'};
+
+/* ---------- Family depth (Joshua, Dec 25, 2026 ~5:38 PM) ----------
+   Family mode only; solo walkers see none of this. Five pieces:
+   Talk together (kid + grown-up question each milestone),
+   rotating roles (Reader · Verse finder · Prayer), shared
+   reflection every 4 with grace, a dated family journal page
+   for the era, and together deep-dive choices where each
+   person names why. Every prompt here is Trail words, not
+   Scripture — only the Verse seed is Scripture. */
+const FAMILY_TALK = [
+  {kid:'What is one thing God made that makes you say wow?', grown:'Where do you need to remember life starts with a Maker, not an accident?'},
+  {kid:'When something goes wrong, who helps you hope again?', grown:'Where has God spoken a promise inside a hard season for this family?'},
+  {kid:'How can we look out for each other this week?', grown:'Where is jealousy or anger asking for a pause before it chooses for us?'},
+  {kid:'What can our family build or prepare together?', grown:'What obedient step is God asking before we see any rain?'},
+  {kid:'When do we want everyone to notice us?', grown:'Where are we tempted to make our own name instead of receiving one?'},
+  {kid:'If God said go, what would you pack first?', grown:'What might God be asking this family to leave, start, or trust Him with?'},
+  {kid:'What promise of God can we say out loud together?', grown:'What do we need to simply believe instead of trying to earn?'},
+  {kid:'When has God provided something our family needed?', grown:'What place in our story should we name The LORD Will Provide?'},
+  {kid:'Where do you like hearing God is with you?', grown:'Where do we need to hear “I am with you” as a family right now?'},
+  {kid:'What dream do you carry in your heart?', grown:'What dream in this family needs humility, timing, and patience?'},
+  {kid:'What helps you keep going on a hard day?', grown:'How do we hold the dream and each other in a pit season?'},
+  {kid:'Where can you be kind where nobody claps?', grown:'Where can this family be faithful unseen, without applause?'},
+  {kid:'When is it hard to say I cannot do it alone?', grown:'Where do we need to say God will, instead of I can?'},
+  {kid:'When is telling the truth hard, and why does it help?', grown:'What truth is conscience asking this family to face and listen to?'},
+  {kid:'Who can we forgive or thank together?', grown:'Where has God sent us ahead to save, serve, or bless others?'},
+  {kid:'What hard thing might God be turning for good?', grown:'Looking back over Genesis, where do we see God intended it for good?'}
+];
+const FAMILY_ROLES = [
+  {name:'📖 Reader', duty:'Reads the Story and Verse out loud for everyone.'},
+  {name:'🔎 Verse finder', duty:'Opens the Verse seed and finds the keywords in the verse.'},
+  {name:'🙏 Prayer', duty:'Leads a short prayer for the family at this stop.'}
+];
+function isFamily() { return S.mode === 'family'; }
+function familyLeadRole() {
+  return FAMILY_ROLES[((viewI + S.familyRoleOffset) % 3 + 3) % 3];
+}
+function talkPopup(m) {
+  const t = FAMILY_TALK[viewI] || FAMILY_TALK[0];
+  openPopup('Talk together — ' + m.title,
+    '<p class="hint">Trail talk-together questions — our words, not Scripture. ' +
+    'The exact verse stands in the Verse seed.</p>' +
+    '<p class="teach">🧒 For kids: ' + esc(t.kid) + '</p>' +
+    '<p class="teach">🧑 For grown-ups: ' + esc(t.grown) + '</p>' +
+    '<p>Take turns answering. Nobody has to answer fast, and there is no wrong answer — listening is part of the walk.</p>');
+}
+function rolesPopup(m) {
+  const lead = familyLeadRole();
+  const p = openPopup('Family roles — ' + m.title,
+    '<p class="hint">Trail family roles — our words, not Scripture.</p>' +
+    '<p class="teach">Lead role at this stop: ' + esc(lead.name) + '</p>' +
+    FAMILY_ROLES.map(r =>
+      '<p><span class="kw">' + esc(r.name) + (r === lead ? ' · leads here' : '') + '</span><br>' +
+      esc(r.duty) + '</p>').join('') +
+    '<p>Pass the roles around the circle at the next milestone — turns rotate every stop, so everyone reads, finds, and prays along the road.</p>' +
+    '<div class="pill-row"><button class="pill" data-rotate-roles>↻ Rotate roles now</button></div>');
+  if (!p) return;
+  p.backdrop.querySelector('[data-rotate-roles]').addEventListener('click', () => {
+    S.familyRoleOffset = (S.familyRoleOffset + 1) % 3;
+    save(); p.close(); rolesPopup(m);
+  });
+}
 
 /* ---------- Connection: Radar for Truth ----------
    Same exact BSB text. Every Verse seed opens the exact
@@ -253,28 +317,109 @@ function deepDivePopup(m) {
     btn.addEventListener('click', () => {
       const c = m.choices[Number(btn.dataset.choice)];
       S[c.supply]++; save(); chrome();
-      /* Nested level: the teaching breaks open over the choices */
-      openPopup(SUPPLY[c.supply] + ' gathered',
+      /* Nested level: the teaching breaks open over the choices.
+         Family mode adds the together choice: each person names
+         why this choice, saved with the milestone. Solo is
+         unchanged — teaching and Back to choices only. */
+      const savedWhy = isFamily() && S.togetherWhy[viewI] && S.togetherWhy[viewI][c.supply];
+      const nested = openPopup(SUPPLY[c.supply] + ' gathered',
         '<p class="teach">✨ ' + esc(c.teach) + '</p>' +
         '<p class="hint">Trail teaching — our words about the verse, not Scripture.</p>' +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to choices</button></div>',
-        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
+        (isFamily()
+          ? '<p class="teach">Together choice: each person names why.</p>' +
+            '<p class="hint">Trail together prompt — our words, not Scripture. ' +
+            'Go around the circle: why did we pick this one?</p>' +
+            '<textarea data-together-why placeholder="Each person’s why, in a line or two…" ' +
+            'aria-label="Together choice — each person names why">' +
+            esc(savedWhy ? savedWhy.text : '') + '</textarea>' +
+            '<div class="pill-row"><button class="pill primary" data-save-why>Save our whys</button></div>' +
+            '<p class="hint">Saved on this device as you write' +
+            (savedWhy && savedWhy.date ? ' · last saved ' + esc(savedWhy.date) : '') + '.</p>'
+          : '') +
+        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to choices</button></div>');
+      if (!nested) return;
+      nested.backdrop.querySelector('[data-close-nested]').addEventListener('click', nested.close);
+      if (isFamily()) {
+        const whyBox = nested.backdrop.querySelector('[data-together-why]');
+        const saveWhy = () => {
+          if (!S.togetherWhy[viewI]) S.togetherWhy[viewI] = {};
+          S.togetherWhy[viewI][c.supply] = {
+            text: whyBox.value,
+            date: new Date().toLocaleDateString()
+          };
+          save();
+        };
+        whyBox.addEventListener('input', saveWhy);
+        nested.backdrop.querySelector('[data-save-why]').addEventListener('click', () => {
+          saveWhy(); nested.close();
+        });
+      }
     });
   });
 }
 function journalPopup(m) {
-  const p = openPopup('Trail journal',
-    '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
-    '<p>' + (S.mode === 'family' ? 'Talk together: ' : '') + esc(m.journal) + '</p>' +
-    '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
-    esc(S.journal[viewI] || '') + '</textarea>' +
-    '<div class="pill-row"><button class="pill primary" data-save-note>Save note</button></div>' +
-    '<p class="hint">Saved on this device as you write.</p>');
+  if (!isFamily()) {
+    const p = openPopup('Trail journal',
+      '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
+      '<p>' + esc(m.journal) + '</p>' +
+      '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
+      esc(S.journal[viewI] || '') + '</textarea>' +
+      '<div class="pill-row"><button class="pill primary" data-save-note>Save note</button></div>' +
+      '<p class="hint">Saved on this device as you write.</p>');
+    if (!p) return;
+    const note = p.backdrop.querySelector('#note');
+    note.addEventListener('input', () => { S.journal[viewI] = note.value; save(); });
+    p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
+      S.journal[viewI] = note.value; save(); p.close();
+    });
+    return;
+  }
+  /* Family journal: one shared page for the era (Genesis),
+     dated entries, newest first. Saving a note dates it and
+     keeps it on the family page; solo journals stay separate. */
+  const journalI = Math.min(viewI, window.TRAIL_GENESIS.length - 1);
+  const entries = S.familyJournal.slice().reverse();
+  const p = openPopup('Family journal — Genesis',
+    '<p class="hint">Trail family journal prompt — our words, not Scripture.</p>' +
+    '<p>Talk together: ' + esc(m.journal) + '</p>' +
+    '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
+    esc(S.journal[journalI] || '') + '</textarea>' +
+    '<div class="pill-row"><button class="pill primary" data-save-note>Save dated entry</button></div>' +
+    '<p class="hint">Saved on this device. Entries stay on the Genesis family page, dated, newest first.</p>' +
+    (entries.length
+      ? '<p class="teach">Genesis family page</p>' + entries.map((e, j) =>
+          '<button class="pill choice" data-family-entry="' + j + '">' +
+          esc(e.date) + ' · ' + esc(e.title) +
+          '<small>' + esc(e.ref) + '</small></button>').join('')
+      : '<p class="hint">No dated entries yet — this stop can be the first.</p>'));
   if (!p) return;
   const note = p.backdrop.querySelector('#note');
-  note.addEventListener('input', () => { S.journal[viewI] = note.value; save(); });
+  note.addEventListener('input', () => { S.journal[journalI] = note.value; save(); });
   p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
-    S.journal[viewI] = note.value; save(); p.close();
+    S.journal[journalI] = note.value;
+    const today = new Date().toLocaleDateString();
+    const text = note.value.trim();
+    if (text) {
+      const existing = S.familyJournal.find(e =>
+        e.milestone === journalI && e.date === today);
+      if (existing) { existing.text = text; }
+      else {
+        S.familyJournal.push({date: today, milestone: journalI,
+          title: m.title, ref: m.ref, text});
+      }
+    }
+    save(); p.close(); render();
+  });
+  p.backdrop.querySelectorAll('[data-family-entry]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const e = entries[Number(btn.dataset.familyEntry)];
+      openPopup(e.date + ' — ' + e.title,
+        '<p class="hint">Family journal entry — our words, not Scripture. ' +
+        'Milestone verse: ' + esc(e.ref) + ' (BSB, in the Verse seed).</p>' +
+        '<p class="teach">' + esc(e.text) + '</p>' +
+        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to family journal</button></div>',
+        {onOpen: (bd, close) => bd.querySelector('[data-close-nested]').addEventListener('click', close)});
+    });
   });
 }
 /* Reflection — the grace mechanic. After every 4 milestones
@@ -288,16 +433,18 @@ function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }
 function reflectionPopup(m) {
   const last4 = window.TRAIL_GENESIS.slice(viewI - 3, viewI + 1);
   const gathered = !!S.reflectionGrace[viewI];
-  const p = openPopup('Reflection — remember the road',
+  const p = openPopup(isFamily() ? 'Shared reflection — remember together' : 'Reflection — remember the road',
     '<p class="hint">Trail reflection prompt — our words, not Scripture. ' +
     'The exact verses stand in the Verse seeds.</p>' +
     '<p class="teach">Four milestones walked. Look back before you walk on:</p>' +
     last4.map(x => '<span class="kw">' + esc(x.title) + ' · ' + esc(x.ref) + '</span>').join(' ') +
-    '<p>' + (S.mode === 'family' ? 'Talk together: ' : '') +
-    'What do you remember from these four stops? Which verse stayed with you, and why?</p>' +
+    '<p>' + (isFamily()
+      ? 'Talk together, then save one shared line: What does our family remember from these four stops? Which verse stayed with us, and why?'
+      : 'What do you remember from these four stops? Which verse stayed with you, and why?') + '</p>' +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
-    '<div class="pill-row"><button class="pill primary" data-save-reflection>Save reflection</button></div>' +
+    "<div class=\"pill-row\"><button class=\"pill primary\" data-save-reflection>" +
+    (isFamily() ? 'Save shared reflection' : 'Save reflection') + '</button></div>' +
     '<p class="hint">' + (gathered
       ? 'Grace already gathered here — supplies were refilled. Your note saves on this device as you write.'
       : 'Saving gathers grace: any supply below 3 refills to 3, once at this milestone. ' +
@@ -492,10 +639,11 @@ function guidePopup() {
     ['Reflection — the grace mechanic', 'After every 4 milestones (4, 8, 12, 16) a Reflection pill appears under Deep dive. It helps you remember what you learned: look back at the last four stops, talk or write a line if you want. Saving a reflection gathers grace — any supply below 3 refills to 3, once at that milestone. It is a gift, not a wage: skipping costs nothing, nothing is punished, and the pill disappears when you Save & continue.'],
     ['Grace, no game over', 'Road setbacks are Trail game events, invented for the walk — not Bible events, and never a punishment for a choice or a claim that hardship came from sin. Every fourth milestone the road costs a little of each supply; if supplies run low, grace refills them. There is no game over — notice whose hand it is.'],
     ['Supplies', '🍞 Food, 💧 Water, and ✨ Wonder. Every deep-dive choice gathers +1 of its supply; none is wrong and none is punished, in supplies or in tone.'],
-    ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, journal prompts, and reflection prompts are Trail words about the verse, labeled as such.'],
+    ['Family depth', 'Family mode walks deeper together, solo unchanged. Talk together gives a kid question and a grown-up question at every milestone. Family roles — Reader, Verse finder, and Prayer — rotate turns every stop, with a lead role named at each milestone and a Rotate roles pill any time. Every 4 milestones the Reflection becomes a shared reflection: talk together, save one shared line, and grace refills low supplies once. The family journal is one shared, dated page for the era. Deep-dive choices are together choices: after picking, each person names why, and the family whys save with the milestone. All of it is Trail words, not Scripture.'],
+    ['What is Scripture here', 'Only the Verse seed is Scripture: the whole verse, BSB, quoted exactly — never part of a verse. Story summaries, deep-dive teachings, road setbacks, journal prompts, reflection prompts, talk-together questions, family roles, and together-choice whys are Trail words about the verse, labeled as such.'],
     ['Offline', 'The Trail works offline after your first visit — milestones, verses, and journal prompts are saved on this device. The Open in Radar jump needs a connection unless Radar for Truth is already downloaded on this device.'],
     ['Whole-Bible map', 'All 66 books are mapped: 10 eras, 484 planned milestones. Genesis is playable now with 16; the other 65 books are upcoming, each with a planned count and anchor verses on the Era map. Eras are built one at a time, and assistant manager Leroy playtests each finished era — what broke, confused, bored, and worked, plus one change — before the next era is built. Planned counts can shrink or grow at his gate.'],
-    ['Solo or family', 'Family mode turns journal prompts into talk-together questions and is shared — it needs no name. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. In that same popup, Reset this name or Delete this name acts only on the checked name after a plain confirm — other names and the family trail stay untouched. Switch modes any time with the mode pill.'],
+    ['Solo or family', 'Family mode is shared and needs no name, and it walks deeper: Talk together questions, rotating Reader/Verse finder/Prayer roles, shared reflection every 4, a dated family journal page for the era, and together deep-dive choices where each person names why. Solo mode keeps prompts as quiet reflection, and each kid walks under their own name: tap the name pill to add or switch names, and every name keeps its own progress, supplies, journal, and reflections. In that same popup, Reset this name or Delete this name acts only on the checked name after a plain confirm — other names and the family trail stay untouched. Switch modes any time with the mode pill.'],
     ['Your journal', 'Notes and solo names save on this device as you write. No account, no ads, nothing leaves the phone.'],
     ['Radar for Truth', 'The Trail and Radar for Truth read the same exact BSB text. Every Verse seed carries an “Open in Radar” pill that lands on that exact verse in its chapter, where any word can be tapped for its Hebrew or Greek root. It opens in Kid mode for that visit with a focus guard on — verse, story, Listen, and word taps stay, while tabs, Settings, and other roads rest so kids stay with the verse; a grown-up can hold the exit pill in Radar to lift it. Your saved Radar mode stays as it was — and Radar carries a Back to Adventure Trail pill that returns to the exact milestone you left — your trail place and journal are saved here. Radar is free too: no account, no ads, works offline after its first visit or download.']
   ];
@@ -534,6 +682,9 @@ function render() {
       '<div class="seed-grid">' +
         '<button class="pill seed" id="againBtn">↺ Walk Genesis again<small>start at Creation</small></button>' +
         '<button class="pill seed" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
+        (isFamily()
+          ? '<button class="pill seed" id="completeJournalBtn">◎ Family journal<small>Genesis page · dated entries</small></button>'
+          : '') +
       '</div>' +
       radarPill('Genesis 50:20', total) +
       '<p class="hint">Keep reading where Genesis ends, in Radar for Truth — same exact BSB text.</p>' +
@@ -544,6 +695,9 @@ function render() {
       save(); render(); scrollTo(0, 0);
     });
     $('#completeMapBtn').addEventListener('click', mapPopup);
+    const completeJournalBtn = $('#completeJournalBtn');
+    if (completeJournalBtn) completeJournalBtn.addEventListener('click', () =>
+      journalPopup(window.TRAIL_GENESIS[total - 1]));
     return;
   }
   $('#app').innerHTML =
@@ -555,8 +709,14 @@ function render() {
         '<button class="pill seed" id="storyBtn">▲ Story<small>what happened</small></button>' +
         '<button class="pill seed" id="verseBtn">★ Verse<small>' + esc(m.ref) + ' · BSB</small></button>' +
         '<button class="pill seed" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
-        '<button class="pill seed" id="journalBtn">◎ Journal<small>' +
+        '<button class="pill seed" id="journalBtn">◎ ' +
+          (isFamily() ? 'Family journal' : 'Journal') + '<small>' +
           (S.journal[viewI] ? 'note saved ✓' : 'write a line') + '</small></button>' +
+        (isFamily()
+          ? '<button class="pill seed" id="talkBtn">💬 Talk together<small>kid + grown-up question</small></button>' +
+            '<button class="pill seed" id="rolesBtn">🧭 Family roles<small>' +
+            esc(familyLeadRole().name) + ' leads here</small></button>'
+          : '') +
         (isReflectionMilestone(viewI)
           ? '<button class="pill seed" id="reflectionBtn">🌱 Reflection<small>' +
             (S.reflectionGrace[viewI] ? 'remembered ✓ · grace gathered' : 'remember the last four · grace') +
@@ -573,6 +733,10 @@ function render() {
   $('#verseBtn').addEventListener('click', () => versePopup(m));
   $('#diveBtn').addEventListener('click', () => deepDivePopup(m));
   $('#journalBtn').addEventListener('click', () => journalPopup(m));
+  const talkBtn = $('#talkBtn');
+  if (talkBtn) talkBtn.addEventListener('click', () => talkPopup(m));
+  const rolesBtn = $('#rolesBtn');
+  if (rolesBtn) rolesBtn.addEventListener('click', () => rolesPopup(m));
   const reflectionBtn = $('#reflectionBtn');
   if (reflectionBtn) reflectionBtn.addEventListener('click', () => reflectionPopup(m));
   $('#backBtn').addEventListener('click', () => {

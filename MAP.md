@@ -38,17 +38,23 @@ Assistant manager Leroy playtests each era as he walks it:
 4. **Worked** — what he wants more of.
 5. **One change** — his single call for the next era.
 
-His report shapes tuning — stops tightened, prompts sharpened, counts
-adjusted only at Joshua's word. The gate never locks Scripture: every
-book is open, and every anchor verse opens in Radar for Truth today.
+- His report shapes tuning: stops tightened, prompts sharpened.
+- Counts adjust only at Joshua's word.
+- The gate never locks Scripture.
+- Every book is open.
+- Every anchor verse opens in Radar for Truth today.
 
 ## Build order
 
-One continuous trail, books in canonical order inside each era:
-Genesis → Exodus & Law → Promised Land → Kings & Chronicles →
-Return & Rebuild → Songs & Wisdom → Prophets → Jesus → Church & Letters
-→ Revelation. Era map jumps to any book; viewing never overwrites progress. At the Jesus era a new heart unlocks and the journey turns
-inward — formation, not just travel — through Revelation.
+- One continuous trail.
+- Books in canonical order inside each era.
+- Genesis → Exodus & Law → Promised Land → Kings & Chronicles →
+  Return & Rebuild → Songs & Wisdom → Prophets → Jesus →
+  Church & Letters → Revelation.
+- Era map jumps to any book.
+- Viewing never overwrites progress.
+- At the Jesus era a new heart unlocks.
+- The journey turns inward — formation, not just travel — through Revelation.
 
 ## Genesis — Beginnings — 1 book, 16 milestones
 

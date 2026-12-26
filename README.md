@@ -1,62 +1,216 @@
 # Adventure Bible Trail
 
-Free Bible trail game — walk the Bible era by era, Oregon Trail style.
-**Grace with setbacks. But the journey always continues.** No game over.
+- Free Bible trail game — walk the Bible era by era, Oregon Trail style.
+- **Grace with setbacks. But the journey always continues.**
+- No game over.
+- Play: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/
 
-Play: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/
+## The walk
 
-All 66 books are playable: 484 milestones Genesis to Revelation, one continuous trail, exact Berean Standard Bible (BSB) verse at every stop, context and keywords first, deep dive with 3 choices (none wrong — food, water, or wonder in the Old Testament; faith, hope, or love in New Heart mode), trail journal saved on your device. After every 4 milestones a **Reflection** pill appears under Deep dive — the grace mechanic: look back at the last four stops, talk or write what you remember, and saving gathers grace (supplies below 3 refill to 3, once per reflection milestone). Skipping costs nothing; the pill disappears on Save & continue. Solo or family mode — solo walkers each put in their own name (add and switch names from the name pill; every kid keeps separate progress, supplies, journal, and reflections on this device; reset or delete acts only on the checked name after a plain confirm, leaving other names and the family trail untouched), while family mode is shared, needs no name (family names are optional: add and remove names from the Family names pill; they take turns in the roles by name and can optionally sign who shared in talk, reflection, and journal entries — one shared trail, never separate progress), and walks deeper together: a **Talk together** seed with a kid question and a grown-up question at every milestone, rotating **Family roles** (Reader · Verse finder · Prayer, turns rotate every stop with a lead role named, assigned by family name when names are added), a **shared reflection** every 4 milestones with the same grace refill, a dated **family journal** page for the era, and **together deep-dive choices** where each person names why. Solo mode is unchanged by all five. **Speak & Listen** where appropriate, family and solo: Listen pills read the story, verse, deep-dive choices and teaching, talk-together questions, roles, journal and reflection prompts, family journal entries, Guide topics, and road events aloud with the browser/device voice; Speak pills dictate into journal, reflection, and together-why notes where the browser supports speech recognition. Honest voice privacy: the Trail records and stores no audio — only saved words stay on the device — but Speak is the browser's speech service and may send your voice to the browser maker, and the browser may ask for microphone permission; the Trail PWA adds no permission of its own beyond the browser. Unsupported browsers get a plain note on the pill, and reading/typing always works. Large print, dark/light, works offline after your first visit, no account, no ads.
+- All 66 books are playable.
+- 484 milestones, Genesis to Revelation, one continuous trail.
+- Exact Berean Standard Bible (BSB) verse at every stop.
+- Context and keywords first.
+- Deep dive with 3 choices — none wrong.
+  - Old Testament: food, water, or wonder.
+  - New Heart mode: faith, hope, or love.
+- Trail journal saved on your device.
+- Large print, dark/light.
+- Works offline after your first visit.
+- No account, no ads.
 
-Same pill system as Radar for Truth: centered seed pills (Story · Verse · Deep dive · Journal) break open into centered popups, choices inside are pilled with one nested level, and popups exist only to remove scrolling. Guide docks on an opaque band and Top docks in flow — nothing floats over text.
+## Reflection — grace
 
-Connected to [Radar for Truth](https://joshuaslovegrove.github.io/Radar-for-Truth/), Joshua's free BSB Bible study app: both read the same exact Berean Standard Bible text, and every Verse seed carries an “Open in Radar” pill that deep-links to that exact verse in its chapter (`?book=Genesis&chapter=1&verse=1&mode=kid&from=trail&milestone=0&popup=verse` — Kid mode for that visit with a focus guard on — verse, story, Listen, and word taps stay while tabs/Settings/other roads rest; a grown-up hold-and-confirm exit in Radar lifts it; saved Radar mode untouched), where any word can be tapped for its Hebrew or Greek root. Radar carries a **Back to Adventure Trail** pill that returns to the exact milestone left with the Verse popup still open; trail progress and journal are saved on the device either way. Finishing a book celebrates and names the next book; finishing Revelation completes the whole Bible.
+- After every 4 milestones a **Reflection** pill appears under Deep dive.
+- It is the grace mechanic.
+- Look back at the last four stops.
+- Talk or write what you remember.
+- Saving gathers grace.
+  - Supplies below 3 refill to 3.
+  - Once per reflection milestone.
+- Skipping costs nothing.
+- The pill disappears on Save & continue.
+
+## Solo or family
+
+- Solo walkers each put in their own name.
+  - Add and switch names from the name pill.
+  - every kid keeps separate progress, supplies, journal, and reflections on this device.
+  - reset or delete acts only on the checked name, after a plain confirm.
+  - Other names and the family trail stay untouched.
+- Family mode is shared and needs no name.
+  - family names are optional.
+  - Add and remove names from the Family names pill.
+  - Names take turns in the roles by name.
+  - Names can optionally sign who shared in talk, reflection, and journal entries.
+  - one shared trail, never separate progress.
+- Family walks deeper together:
+  - **Talk together** seed at every milestone.
+    - One kid question.
+    - One grown-up question.
+  - Rotating **Family roles**.
+    - Reader · Verse finder · Prayer.
+    - Turns rotate every stop.
+    - A lead role is named at each stop.
+    - Assigned by family name when names are added.
+  - A **shared reflection** every 4 milestones, with the same grace refill.
+  - A dated **family journal** page for the era.
+  - **Together deep-dive choices**, where each person names why.
+- Solo mode is unchanged by all five.
+
+## Speak & Listen
+
+- **Speak & Listen** where appropriate, family and solo.
+- Listen pills read aloud with the browser/device voice:
+  - The story.
+  - The verse.
+  - Deep-dive choices and teaching.
+  - Talk-together questions and roles.
+  - Journal and reflection prompts.
+  - Family journal entries.
+  - Guide topics.
+  - Road events.
+- Speak pills dictate where the browser supports speech recognition:
+  - Journal notes.
+  - Reflection notes.
+  - Together-why notes.
+- Honest voice privacy:
+  - The Trail records and stores no audio.
+  - Only saved words stay on the device.
+  - Speak is the browser's speech service.
+  - It may send your voice to the browser maker.
+  - The browser may ask for microphone permission.
+  - The Trail PWA adds no permission of its own beyond the browser.
+- Unsupported browsers get a plain note on the pill.
+- Reading and typing always work.
+
+## Pills and Points
+
+- Same pill system as Radar for Truth.
+- Centered seed pills: Story · Verse · Deep dive · Journal.
+- One choice at a time.
+- A pill breaks open into a centered popup.
+- Choices inside are pilled, with one nested level.
+- Closing returns you to the exact place you left.
+- Popups exist only to remove scrolling.
+- Guide docks on an opaque band.
+- Top docks in flow.
+- Nothing floats over text.
+- Notes are Points: bullets, one idea per bullet, best first.
+- No point stays buried in a paragraph wall.
+- Tap targets are 56px, with thumb room between pills.
+
+## Radar for Truth
+
+- Connected to [Radar for Truth](https://joshuaslovegrove.github.io/Radar-for-Truth/), Joshua's free BSB Bible study app.
+- Both read the same exact Berean Standard Bible text.
+- Every Verse seed carries an “Open in Radar” pill.
+- It deep-links to that exact verse in its chapter.
+  - `?book=Genesis&chapter=1&verse=1&mode=kid&from=trail&milestone=0&popup=verse`
+  - Kid mode for that visit, with a focus guard on.
+  - Verse, story, Listen, and word taps stay.
+  - Tabs, Settings, and other roads rest.
+  - A grown-up hold-and-confirm exit in Radar lifts the guard.
+  - Saved Radar mode stays untouched.
+- Any word there can be tapped for its Hebrew or Greek root.
+- Radar carries a **Back to Adventure Trail** pill.
+  - It returns to the exact milestone left.
+  - The Verse popup is still open.
+- Trail progress and journal are saved on the device either way.
+- Finishing a book celebrates and names the next book.
+- Finishing Revelation completes the whole Bible.
 
 ## Whole-Bible map
 
-All 66 books are loaded in [MAP.md](MAP.md): 10 eras, **484 milestones, all
-playable** — Genesis (16) in `data.js`, Exodus–Revelation (468) in `books.js`
-generated by `build-books.mjs` from `specs/*.json`, every verse pulled
-programmatically from the Radar BSB bundle and machine-checked byte-for-byte
-(`node verify.mjs <radar genesis.js path>`). In-game Era map: era pills break
-open into book pills (one nested level), each book shows walked progress and a
-Walk pill to its first milestone — viewing never overwrites saved progress — Save & continue advances
-progress only at the saved frontier, so jumping ahead to look around
-never skips unwalked milestones.
-Assistant manager Leroy playtests each era (broke / confused / bored / worked /
-one change) and his calls shape tuning.
+- All 66 books are loaded in [MAP.md](MAP.md).
+- 10 eras.
+- **484 milestones, all playable.**
+  - Genesis (16) in `data.js`.
+  - Exodus–Revelation (468) in `books.js`, generated by `build-books.mjs` from `specs/*.json`.
+- Every verse was pulled programmatically from the Radar BSB bundle.
+- Every verse is machine-checked byte-for-byte: `node verify.mjs <radar genesis.js path>`.
+- In-game Era map:
+  - Era pills break open into book pills — one nested level.
+  - Each book shows walked progress.
+  - Each book has a Walk pill to its first milestone.
+  - Viewing never overwrites saved progress.
+  - Save & continue advances progress only at the saved frontier.
+  - Jumping ahead to look around never skips unwalked milestones.
+- Assistant manager Leroy playtests each era.
+  - Broke / confused / bored / worked / one change.
+  - His calls shape tuning.
 
 ## New Heart mode — New Testament
 
-**New Heart mode** is built in for the New Testament, Matthew through
-Revelation (175 milestones). The journey turns inward through Jesus,
-Church & Letters, and Revelation: every stop carries a **❤️ New Heart**
-seed with an inward prompt (solo quiet line, or family kid + grown-up
-talk with optional signing), supplies shift from Food/Water/Wonder to
-**🕊 Faith · 🌅 Hope · ❤️ Love**, deep-dive choices gather +1 of the
-shifted supply (none wrong, none punished), road costs and reflection
-grace work the same on the shifted supplies, and reflection every 4 asks
-what is changing inside. Jeremiah 31:33 and Ezekiel 36:26 stand inside
-the New Heart seed as Old Testament preview anchors — exact BSB verses
-quoted whole from the Trail's own milestones, with Open in Radar pills.
-Progress is compatible: solo names, the shared family trail, journals,
-reflections, and done dots carry straight across the boundary, existing
-travelers start Faith/Hope/Love at 3, and walking back to an Old
-Testament stop shows Food/Water/Wonder again. New Heart prompts are
-Trail words, not Scripture.
-
-Design: Joshua Lovegrove. Assistant manager & playtester: Leroy.
+- **New Heart mode** is built in for the New Testament.
+- Matthew through Revelation — 175 milestones.
+- The journey turns inward:
+  - Jesus.
+  - Church & Letters.
+  - Revelation.
+- Every stop carries a **❤️ New Heart** seed with an inward prompt.
+  - Solo: a quiet line.
+  - Family: kid + grown-up talk, with optional signing.
+- Supplies shift:
+  - From Food / Water / Wonder.
+  - To **🕊 Faith · 🌅 Hope · ❤️ Love**.
+- Deep-dive choices gather +1 of the shifted supply.
+  - None wrong.
+  - None punished.
+- Road costs work the same on the shifted supplies.
+- Reflection grace works the same.
+- Reflection every 4 asks what is changing inside.
+- Jeremiah 31:33 and Ezekiel 36:26 stand inside the New Heart seed.
+  - Old Testament preview anchors.
+  - Exact BSB verses, quoted whole from the Trail's own milestones.
+  - Each has an Open in Radar pill.
+- Progress is compatible:
+  - Solo names carry straight across the boundary.
+  - The shared family trail carries across.
+  - Journals, reflections, and done dots carry across.
+  - Existing travelers start Faith/Hope/Love at 3.
+  - Walking back to an Old Testament stop shows Food/Water/Wonder again.
+- New Heart prompts are Trail words, not Scripture.
+- Design: Joshua Lovegrove.
+- Assistant manager & playtester: Leroy.
 
 ## Honesty labels
 
-Only the Verse seed is Scripture: the **whole verse**, BSB, quoted exactly —
-never part of a verse, never a range dressed as one verse (all 484 verses machine-checked byte-for-byte against the BSB bundle; see
-`node verify.mjs`). Story summaries, deep-dive teachings, road setbacks, and
-journal prompts, reflection prompts, talk-together questions, New Heart prompts, family roles, and together-choice whys are Trail words about the verse, labeled in-game. Deep-dive
-choices are none-wrong and none-punished: each gathers +1 supply once per milestone (re-clicking to
-learn gathers no more), and road costs come with distance (every fourth milestone), never from a choice.
-Road setbacks are invented game events, labeled as such — not Bible events,
-not punishment, no claim hardship came from sin. Offline means after first
-visit; the Open in Radar jump needs a connection unless Radar is already
-downloaded on the device.
+- Only the Verse seed is Scripture.
+  - The **whole verse**, BSB, quoted exactly.
+  - Never part of a verse.
+  - Never a range dressed as one verse.
+  - All 484 verses machine-checked byte-for-byte against the BSB bundle — see `node verify.mjs`.
+- These are Trail words about the verse, labeled in-game:
+  - Story summaries.
+  - Deep-dive teachings.
+  - Road setbacks.
+  - Journal prompts.
+  - Reflection prompts.
+  - Talk-together questions.
+  - New Heart prompts.
+  - Family roles.
+  - Together-choice whys.
+- Deep-dive choices are none-wrong and none-punished.
+  - Each gathers +1 supply once per milestone.
+  - Re-clicking to learn gathers no more.
+  - Road costs come with distance — every fourth milestone.
+  - Road costs never come from a choice.
+- Road setbacks are invented game events, labeled as such.
+  - Not Bible events.
+  - Not punishment.
+  - No claim hardship came from sin.
+- Offline means after first visit.
+- The Open in Radar jump needs a connection, unless Radar is already downloaded on the device.
+- Scripture: BSB, public domain, quoted exactly.
+- Original code and editorial text: MIT (see LICENSE).
 
-Scripture: BSB, public domain, quoted exactly. Original code and editorial text: MIT (see LICENSE).
+## Changelog
+
+- `trail-v23-points` (Dec 26, 2026) — Pills and Points stage:
+  - Guide topics, in-app notes, footer, and this README are now Points.
+  - One idea per bullet, best first; simpler wording.
+  - Pills stay one choice at a time; close returns exact.
+  - Wider pill gaps; 56px tap targets kept.
+  - Verse text untouched; story/teaching/prompt words untouched.
+- `trail-v22-audit` (Dec 25, 2026) — integrity and playability audit.

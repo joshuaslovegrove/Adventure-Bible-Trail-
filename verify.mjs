@@ -114,7 +114,7 @@ const labels = [
   ['reflection recall last four', app, 'What do you remember from these four stops?'],
   ['reflection grace refill once', app, 'if (!S.reflectionGrace[viewI])'],
   ['reflection skipping costs nothing', app, 'skipping costs nothing'],
-  ['reflection disappears on save & continue', app, 'the pill disappears when you Save &amp; continue'],
+  ['reflection disappears on save & continue', app, 'The pill disappears when you Save &amp; continue'],
   ['reflection state persisted', app, 'reflections:{}, reflectionGrace:{}'],
   ['reflection in README', readme, 'a **Reflection** pill appears under Deep dive'],
   ['solo profiles separate state', app, 'ROOT.profiles.push({id, name, state: freshState()})'],
@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache new heart', sw, 'trail-v22-audit'],
+  ['sw cache points stage', sw, 'trail-v23-points'],
   ['reset only checked name', app, 'Reset or delete touches only the checked name'],
   ['delete only checked name confirm', app, 'Other names and the family trail stay untouched. This cannot be undone.'],
   ['per-name reset fresh state', app, 'prof.state = freshState()'],
@@ -252,5 +252,17 @@ const dupMax = arr => { const c = {}; arr.forEach(x => c[x] = (c[x] || 0) + 1); 
 ok('prompt duplication halved', dupMax(all.map(m => m.journal)) <= 30 && dupMax(all.flatMap(m => m.choices.map(c => c.teach))) <= 30,
   'journal max ' + dupMax(all.map(m => m.journal)) + ', teach max ' + dupMax(all.flatMap(m => m.choices.map(c => c.teach))));
 
+/* Pills and Points stage (Dec 26, 2026): bullets one idea,
+   best first; pills one choice, close returns exact. */
+const styles = read('styles.css');
+ok('points helper one idea per bullet', app.includes('function pointsHTML(items, cls)'));
+ok('guide topics are points', app.includes('pointsHTML(t[1].map(esc))') && app.includes('Pick one topic.'));
+ok('close returns exact named', app.includes('Close returns you here, exactly as you left it.'));
+ok('footer is points', index.includes('<ul class="points">'));
+ok('points style left aligned', styles.includes('.points{max-width:560px') && styles.includes('text-align:left'));
+ok('pill targets 56px', styles.includes('.pill{min-height:56px') && styles.includes('.popup .close{float:right;width:56px;height:56px'));
+ok('pill gaps thumb room', styles.includes('gap:12px;justify-content:center') && styles.includes('gap:14px;margin:16px 0'));
+ok('readme changelog points', readme.includes('trail-v23-points'));
+ok('verse text untouched by points', !app.includes('pointsHTML([esc(m.verse)') && app.includes("'<blockquote class=\"verse\">' + esc(m.verse)"));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

@@ -1668,3 +1668,43 @@ try {
   else addEventListener('load', () => setTimeout(go, 800), {once: true});
 })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+/* Keyboard-range pills: measure keyboard-covered
+   layout height via visualViewport -> --kb-inset.
+   Zero when layout already resized. Focused inputs
+   scroll into view; popup primary pills stick. */
+(function keyboardRangePills() {
+  const vv = window.visualViewport;
+  const rootEl = document.documentElement;
+  function measure() {
+    let inset = 0;
+    if (vv) {
+      inset = Math.max(0,
+        window.innerHeight - vv.height - vv.offsetTop);
+      if (inset < 80) inset = 0;
+    }
+    rootEl.style.setProperty('--kb-inset',
+      Math.round(inset) + 'px');
+    rootEl.classList.toggle('kb-open', inset > 0);
+  }
+  if (vv) {
+    vv.addEventListener('resize', measure);
+    vv.addEventListener('scroll', measure);
+  }
+  window.addEventListener('orientationchange', measure);
+  document.addEventListener('focusin', e => {
+    const t = e.target;
+    if (!t || (t.tagName !== 'TEXTAREA' &&
+        t.tagName !== 'INPUT')) return;
+    measure();
+    setTimeout(() => {
+      try {
+        t.scrollIntoView({block: 'nearest',
+          behavior: 'smooth'});
+      } catch (_) { /* older browser */ }
+    }, 280);
+  });
+  document.addEventListener('focusout', () =>
+    setTimeout(measure, 120));
+  measure();
+})();

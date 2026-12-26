@@ -87,3 +87,20 @@ footer .points{font-size:16px}
 /* Smooth switch no-shake: stable scrollbar, no anchor jump. */
 html{scrollbar-gutter:stable}
 body{overflow-anchor:none}
+
+/* Keyboard-range pills (Joshua Dec 26, 2026 ~1:54 AM:
+   keep pills within keyboard range if setup, only if
+   it makes sense): popup cards and their primary pill
+   row stay above the on-screen keyboard by --kb-inset
+   (visualViewport, set in app.js; zero when the browser
+   already resizes layout, so nothing double-lifts).
+   Guide dock lifts too. Safe-area kept. */
+:root{--kb-inset:0px}
+.guide-dock{bottom:var(--kb-inset)}
+.popup-backdrop{padding-bottom:calc(16px + var(--kb-inset))}
+.popup{max-height:min(calc(86dvh - var(--kb-inset)),760px)}
+.popup .pill-row{
+  position:sticky; bottom:-22px; z-index:2;
+  background:var(--card); padding:10px 0 4px;
+  margin-bottom:0}
+html{scroll-padding-bottom:calc(var(--kb-inset) + 96px)}

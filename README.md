@@ -207,6 +207,13 @@
 
 ## Changelog
 
+- `trail-v24-keyboard-pills` (Dec 26, 2026) — keyboard-range pills:
+  - Primary pills stay within keyboard range where it makes sense.
+  - Popup primary pill row sticks inside the card above the keyboard.
+  - Guide dock lifts; focused inputs scroll into view.
+  - No double-lift when the browser already resizes layout.
+  - Verse text untouched.
+
 - `trail-v23-points` (Dec 26, 2026) — Pills and Points stage:
   - Guide topics, in-app notes, footer, and this README are now Points.
   - One idea per bullet, best first; simpler wording.

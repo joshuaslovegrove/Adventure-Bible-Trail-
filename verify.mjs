@@ -88,7 +88,7 @@ if (bundlePath) {
 }
 
 /* Honesty label strings pinned in shipped copy */
-const app = read('app.js'), index = read('index.html'), readme = read('README.md'), sw = read('sw.js');
+const app = read('app.js'), index = read('index.html'), readme = read('README.md'), sw = read('sw.js'), css = read('styles.css');
 const labels = [
   ['story summary boundary', app, 'Trail story summary — our words, not Scripture'],
   ['whole-verse rule', app, 'Whole verse, Berean Standard Bible, quoted exactly — never part of a verse'],
@@ -123,7 +123,10 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache points stage', sw, 'trail-v23-points'],
+  ['sw cache keyboard pills stage', sw, 'trail-v24-keyboard-pills'],
+  ['keyboard pills css', css, '--kb-inset'],
+  ['keyboard pills js', app, 'keyboardRangePills'],
+  ['keyboard viewport resize', index, 'interactive-widget=resizes-content'],
   ['reset only checked name', app, 'Reset or delete touches only the checked name'],
   ['delete only checked name confirm', app, 'Other names and the family trail stay untouched. This cannot be undone.'],
   ['per-name reset fresh state', app, 'prof.state = freshState()'],

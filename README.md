@@ -96,6 +96,7 @@
 - Popups follow natural process order: read, choose, write, then Save last.
 - Only a popup's final action row sticks above the keyboard.
 - Voice and who-signing rows never stick.
+- Header, seeds, Guide topics, and footer points stand in named process groups.
 - Guide docks on an opaque band.
 - Top docks in flow.
 - Nothing floats over text.
@@ -209,6 +210,17 @@
 - Original code and editorial text: MIT (see LICENSE).
 
 ## Changelog
+
+- `trail-v26-organized` (Dec 26, 2026) — organization pass:
+  - Header controls stand as an equal 2×2 grid on a phone: Mode, Names/Profile, Era map, Light/Dark.
+  - Supplies stand as one wide status strip — Food · Water · Wonder, or New Heart · Faith · Hope · Love.
+  - The duplicate Book · Milestone header pill is gone; the milestone card carries it.
+  - Milestone seeds group in process order: Begin, Talk & choose (Choose solo), Remember.
+  - Book dots are labeled with the book's stops; one short hint line stands under Back and Save.
+  - Guide topics group as Start here, On the road, Trust & tools, Roads out — topic order unchanged.
+  - Footer points group as Scripture & Radar, Your data & voice, Offline.
+  - Duplicate footer points the Guide already carries are trimmed; honesty points stay.
+  - Scripture, story, teaching, and prompt words, supplies, and saved data keys untouched.
 
 - `trail-v25-process-steps` (Dec 26, 2026) — natural-process popup standard:
   - Header, milestone seeds, Guide topics, and completion screens read in process order.

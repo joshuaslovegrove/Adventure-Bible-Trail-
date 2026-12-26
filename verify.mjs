@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache process steps stage', sw, 'trail-v25-process-steps'],
+  ['sw cache organized stage', sw, 'trail-v26-organized'],
   ['keyboard pills css', css, '--kb-inset'],
   ['keyboard pills js', app, 'keyboardRangePills'],
   ['keyboard viewport resize', index, 'interactive-widget=resizes-content'],
@@ -264,7 +264,7 @@ ok('close returns exact named', app.includes('Close returns you here, exactly as
 ok('footer is points', index.includes('<ul class="points">'));
 ok('points style left aligned', styles.includes('.points{max-width:560px') && styles.includes('text-align:left'));
 ok('pill targets 56px', styles.includes('.pill{min-height:56px') && styles.includes('.popup .close{float:right;width:56px;height:56px'));
-ok('pill gaps thumb room', styles.includes('gap:12px;justify-content:center') && styles.includes('gap:14px;margin:16px 0'));
+ok('pill gaps thumb room', styles.includes('gap:12px;justify-content:center') && styles.includes('gap:10px;margin:12px 0'));
 ok('readme changelog points', readme.includes('trail-v23-points'));
 ok('verse text untouched by points', !app.includes('pointsHTML([esc(m.verse)') && app.includes("'<blockquote class=\"verse\">' + esc(m.verse)"));
 
@@ -373,6 +373,77 @@ ordered('book complete process order',
    'Trail road event — a game setback', 'Era complete:',
    '❤️ New Heart mode unlocks', 'Next book:',
    'Assistant manager Leroy: playtest note', 'data-keep-walking']);
+
+/* Organization pass (Dec 26, 2026, trail-v26-organized):
+   grouping and duplicate-trim only — v25 process orders,
+   Scripture/story/teaching/prompt words, supply mapping,
+   profile/family order, era/book order, and data keys kept. */
+ok('readme changelog organized', readme.includes('trail-v26-organized'));
+ok('header controls equal grid', index.includes('class="header-controls" role="group"') &&
+  styles.includes('.header-controls{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr') &&
+  styles.includes('.header-controls .pill{width:100%;height:100%'));
+const chromeSrc = sliceOf(app, 'function chrome()', 'function dots()');
+ok('one wide status strip not buttons', index.includes('class="status-strip" id="supplies" role="status"') &&
+  chromeSrc.includes("'<span class=\"status-pill\">'") &&
+  (chromeSrc.match(/status-pill/g) || []).length === 1 &&
+  !chromeSrc.includes('<span class="pill">') &&
+  styles.includes('.status-pill{display:block') && styles.includes('cursor:default'));
+ordered('status supplies OT order', chromeSrc,
+  ['🍞 Food ', '💧 Water ', '✨ Wonder ']);
+ordered('status supplies New Heart order', chromeSrc,
+  ['❤️ New Heart · ', '🕊 Faith ', '🌅 Hope ', '❤️ Love ']);
+ok('no duplicate milestone pill in header', !chromeSrc.includes('Milestone'));
+ok('dots labeled book stops', app.includes("esc(cur.book) + ' stops</p>'") &&
+  app.includes('aria-label="\' + esc(cur.book) + \' stops">') &&
+  styles.includes('.dots-label{'));
+const milestoneSrc =
+  sliceOf(app, "if (!m) {", "$('#storyBtn')").split("$('#app').innerHTML =\n    '<section class=\"card\">'")[1] || '';
+ordered('milestone seed groups process order', milestoneSrc,
+  ['seed-heading">Begin', 'id="rolesBtn"', 'id="storyBtn"', 'id="verseBtn"',
+   "'Talk &amp; choose' : 'Choose'", 'id="talkBtn"', 'id="diveBtn"',
+   'id="newHeartBtn"', 'seed-heading">Remember', 'id="journalBtn"',
+   'id="reflectionBtn"', 'milestone-nav', 'id="backBtn"', 'id="nextBtn"',
+   'Tap one seed; Close returns you here, exactly as you left it.']);
+ok('milestone hint one line, duplicates trimmed',
+  milestoneSrc.includes('class="hint milestone-hint"') &&
+  !milestoneSrc.includes('Nothing dumps') &&
+  !milestoneSrc.includes('one choice at a time'));
+ok('lone group seeds not stranded half-grid',
+  milestoneSrc.includes('pill seed seed-wide" id="rolesBtn"') &&
+  milestoneSrc.includes("!isFamily() && !isNewHeart(viewI) ? ' seed-wide'") &&
+  milestoneSrc.includes("isReflectionMilestone(viewI) ? '' : ' seed-wide'") &&
+  styles.includes('.seed-wide{grid-column:1/-1}'));
+ordered('completion groups process order',
+  sliceOf(app, 'Whole Bible complete', "$('#againBtn').addEventListener"),
+  ['seed-heading">Remember', 'seed seed-wide" id="completeJournalBtn"',
+   'seed-heading">Roads out', 'seed seed-wide" id="completeMapBtn"',
+   'radarPill(TRAIL[total - 1].ref, total)', 'id="againBtn"']);
+ok('guide dock pill shorter', index.includes('>Guide · how the Trail works</button>'));
+ordered('guide topic groups process order',
+  sliceOf(app, 'function guidePopup', 'function bookCompletePopup'),
+  ["['Start here', [0, 1, 2]]", "['On the road', [3, 4, 5, 6]]",
+   "['Trust & tools', [7, 8, 9]]", "['Roads out', [10, 11, 12]]",
+   'class="guide-heading"', 'data-topic="\' + j + \'"']);
+ordered('footer groups process order', index,
+  ['footer-heading">Scripture &amp; Radar', 'quoted exactly.',
+   'Radar for Truth</a>', 'Every Verse seed opens',
+   'Game design by Joshua Lovegrove',
+   'footer-heading">Your data &amp; voice', 'No account, no ads.',
+   'stay on this device.',
+   'optional Speak dictation may send your voice to the browser maker',
+   'The Trail records no audio, and typing always works.',
+   'footer-heading">Offline', 'Works offline after your first visit.',
+   'The Radar jump needs a connection']);
+ok('footer duplicates trimmed, honesty kept',
+  !index.includes('Family mode needs no name — family names are optional') &&
+  !index.includes('Listen pills read story') &&
+  index.includes('public domain, quoted exactly') &&
+  index.includes('assistant manager &amp; playtester: Leroy'));
+ok('group headings small left aligned',
+  styles.includes('.seed-heading,.guide-heading{grid-column:1/-1') &&
+  styles.includes('text-align:left;font-size:16px') &&
+  styles.includes('.footer-heading{') &&
+  styles.includes('.footer-group{max-width:560px'));
 
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

@@ -679,17 +679,12 @@ function chrome() {
     : (prof ? '👤 ' + prof.name : '👤 Add a name');
   $('#themeBtn').textContent = S.theme === 'dark' ? '☀ Light' : '🌙 Dark';
   document.body.className = S.theme === 'light' ? 'light' : '';
-  const total = TRAIL.length;
-  $('#supplies').innerHTML = (isNewHeart(viewI)
-    ? '<span class="pill">❤️ New Heart mode</span>' +
-      '<span class="pill">🕊 Faith ' + S.faith + '</span>' +
-      '<span class="pill">🌅 Hope ' + S.hope + '</span>' +
-      '<span class="pill">❤️ Love ' + S.love + '</span>'
-    : '<span class="pill">🍞 Food ' + S.food + '</span>' +
-      '<span class="pill">💧 Water ' + S.water + '</span>' +
-      '<span class="pill">✨ Wonder ' + S.wonder + '</span>') +
-    '<span class="pill">' + (TRAIL[Math.min(viewI, total - 1)] ? esc(TRAIL[Math.min(viewI, total - 1)].book) + ' · ' : '') +
-    'Milestone ' + Math.min(viewI + 1, total) + ' of ' + total + '</span>';
+  /* One wide status strip, not buttons: the milestone card
+     below already carries book and milestone, so the header
+     carries supplies only. */
+  $('#supplies').innerHTML = '<span class="status-pill">' + (isNewHeart(viewI)
+    ? '❤️ New Heart · 🕊 Faith ' + S.faith + ' · 🌅 Hope ' + S.hope + ' · ❤️ Love ' + S.love
+    : '🍞 Food ' + S.food + ' · 💧 Water ' + S.water + ' · ✨ Wonder ' + S.wonder) + '</span>';
 }
 function dots() {
   /* Dots show the current book's stops — 484 dots would bury the
@@ -697,7 +692,8 @@ function dots() {
   const cur = TRAIL[Math.min(viewI, TRAIL.length - 1)];
   if (!cur) return '';
   const [start, end] = bookRange(cur.book);
-  let html = '<div class="trail-dots" role="img" aria-label="' + esc(cur.book) + ' progress">';
+  let html = '<p class="dots-label">' + esc(cur.book) + ' stops</p>' +
+    '<div class="trail-dots" role="img" aria-label="' + esc(cur.book) + ' stops">';
   for (let j = start; j <= end; j++) {
     html += '<span class="dot' + (S.done.includes(j) ? ' done' : '') + (j === viewI ? ' now' : '') +
       '" title="' + esc(TRAIL[j].title) + '">' + (S.done.includes(j) ? '✓' : (j - start + 1)) + '</span>';
@@ -1369,12 +1365,22 @@ function guidePopup() {
       'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.'
     ]]
   ];
+  /* Topics grouped in process order; topic order and the
+     nested topic windows are unchanged. */
+  const groups = [
+    ['Start here', [0, 1, 2]],
+    ['On the road', [3, 4, 5, 6]],
+    ['Trust & tools', [7, 8, 9]],
+    ['Roads out', [10, 11, 12]]
+  ];
   const p = openPopup('Guide — how the Trail works',
     pointsHTML([
       'Pick one topic.',
       'Close returns you to the trail, exactly as you left it.'
     ], 'hint') +
-    topics.map((t, j) => '<button class="pill choice" data-topic="' + j + '">' + esc(t[0]) + '</button>').join(''));
+    groups.map(g => '<h3 class="guide-heading">' + esc(g[0]) + '</h3>' +
+      g[1].map(j => '<button class="pill choice" data-topic="' + j + '">' +
+        esc(topics[j][0]) + '</button>').join('')).join(''));
   if (!p) return;
   p.backdrop.querySelectorAll('[data-topic]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1437,9 +1443,11 @@ function render() {
       dots() +
       '<div class="seed-grid">' +
         (isFamily()
-          ? '<button class="pill seed" id="completeJournalBtn">◎ Family journal<small>dated entries</small></button>'
+          ? '<h3 class="seed-heading">Remember</h3>' +
+            '<button class="pill seed seed-wide" id="completeJournalBtn">◎ Family journal<small>dated entries</small></button>'
           : '') +
-        '<button class="pill seed" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
+        '<h3 class="seed-heading">Roads out</h3>' +
+        '<button class="pill seed seed-wide" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
       '</div>' +
       radarPill(TRAIL[total - 1].ref, total) +
       '<p class="hint">Keep reading in Radar for Truth — same exact BSB text.</p>' +
@@ -1469,24 +1477,27 @@ function render() {
       '<h2>' + esc(m.title) + '</h2>' +
       dots() +
       '<div class="seed-grid">' +
+        '<h3 class="seed-heading">Begin</h3>' +
         (isFamily()
-          ? '<button class="pill seed" id="rolesBtn">🧭 Family roles<small>' +
+          ? '<button class="pill seed seed-wide" id="rolesBtn">🧭 Family roles<small>' +
             esc(familyLeadRole().name) +
             (familyLeadName() ? ' · ' + esc(familyLeadName()) : '') +
             ' leads here</small></button>'
           : '') +
         '<button class="pill seed" id="storyBtn">▲ Story<small>what happened</small></button>' +
         '<button class="pill seed" id="verseBtn">★ Verse<small>' + esc(m.ref) + ' · BSB</small></button>' +
+        '<h3 class="seed-heading">' + (isFamily() ? 'Talk &amp; choose' : 'Choose') + '</h3>' +
         (isFamily()
-          ? '<button class="pill seed" id="talkBtn">💬 Talk together<small>kid + grown-up question</small></button>'
+          ? '<button class="pill seed' + (isNewHeart(viewI) ? ' seed-wide' : '') + '" id="talkBtn">💬 Talk together<small>kid + grown-up question</small></button>'
           : '') +
-        '<button class="pill seed" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
+        '<button class="pill seed' + (!isFamily() && !isNewHeart(viewI) ? ' seed-wide' : '') + '" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
         (isNewHeart(viewI)
           ? '<button class="pill seed" id="newHeartBtn">❤️ New Heart<small>' +
             (S.newHeart[viewI] ? 'heart line saved ✓ · inward turn' : 'inward turn · faith hope love') +
             '</small></button>'
           : '') +
-        '<button class="pill seed" id="journalBtn">◎ ' +
+        '<h3 class="seed-heading">Remember</h3>' +
+        '<button class="pill seed' + (isReflectionMilestone(viewI) ? '' : ' seed-wide') + '" id="journalBtn">◎ ' +
           (isFamily() ? 'Family journal' : 'Journal') + '<small>' +
           (S.journal[viewI] ? 'note saved ✓' : 'write a line') + '</small></button>' +
         (isReflectionMilestone(viewI)
@@ -1495,16 +1506,13 @@ function render() {
             '</small></button>'
           : '') +
       '</div>' +
-      '<div class="pill-row">' +
+      '<div class="pill-row milestone-nav">' +
         '<button class="pill" id="backBtn"' + (viewI === 0 ? ' disabled' : '') + '>← Back</button>' +
         '<button class="pill primary" id="nextBtn">Save &amp; continue →</button>' +
       '</div>' +
-      pointsHTML([
-        isNewHeart(viewI) ? '❤️ New Heart mode — the journey turns inward.' : '',
-        'Tap a seed to open it — one choice at a time.',
-        'Close returns you here, exactly as you left it.',
-        'Nothing dumps; open only what you need.'
-      ], 'hint') +
+      '<p class="hint milestone-hint">' +
+        (isNewHeart(viewI) ? '❤️ New Heart — the journey turns inward. ' : '') +
+        'Tap one seed; Close returns you here, exactly as you left it.</p>' +
     '</section>';
   $('#storyBtn').addEventListener('click', () => storyPopup(m));
   $('#verseBtn').addEventListener('click', () => versePopup(m));

@@ -16,36 +16,47 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
 <header>
   <h1>🧭 Adventure Bible Trail</h1>
   <p class="tag">Grace with setbacks. But the journey always continues.</p>
-  <div class="pill-row" role="group" aria-label="Game settings">
+  <div class="header-controls" role="group" aria-label="Game settings">
     <button class="pill" id="modeBtn"></button>
     <button class="pill" id="profileBtn" hidden></button>
     <button class="pill" id="mapBtn">🗺 Era map</button>
     <button class="pill" id="themeBtn"></button>
   </div>
-  <div class="pill-row supplies" id="supplies" aria-live="polite"></div>
+  <div class="status-strip" id="supplies" role="status" aria-live="polite"></div>
 </header>
 <main id="app"></main>
 <div class="top-dock" id="topDock" hidden>
   <button class="pill" id="topBtn">↑ Top</button>
 </div>
 <div class="guide-dock">
-  <button class="pill guide-pill" id="guideBtn">Guide — how the Trail works</button>
+  <button class="pill guide-pill" id="guideBtn">Guide · how the Trail works</button>
 </div>
 <footer>
-  <ul class="points">
-    <li>Scripture: Berean Standard Bible (BSB), public domain, quoted exactly.</li>
-    <li>Same BSB text as <a href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Radar for Truth</a>, Joshua's free Bible study app.</li>
-    <li>Every Verse seed opens its exact reference there.</li>
-    <li>Game design by Joshua Lovegrove; assistant manager &amp; playtester: Leroy.</li>
-    <li>No account, no ads.</li>
-    <li>Solo names, family names, progress, and journal stay on this device.</li>
-    <li>Family mode needs no name — family names are optional and share one trail.</li>
-    <li>Listen pills read story, verse, and questions aloud.</li>
-    <li>optional Speak dictation may send your voice to the browser maker.</li>
-    <li>The Trail records no audio, and typing always works.</li>
-    <li>Works offline after your first visit.</li>
-    <li>The Radar jump needs a connection unless Radar is already downloaded here.</li>
-  </ul>
+  <section class="footer-group">
+    <h2 class="footer-heading">Scripture &amp; Radar</h2>
+    <ul class="points">
+      <li>Scripture: Berean Standard Bible (BSB), public domain, quoted exactly.</li>
+      <li>Same BSB text as <a href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Radar for Truth</a>, Joshua's free Bible study app.</li>
+      <li>Every Verse seed opens its exact reference there.</li>
+      <li>Game design by Joshua Lovegrove; assistant manager &amp; playtester: Leroy.</li>
+    </ul>
+  </section>
+  <section class="footer-group">
+    <h2 class="footer-heading">Your data &amp; voice</h2>
+    <ul class="points">
+      <li>No account, no ads.</li>
+      <li>Solo names, family names, progress, and journal stay on this device.</li>
+      <li>optional Speak dictation may send your voice to the browser maker.</li>
+      <li>The Trail records no audio, and typing always works.</li>
+    </ul>
+  </section>
+  <section class="footer-group">
+    <h2 class="footer-heading">Offline</h2>
+    <ul class="points">
+      <li>Works offline after your first visit.</li>
+      <li>The Radar jump needs a connection unless Radar is already downloaded here.</li>
+    </ul>
+  </section>
 </footer>
 <div id="popupRoot"></div>
 <script src="data.js"></script>

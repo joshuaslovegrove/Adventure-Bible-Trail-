@@ -220,6 +220,11 @@
 
 ## Changelog
 
+- `trail-v28-integrity` (Dec 26, 2026) — integrity wording fix:
+  - Issue-template contact link no longer says "Radar Settings";
+    it names the Trail footer Copy request starter pill only.
+  - Verse text untouched.
+
 - `trail-v27-requests` (Dec 26, 2026) — request roads:
   - Guide topic: Make a request, under Roads out.
   - Footer group: Make a request, with copy-starter pill and form links.

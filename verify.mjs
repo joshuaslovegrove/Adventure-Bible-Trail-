@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache organized stage', sw, 'trail-v27-requests'],
+  ['sw cache organized stage', sw, 'trail-v28-integrity'],
   ['keyboard pills css', css, '--kb-inset'],
   ['keyboard pills js', app, 'keyboardRangePills'],
   ['keyboard viewport resize', index, 'interactive-widget=resizes-content'],
@@ -454,5 +454,11 @@ ok('request roads trail-v27',
   index.includes('Radar-for-Truth/issues/new/choose') &&
   readme.includes('trail-v27-requests') &&
   readme.includes('## Make a request'));
+
+ok('integrity wording trail-v28',
+  read('.github/ISSUE_TEMPLATE/config.yml').includes('Copy request starter pill in the Trail footer') &&
+  !read('.github/ISSUE_TEMPLATE/config.yml').includes('Radar Settings') &&
+  sw.includes('trail-v28-integrity') &&
+  readme.includes('trail-v28-integrity'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

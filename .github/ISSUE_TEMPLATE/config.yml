@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: No GitHub account? Copy a starter in the app
     url: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/
-    about: Open the app, tap Make a request (Radar Settings, Trail footer), copy the starter, and paste it where Joshua shared the app — Facebook, a text, or an email.
+    about: Open the app, use the Copy request starter pill in the Trail footer, copy the starter, and paste it where Joshua shared the app — Facebook, a text, or an email.
   - name: Radar for Truth requests
     url: https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose
     about: Requests for the other app stand there.

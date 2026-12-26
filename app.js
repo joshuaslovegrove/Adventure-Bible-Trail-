@@ -1363,6 +1363,14 @@ function guidePopup() {
       'The Trail works offline after your first visit.',
       'Milestones, verses, and journal prompts are saved on this device.',
       'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.'
+    ]],
+    ['Make a request', [
+      'Idea, problem, or question — two roads, pick either.',
+      'No account: tap Copy request starter in the footer below, fill it in, and paste it where Joshua shared the Trail — Facebook, a text, or an email.',
+      'GitHub: request forms stand at github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose — GitHub asks for a free account, and requests there are public.',
+      'Say the book and milestone, your phone, and what happened or what you wish for.',
+      'Never post your journal or private details — a kid’s name is never needed.',
+      'Radar for Truth requests stand at github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose.'
     ]]
   ];
   /* Topics grouped in process order; topic order and the
@@ -1371,7 +1379,7 @@ function guidePopup() {
     ['Start here', [0, 1, 2]],
     ['On the road', [3, 4, 5, 6]],
     ['Trust & tools', [7, 8, 9]],
-    ['Roads out', [10, 11, 12]]
+    ['Roads out', [10, 11, 12, 13]]
   ];
   const p = openPopup('Guide — how the Trail works',
     pointsHTML([
@@ -1578,6 +1586,28 @@ $('#profileBtn').addEventListener('click', () => { if (isFamily()) familyNamesPo
 $('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); chrome(); });
 $('#mapBtn').addEventListener('click', mapPopup);
 $('#guideBtn').addEventListener('click', guidePopup);
+/* Request roads trail-v27 (Joshua Dec 26, 2026 ~12:20 PM):
+   no-account copy starter first, GitHub issue forms
+   second; privacy point in Guide topic and footer. */
+(function setupRequestCopy() {
+  const btn = document.getElementById('requestCopyBtn');
+  const status = document.getElementById('requestCopyStatus');
+  if (!btn) return;
+  const starter = 'Adventure Bible Trail request\n' +
+    'Kind: idea / problem / question\n' +
+    'Book and milestone:\n' +
+    'Phone or computer:\n' +
+    'What happened, or what I wish for:';
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(starter);
+      if (status) status.textContent =
+        'Copied \u2713 — fill it in and paste it where Joshua shared the Trail.';
+    } catch (e) {
+      if (status) status.textContent = starter;
+    }
+  });
+})();
 $('#topBtn').addEventListener('click', () => scrollTo({top: 0, behavior: 'smooth'}));
 addEventListener('scroll', () => { $('#topDock').hidden = scrollY <= 600; }, {passive: true});
 

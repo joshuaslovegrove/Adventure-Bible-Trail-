@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache organized stage', sw, 'trail-v26-organized'],
+  ['sw cache organized stage', sw, 'trail-v27-requests'],
   ['keyboard pills css', css, '--kb-inset'],
   ['keyboard pills js', app, 'keyboardRangePills'],
   ['keyboard viewport resize', index, 'interactive-widget=resizes-content'],
@@ -422,7 +422,7 @@ ok('guide dock pill shorter', index.includes('>Guide · how the Trail works</but
 ordered('guide topic groups process order',
   sliceOf(app, 'function guidePopup', 'function bookCompletePopup'),
   ["['Start here', [0, 1, 2]]", "['On the road', [3, 4, 5, 6]]",
-   "['Trust & tools', [7, 8, 9]]", "['Roads out', [10, 11, 12]]",
+   "['Trust & tools', [7, 8, 9]]", "['Roads out', [10, 11, 12, 13]]",
    'class="guide-heading"', 'data-topic="\' + j + \'"']);
 ordered('footer groups process order', index,
   ['footer-heading">Scripture &amp; Radar', 'quoted exactly.',
@@ -445,5 +445,14 @@ ok('group headings small left aligned',
   styles.includes('.footer-heading{') &&
   styles.includes('.footer-group{max-width:560px'));
 
+ok('request roads trail-v27',
+  app.includes('Request roads trail-v27') &&
+  app.includes("['Make a request',") &&
+  app.includes('requestCopyBtn') &&
+  index.includes('footer-heading">Make a request') &&
+  index.includes('Adventure-Bible-Trail-/issues/new/choose') &&
+  index.includes('Radar-for-Truth/issues/new/choose') &&
+  readme.includes('trail-v27-requests') &&
+  readme.includes('## Make a request'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

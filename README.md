@@ -5,6 +5,15 @@
 - No game over.
 - Play: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/
 
+## Make a request
+
+- Idea, problem, or question — two roads, pick either.
+- **No account:** in the Trail footer, **Copy request starter**, fill it in, and paste it where Joshua shared the Trail — Facebook, a text, or an email.
+- **GitHub:** [request forms](https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose) for ideas, problems, and questions. GitHub asks for a free account; requests there are public.
+- Say the book and milestone, your phone, and what happened or what you wish for.
+- Never post your journal or private details — a kid's name is never needed.
+- Radar for Truth requests: https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose
+
 ## The walk
 
 - All 66 books are playable.
@@ -210,6 +219,13 @@
 - Original code and editorial text: MIT (see LICENSE).
 
 ## Changelog
+
+- `trail-v27-requests` (Dec 26, 2026) — request roads:
+  - Guide topic: Make a request, under Roads out.
+  - Footer group: Make a request, with copy-starter pill and form links.
+  - No-account road first; GitHub forms second, free account and public named.
+  - Privacy point: never journal or private details.
+  - Verse text untouched.
 
 - `trail-v26-organized` (Dec 26, 2026) — organization pass:
   - Header controls stand as an equal 2×2 grid on a phone: Mode, Names/Profile, Era map, Light/Dark.

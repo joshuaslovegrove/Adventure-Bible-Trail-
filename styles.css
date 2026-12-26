@@ -94,12 +94,16 @@ body{overflow-anchor:none}
    row stay above the on-screen keyboard by --kb-inset
    (visualViewport, set in app.js; zero when the browser
    already resizes layout, so nothing double-lifts).
-   Guide dock lifts too. Safe-area kept. */
+   Guide dock lifts too. Safe-area kept.
+   Natural-process popup standard (Dec 26, 2026): only a
+   popup's marked final action row sticks — voice rows,
+   who-signing rows, choice rows, and mid-flow Save/Add
+   rows never stick over the step being read or written. */
 :root{--kb-inset:0px}
 .guide-dock{bottom:var(--kb-inset)}
 .popup-backdrop{padding-bottom:calc(16px + var(--kb-inset))}
 .popup{max-height:min(calc(86dvh - var(--kb-inset)),760px)}
-.popup .pill-row{
+.popup .pill-row.final-row{
   position:sticky; bottom:-22px; z-index:2;
   background:var(--card); padding:10px 0 4px;
   margin-bottom:0}

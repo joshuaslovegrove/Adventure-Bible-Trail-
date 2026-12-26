@@ -60,23 +60,26 @@ let activeListenBtn = null;
 let activeListenToken = 0;
 let activeRecognition = null;
 let activeSpeakBtn = null;
+/* Natural-process order (Dec 26, 2026): Listen first, then
+   the Speak privacy points — read before the tap — then
+   Speak, then its status line. Voice rows never stick. */
 function voiceRowHTML(listenLabel, withSpeak) {
-  return '<div class="pill-row voice-row">' +
-    (listenLabel
-      ? '<button class="pill" data-listen' + (LISTEN_OK ? '' : ' disabled') + '>▶ Listen' +
+  return (listenLabel
+      ? '<div class="pill-row voice-row">' +
+        '<button class="pill" data-listen' + (LISTEN_OK ? '' : ' disabled') + '>▶ Listen' +
         (listenLabel === true ? '' : ' · ' + esc(listenLabel)) +
         (LISTEN_OK ? '' : '<small>not available in this browser — reading works here</small>') +
-        '</button>'
+        '</button></div>'
       : '') +
+    (withSpeak && SPEAK_OK ? pointsHTML(SPEAK_PRIVACY_POINTS.map(esc), 'hint') : '') +
     (withSpeak
-      ? '<button class="pill" data-speak' + (SPEAK_OK ? '' : ' disabled') + '>🎙 Speak' +
+      ? '<div class="pill-row voice-row">' +
+        '<button class="pill" data-speak' + (SPEAK_OK ? '' : ' disabled') + '>🎙 Speak' +
         (SPEAK_OK ? '<small>dictate your note</small>'
           : '<small>not available in this browser — typing works here</small>') +
-        '</button>'
+        '</button></div>'
       : '') +
-    '</div>' +
-    '<p class="hint voice-status" data-voice-status aria-live="polite"></p>' +
-    (withSpeak && SPEAK_OK ? pointsHTML(SPEAK_PRIVACY_POINTS.map(esc), 'hint') : '');
+    '<p class="hint voice-status" data-voice-status aria-live="polite"></p>';
 }
 function stopListening() {
   activeListenToken++;
@@ -306,7 +309,7 @@ const save = () => {
           'They may not stay after closing.',
           'Free space or allow site storage, then write a line again — that should save.'
         ]) +
-        '<div class="pill-row"><button class="pill primary" data-close-save-warn>Keep walking</button></div>',
+        '<div class="pill-row final-row"><button class="pill primary" data-close-save-warn>Keep walking</button></div>',
         {onOpen: (bd, close) => bd.querySelector('[data-close-save-warn]').addEventListener('click', close)}), 0);
     }
   }
@@ -460,14 +463,14 @@ function familyNamesPopup() {
       'Names stay on this device; there is no account.'
     ]) +
     (names.length
-      ? names.map(n =>
-          '<div class="pill-row"><span class="pill">' + esc(n) + '</span>' +
-          '<button class="pill" data-remove-family-name="' + esc(n) + '">Remove ' + esc(n) + '</button></div>').join('') +
-        pointsHTML([
+      ? pointsHTML([
           'Removing a name takes it out of future role turns and signing.',
           'Past entries keep the name as written.',
           'The shared trail, progress, and journal stay untouched.'
-        ], 'hint')
+        ], 'hint') +
+        names.map(n =>
+          '<div class="pill-row"><span class="pill">' + esc(n) + '</span>' +
+          '<button class="pill" data-remove-family-name="' + esc(n) + '">Remove ' + esc(n) + '</button></div>').join('')
       : pointsHTML([
           'No family names yet — the trail works fine without them.',
           'Add names and the roles start taking turns by name.'
@@ -475,7 +478,7 @@ function familyNamesPopup() {
     '<p class="teach">Add a family name</p>' +
     '<input id="familyName" type="text" maxlength="24" autocomplete="off" ' +
     'placeholder="Type a name…" aria-label="New family name">' +
-    '<div class="pill-row"><button class="pill primary" data-add-family-name>Add name</button></div>' +
+    '<div class="pill-row final-row"><button class="pill primary" data-add-family-name>Add name</button></div>' +
     '<p class="hint" data-family-name-note></p>');
   if (!p) return;
   const reopen = () => { p.close(); chrome(); render(); familyNamesPopup(); };
@@ -549,7 +552,7 @@ function rolesPopup(m) {
           'Add family names with the Family names pill up top and the turns assign by name.'
         ])) +
     voiceRowHTML('roles', false) +
-    '<div class="pill-row"><button class="pill" data-rotate-roles>↻ Rotate roles now</button></div>');
+    '<div class="pill-row final-row"><button class="pill" data-rotate-roles>↻ Rotate roles now</button></div>');
   if (!p) return;
   wireListen(p.backdrop,
     'Family roles. Lead role at this stop: ' + lead.name.replace(/^\S+\s/, '') +
@@ -780,17 +783,18 @@ function deepDivePopup(m) {
                 (familyNames().length ? ' — ' + esc(familyNames().join(', ')) : '') +
                 ': why did we pick this one?'
             ], 'hint') +
+            voiceRowHTML('teaching', true) +
             '<textarea data-together-why placeholder="Each person’s why, in a line or two…" ' +
             'aria-label="Together choice — each person names why">' +
             esc(savedWhy ? savedWhy.text : '') + '</textarea>' +
-            voiceRowHTML('teaching', true) +
-            '<div class="pill-row"><button class="pill primary" data-save-why>Save our whys</button></div>' +
             pointsHTML([
               'Saved on this device as you write.',
               savedWhy && savedWhy.date ? 'Last saved ' + esc(savedWhy.date) + '.' : ''
-            ], 'hint')
+            ], 'hint') +
+            '<div class="pill-row"><button class="pill primary" data-save-why>Save our whys</button></div>'
           : voiceRowHTML('teaching', false)) +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to choices</button></div>');
+        '<div class="pill-row final-row"><button class="pill' +
+        (isFamily() ? '' : ' primary') + '" data-close-nested>Back to choices</button></div>');
       if (!nested) return;
       wireListen(nested.backdrop,
         c.teach + (isFamily() ? ' Together choice: each person names why. Why did we pick this one?' : ''));
@@ -838,12 +842,10 @@ function newHeartPopup(m) {
           'Write a line if you want.',
           'Skipping costs nothing.'
         ])) +
+    voiceRowHTML('New Heart prompt', true) +
     '<textarea id="newHeartNote" placeholder="Write what is turning in your heart… (optional)" aria-label="New Heart note">' +
     esc(S.newHeart[viewI] || '') + '</textarea>' +
-    voiceRowHTML('New Heart prompt', true) +
     (isFamily() ? whoAttributionHTML('Who shared from the heart?', S.newHeartWho[viewI] || []) : '') +
-    '<div class="pill-row"><button class="pill primary" data-save-new-heart>' +
-    (isFamily() ? 'Save shared New Heart line' : 'Save New Heart line') + '</button></div>' +
     '<p class="teach">Promised before the New Testament</p>' +
     pointsHTML([
       'Old Testament preview anchors — exact BSB verses, quoted whole.',
@@ -855,7 +857,9 @@ function newHeartPopup(m) {
     pointsHTML([
       'Saved on this device as you write.',
       'New Heart mode never punishes a quiet heart.'
-    ], 'hint'));
+    ], 'hint') +
+    '<div class="pill-row final-row"><button class="pill primary" data-save-new-heart>' +
+    (isFamily() ? 'Save shared New Heart line' : 'Save New Heart line') + '</button></div>');
   if (!p) return;
   const note = p.backdrop.querySelector('#newHeartNote');
   if (isFamily()) wireWhoAttribution(p.backdrop, S.newHeartWho, viewI);
@@ -872,13 +876,13 @@ function newHeartPopup(m) {
       const a = previewAnchor(btn.dataset.previewAnchor);
       if (!a) return;
       const nested = openPopup('Preview anchor — ' + a.ref,
-        '<p class="hint">Exact BSB verse from the Trail’s ' + esc(a.book) +
-        ' milestones — Scripture, quoted whole, never part of a verse.</p>' +
         '<blockquote class="verse">' + esc(a.verse) + '<br>' +
         '<span class="ref">— ' + esc(a.ref) + ' (BSB)</span></blockquote>' +
         voiceRowHTML('preview verse', false) +
         radarPill(a.ref, viewI) +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to New Heart</button></div>');
+        '<p class="hint">Exact BSB verse from the Trail’s ' + esc(a.book) +
+        ' milestones — Scripture, quoted whole, never part of a verse.</p>' +
+        '<div class="pill-row final-row"><button class="pill primary" data-close-nested>Back to New Heart</button></div>');
       if (!nested) return;
       wireListen(nested.backdrop, a.ref + '. ' + a.verse);
       nested.backdrop.querySelector('[data-close-nested]').addEventListener('click', nested.close);
@@ -890,11 +894,11 @@ function journalPopup(m) {
     const p = openPopup('Trail journal',
       '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
       '<p>' + esc(m.journal) + '</p>' +
+      voiceRowHTML('prompt', true) +
       '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
       esc(S.journal[viewI] || '') + '</textarea>' +
-      voiceRowHTML('prompt', true) +
-      '<div class="pill-row"><button class="pill primary" data-save-note>Save note</button></div>' +
-      pointsHTML(['Saved on this device as you write.'], 'hint'));
+      pointsHTML(['Saved on this device as you write.'], 'hint') +
+      '<div class="pill-row final-row"><button class="pill primary" data-save-note>Save note</button></div>');
     if (!p) return;
     const note = p.backdrop.querySelector('#note');
     wireListen(p.backdrop, 'Trail journal. ' + m.journal);
@@ -913,11 +917,10 @@ function journalPopup(m) {
   const p = openPopup('Family journal — ' + m.book,
     '<p class="hint">Trail family journal prompt — our words, not Scripture.</p>' +
     '<p>Talk together: ' + esc(m.journal) + '</p>' +
+    voiceRowHTML('prompt', true) +
     '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
     esc(S.journal[journalI] || '') + '</textarea>' +
-    voiceRowHTML('prompt', true) +
     whoAttributionHTML('Shared by', S.journalWho[journalI] || []) +
-    '<div class="pill-row"><button class="pill primary" data-save-note>Save dated entry</button></div>' +
     pointsHTML([
       'Saved on this device.',
       'Entries stay on the family journal page — dated, newest first.'
@@ -929,7 +932,8 @@ function journalPopup(m) {
           '<small>' + esc(e.ref) +
           (e.who && e.who.length ? ' · shared by ' + esc(e.who.join(', ')) : '') +
           '</small></button>').join('')
-      : '<p class="hint">No dated entries yet — this stop can be the first.</p>'));
+      : '<p class="hint">No dated entries yet — this stop can be the first.</p>') +
+    '<div class="pill-row final-row"><button class="pill primary" data-save-note>Save dated entry</button></div>');
   if (!p) return;
   const note = p.backdrop.querySelector('#note');
   wireWhoAttribution(p.backdrop, S.journalWho, journalI);
@@ -962,7 +966,7 @@ function journalPopup(m) {
         (e.who && e.who.length
           ? '<p class="hint">Shared by ' + esc(e.who.join(', ')) + '.</p>' : '') +
         voiceRowHTML('entry', false) +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to family journal</button></div>');
+        '<div class="pill-row final-row"><button class="pill primary" data-close-nested>Back to family journal</button></div>');
       if (!nested) return;
       wireListen(nested.backdrop, e.date + '. ' + e.title + '. ' + e.text);
       nested.backdrop.querySelector('[data-close-nested]').addEventListener('click', nested.close);
@@ -994,18 +998,18 @@ function reflectionPopup(m) {
       : (isFamily()
         ? 'Talk together, then save one shared line: What does our family remember from these four stops? Which verse stayed with us, and why?'
         : 'What do you remember from these four stops? Which verse stayed with you, and why?')) + '</p>' +
+    voiceRowHTML('reflection', true) +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
-    voiceRowHTML('reflection', true) +
     (isFamily() ? whoAttributionHTML('Who remembered with us?', S.reflectionWho[viewI] || []) : '') +
-    "<div class=\"pill-row\"><button class=\"pill primary\" data-save-reflection>" +
-    (isFamily() ? 'Save shared reflection' : 'Save reflection') + '</button></div>' +
     pointsHTML(gathered
       ? ['Grace already gathered here — supplies were refilled.',
          'Your note saves on this device as you write.']
       : ['Saving gathers grace: any supply below 3 refills to 3, once at this milestone.',
          'It is a gift, not a wage — skipping costs nothing.',
-         'The pill disappears when you Save &amp; continue.'], 'hint'));
+         'The pill disappears when you Save &amp; continue.'], 'hint') +
+    "<div class=\"pill-row final-row\"><button class=\"pill primary\" data-save-reflection>" +
+    (isFamily() ? 'Save shared reflection' : 'Save reflection') + '</button></div>');
   if (!p) return;
   const note = p.backdrop.querySelector('#reflectionNote');
   if (isFamily()) wireWhoAttribution(p.backdrop, S.reflectionWho, viewI);
@@ -1089,7 +1093,7 @@ function eraPopup(e) {
         '<button class="pill era" data-book="' + j + '">' + esc(b.name) +
         '<small>' + b.count + ' milestones · ' +
         bookProgress(b.name) + '</small></button>').join('') +
-      '<div class="pill-row"><button class="pill primary" data-close-nested>Back to era map</button></div>';
+      '<div class="pill-row final-row"><button class="pill primary" data-close-nested>Back to era map</button></div>';
     wireClose();
     section.querySelector('[data-close-nested]').addEventListener('click', p.close);
     section.querySelectorAll('[data-book]').forEach(btn => {
@@ -1107,13 +1111,13 @@ function eraPopup(e) {
       '<p>' + esc(b.note) + '</p>' +
       '<p>Anchor verses on this book\'s trail:<br>' +
       b.anchors.map(a => '<span class="kw">' + esc(a) + '</span>').join(' ') + '</p>' +
-      '<div class="pill-row"><button class="pill primary" data-play>▶ Walk ' + esc(b.name) + '</button></div>' +
       pointsHTML([
         'Walking a book moves your view to its first milestone.',
         'Saved progress is never overwritten.'
       ], 'hint') +
+      '<div class="pill-row"><button class="pill primary" data-play>▶ Walk ' + esc(b.name) + '</button></div>' +
       radarPill(b.anchors[1] || b.anchors[0]) +
-      '<div class="pill-row"><button class="pill" data-back-era>← Back to ' + esc(e.name) + '</button></div>';
+      '<div class="pill-row final-row"><button class="pill" data-back-era>← Back to ' + esc(e.name) + '</button></div>';
     wireClose();
     section.querySelector('[data-back-era]').addEventListener('click', showEra);
     const play = section.querySelector('[data-play]');
@@ -1121,8 +1125,7 @@ function eraPopup(e) {
       viewI = BOOK_START[b.name] || 0;
       closeTopPopup(); closeTopPopup(); render(); scrollTo(0, 0);
     });
-    const back = section.querySelector('[data-back-era]');
-    if (back) back.focus();
+    if (play) play.focus();
   }
   showEra();
 }
@@ -1145,22 +1148,22 @@ function profilePopup() {
       (prof.id === ROOT.activeProfile ? '✓ ' : '') + esc(prof.name) +
       '<small>Milestone ' + Math.min(prof.state.i + 1, total) + ' of ' + total +
       (prof.state.i >= total ? ' · Whole Bible complete 🎉' : '') + '</small></button>').join('') +
-    (checked
-      ? '<p class="teach">Checked name: ' + esc(checked.name) + '</p>' +
-        '<div class="pill-row">' +
-          '<button class="pill" data-reset-profile>↺ Reset this name</button>' +
-          '<button class="pill" data-delete-profile>Delete this name</button>' +
-        '</div>' +
-        pointsHTML([
-          'Reset or delete touches only the checked name.',
-          'Other names and the family trail stay untouched.'
-        ], 'hint')
-      : '') +
     '<p class="teach">Add a kid</p>' +
     '<input id="profileName" type="text" maxlength="24" autocomplete="off" ' +
     'placeholder="Type a name…" aria-label="New solo profile name">' +
     '<div class="pill-row"><button class="pill primary" data-add-profile>Add name &amp; walk</button></div>' +
-    '<p class="hint" data-profile-note></p>');
+    '<p class="hint" data-profile-note></p>' +
+    (checked
+      ? '<p class="teach">Checked name: ' + esc(checked.name) + '</p>' +
+        pointsHTML([
+          'Reset or delete touches only the checked name.',
+          'Other names and the family trail stay untouched.'
+        ], 'hint') +
+        '<div class="pill-row">' +
+          '<button class="pill" data-reset-profile>↺ Reset this name</button>' +
+          '<button class="pill" data-delete-profile>Delete this name</button>' +
+        '</div>'
+      : ''));
   if (!p) return;
   const choose = id => {
     ROOT.activeProfile = id;
@@ -1181,10 +1184,10 @@ function profilePopup() {
            'Other names and the family trail stay untouched.']
         : ['Only ' + esc(prof.name) + ' and that name’s trail are removed from this device.',
            'Other names and the family trail stay untouched. This cannot be undone.']) +
-      '<div class="pill-row">' +
-        '<button class="pill primary" data-confirm-checked>' +
+      '<div class="pill-row final-row">' +
+        '<button class="pill primary" data-keep-checked data-autofocus>Keep ' + esc(prof.name) + '</button>' +
+        '<button class="pill" data-confirm-checked>' +
           (isReset ? 'Yes, reset ' : 'Yes, delete ') + esc(prof.name) + '</button>' +
-        '<button class="pill" data-keep-checked>Keep ' + esc(prof.name) + '</button>' +
       '</div>');
     if (!c) return;
     c.backdrop.querySelector('[data-keep-checked]').addEventListener('click', c.close);
@@ -1233,6 +1236,40 @@ function guidePopup() {
       'Each pill breaks open, then closes back to the exact trail place you left.',
       'Save & continue moves to the next milestone.'
     ]],
+    ['Solo or family', [
+      'Family mode is shared and needs no name.',
+      'Family names are optional, added with the Family names pill.',
+      'Names only assign role turns and optionally sign shared entries.',
+      'One shared trail — never separate progress.',
+      'Family walks deeper: Talk together questions at every stop.',
+      'Rotating Reader · Verse finder · Prayer roles.',
+      'Shared reflection every 4 milestones.',
+      'A dated family journal page for the era.',
+      'Together deep-dive choices, where each person names why.',
+      'Solo mode keeps prompts as quiet reflection.',
+      'Each kid walks under their own name — tap the name pill to add or switch names.',
+      'Every name keeps its own progress, supplies, journal, and reflections.',
+      'Reset this name or Delete this name acts only on the checked name, after a plain confirm.',
+      'Other names and the family trail stay untouched.',
+      'Switch modes any time with the mode pill.'
+    ]],
+    ['Family depth', [
+      'Family mode walks deeper together; solo is unchanged.',
+      'Talk together: a kid question and a grown-up question at every milestone.',
+      'Family roles — Reader, Verse finder, and Prayer — rotate turns every stop.',
+      'A lead role is named at each milestone; a Rotate roles pill works any time.',
+      'Add family names with the Family names pill up top.',
+      'Role turns then assign by name, rotating every stop.',
+      'Names can optionally sign who shared in Talk together, the shared reflection, and the family journal.',
+      'One shared trail — family names never get separate progress.',
+      'Removing a name only takes it out of future turns; past entries keep the name as written.',
+      'Every 4 milestones, Reflection becomes a shared reflection.',
+      'Talk together, save one shared line, and grace refills low supplies once.',
+      'The family journal is one shared, dated page for the era.',
+      'Deep-dive choices are together choices: after picking, each person names why.',
+      'The family whys save with the milestone.',
+      'All of it is Trail words, not Scripture.'
+    ]],
     ['Reflection — the grace mechanic', [
       'After every 4 milestones, a Reflection pill appears under Deep dive.',
       'Look back at the last four stops.',
@@ -1252,6 +1289,12 @@ function guidePopup() {
       'If supplies run low, grace refills them.',
       'Notice whose hand it is.'
     ]],
+    ['Supplies', [
+      'Old Testament: 🍞 Food, 💧 Water, and ✨ Wonder.',
+      'New Testament New Heart mode: 🕊 Faith, 🌅 Hope, and ❤️ Love.',
+      'Every deep-dive choice gathers +1 of its supply.',
+      'None is wrong and none is punished — in supplies or in tone.'
+    ]],
     ['New Heart mode', [
       'New Heart mode is built in for the New Testament, Matthew through Revelation.',
       'The road turns inward: Jesus, Church & Letters, and Revelation.',
@@ -1267,29 +1310,6 @@ function guidePopup() {
       'Walking back to an Old Testament stop shows Food, Water, and Wonder again.',
       'New Heart prompts are Trail words, not Scripture.'
     ]],
-    ['Supplies', [
-      'Old Testament: 🍞 Food, 💧 Water, and ✨ Wonder.',
-      'New Testament New Heart mode: 🕊 Faith, 🌅 Hope, and ❤️ Love.',
-      'Every deep-dive choice gathers +1 of its supply.',
-      'None is wrong and none is punished — in supplies or in tone.'
-    ]],
-    ['Family depth', [
-      'Family mode walks deeper together; solo is unchanged.',
-      'Talk together: a kid question and a grown-up question at every milestone.',
-      'Family roles — Reader, Verse finder, and Prayer — rotate turns every stop.',
-      'A lead role is named at each milestone; a Rotate roles pill works any time.',
-      'Add family names with the Family names pill up top.',
-      'Role turns then assign by name, rotating every stop.',
-      'Names can optionally sign who shared in Talk together, the shared reflection, and the family journal.',
-      'One shared trail — family names never get separate progress.',
-      'Removing a name only takes it out of future turns; past entries keep the name as written.',
-      'Every 4 milestones, Reflection becomes a shared reflection.',
-      'Talk together, save one shared line, and grace refills low supplies once.',
-      'The family journal is one shared, dated page for the era.',
-      'Deep-dive choices are together choices: after picking, each person names why.',
-      'The family whys save with the milestone.',
-      'All of it is Trail words, not Scripture.'
-    ]],
     ['What is Scripture here', [
       'Only the Verse seed is Scripture.',
       'It is the whole verse, BSB, quoted exactly — never part of a verse.',
@@ -1298,37 +1318,6 @@ function guidePopup() {
       'So are journal prompts and reflection prompts.',
       'So are talk-together questions and New Heart prompts.',
       'So are family roles and together-choice whys.'
-    ]],
-    ['Offline', [
-      'The Trail works offline after your first visit.',
-      'Milestones, verses, and journal prompts are saved on this device.',
-      'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.'
-    ]],
-    ['Whole-Bible map', [
-      'All 66 books are loaded and playable.',
-      '10 eras, 484 milestones, Genesis to Revelation — one continuous trail.',
-      'Tap Era map, then an era, then a book to walk from its first milestone.',
-      'Viewing never overwrites saved progress.',
-      'Each book shows how many of its stops you have walked.',
-      'Assistant manager Leroy playtests each era: what broke, confused, bored, and worked, plus one change.',
-      'His calls shape what gets tuned.'
-    ]],
-    ['Solo or family', [
-      'Family mode is shared and needs no name.',
-      'Family names are optional, added with the Family names pill.',
-      'Names only assign role turns and optionally sign shared entries.',
-      'One shared trail — never separate progress.',
-      'Family walks deeper: Talk together questions at every stop.',
-      'Rotating Reader · Verse finder · Prayer roles.',
-      'Shared reflection every 4 milestones.',
-      'A dated family journal page for the era.',
-      'Together deep-dive choices, where each person names why.',
-      'Solo mode keeps prompts as quiet reflection.',
-      'Each kid walks under their own name — tap the name pill to add or switch names.',
-      'Every name keeps its own progress, supplies, journal, and reflections.',
-      'Reset this name or Delete this name acts only on the checked name, after a plain confirm.',
-      'Other names and the family trail stay untouched.',
-      'Switch modes any time with the mode pill.'
     ]],
     ['Speak & Listen', [
       'Listen pills read aloud with your browser or device voice.',
@@ -1350,6 +1339,15 @@ function guidePopup() {
       'The browser speech service may send your voice to the browser maker.',
       'Typing always works instead.'
     ]],
+    ['Whole-Bible map', [
+      'All 66 books are loaded and playable.',
+      '10 eras, 484 milestones, Genesis to Revelation — one continuous trail.',
+      'Tap Era map, then an era, then a book to walk from its first milestone.',
+      'Viewing never overwrites saved progress.',
+      'Each book shows how many of its stops you have walked.',
+      'Assistant manager Leroy playtests each era: what broke, confused, bored, and worked, plus one change.',
+      'His calls shape what gets tuned.'
+    ]],
     ['Radar for Truth', [
       'The Trail and Radar for Truth read the same exact BSB text.',
       'Every Verse seed carries an “Open in Radar” pill.',
@@ -1364,6 +1362,11 @@ function guidePopup() {
       'Your trail place and journal are saved here.',
       'Radar is free too: no account, no ads.',
       'Radar works offline after its first visit or download.'
+    ]],
+    ['Offline', [
+      'The Trail works offline after your first visit.',
+      'Milestones, verses, and journal prompts are saved on this device.',
+      'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.'
     ]]
   ];
   const p = openPopup('Guide — how the Trail works',
@@ -1379,7 +1382,7 @@ function guidePopup() {
       const nested = openPopup(t[0],
         pointsHTML(t[1].map(esc)) +
         voiceRowHTML('guide', false) +
-        '<div class="pill-row"><button class="pill primary" data-close-nested>Back to Guide</button></div>');
+        '<div class="pill-row final-row"><button class="pill primary" data-close-nested>Back to Guide</button></div>');
       if (!nested) return;
       wireListen(nested.backdrop, t[0] + '. ' + t[1].join(' '));
       nested.backdrop.querySelector('[data-close-nested]').addEventListener('click', nested.close);
@@ -1389,6 +1392,8 @@ function guidePopup() {
 function bookCompletePopup(prevBook, nextM, prevEra, road) {
   const p = openPopup(prevBook + ' complete 🎉',
     '<p class="teach">Grace with setbacks — the journey always continues.</p>' +
+    (road ? '<p class="hint">Trail road event — a game setback, not a Bible event ' +
+      'and not a punishment for any choice.</p><p>' + esc(road) + '</p>' : '') +
     (prevEra ? '<p>Era complete: ' + esc(prevEra) + '. Next era: ' + esc(nextM.era) + '.</p>' : '') +
     (nextM.book === 'Matthew'
       ? pointsHTML([
@@ -1400,11 +1405,9 @@ function bookCompletePopup(prevBook, nextM, prevEra, road) {
       : '') +
     '<p>Next book: <span class="kw">' + esc(nextM.book) + '</span> — first stop ' +
     esc(nextM.title) + ' · ' + esc(nextM.ref) + '.</p>' +
-    (road ? '<p class="hint">Trail road event — a game setback, not a Bible event ' +
-      'and not a punishment for any choice.</p><p>' + esc(road) + '</p>' : '') +
     '<p class="hint">Assistant manager Leroy: playtest note for ' + esc(prevBook) +
     ' — what broke, confused, bored, worked, one change.</p>' +
-    '<div class="pill-row"><button class="pill primary" data-keep-walking>Keep walking →</button></div>');
+    '<div class="pill-row final-row"><button class="pill primary" data-keep-walking>Keep walking →</button></div>');
   if (!p) return;
   p.backdrop.querySelector('[data-keep-walking]').addEventListener('click', p.close);
 }
@@ -1413,7 +1416,7 @@ function roadPopup(text) {
     '<p class="hint">Trail road event — a game setback, not a Bible event and not a punishment for any choice.</p>' +
     '<p class="teach">' + esc(text) + '</p>' +
     voiceRowHTML('road event', false) +
-    '<div class="pill-row"><button class="pill primary" data-close-road>Keep walking</button></div>');
+    '<div class="pill-row final-row"><button class="pill primary" data-close-road>Keep walking</button></div>');
   if (!p) return;
   wireListen(p.backdrop, text);
   p.backdrop.querySelector('[data-close-road]').addEventListener('click', p.close);
@@ -1432,19 +1435,21 @@ function render() {
         'Genesis to Revelation — 66 books, 484 milestones walked.'
       ]) +
       dots() +
+      '<div class="seed-grid">' +
+        (isFamily()
+          ? '<button class="pill seed" id="completeJournalBtn">◎ Family journal<small>dated entries</small></button>'
+          : '') +
+        '<button class="pill seed" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
+      '</div>' +
+      radarPill(TRAIL[total - 1].ref, total) +
+      '<p class="hint">Keep reading in Radar for Truth — same exact BSB text.</p>' +
       pointsHTML([
         'Assistant manager Leroy: playtest report goes to Dad.',
         'What broke · confused · bored · worked · one change.'
       ]) +
-      '<div class="seed-grid">' +
+      '<div class="pill-row">' +
         '<button class="pill seed" id="againBtn">↺ Walk the Trail again<small>start at Creation</small></button>' +
-        '<button class="pill seed" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
-        (isFamily()
-          ? '<button class="pill seed" id="completeJournalBtn">◎ Family journal<small>dated entries</small></button>'
-          : '') +
       '</div>' +
-      radarPill(TRAIL[total - 1].ref, total) +
-      '<p class="hint">Keep reading in Radar for Truth — same exact BSB text.</p>' +
       '</section>';
     $('#againBtn').addEventListener('click', () => {
       /* The one intentional reset: Walk the Trail again. */
@@ -1464,24 +1469,26 @@ function render() {
       '<h2>' + esc(m.title) + '</h2>' +
       dots() +
       '<div class="seed-grid">' +
-        '<button class="pill seed" id="storyBtn">▲ Story<small>what happened</small></button>' +
-        '<button class="pill seed" id="verseBtn">★ Verse<small>' + esc(m.ref) + ' · BSB</small></button>' +
-        '<button class="pill seed" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
-        '<button class="pill seed" id="journalBtn">◎ ' +
-          (isFamily() ? 'Family journal' : 'Journal') + '<small>' +
-          (S.journal[viewI] ? 'note saved ✓' : 'write a line') + '</small></button>' +
         (isFamily()
-          ? '<button class="pill seed" id="talkBtn">💬 Talk together<small>kid + grown-up question</small></button>' +
-            '<button class="pill seed" id="rolesBtn">🧭 Family roles<small>' +
+          ? '<button class="pill seed" id="rolesBtn">🧭 Family roles<small>' +
             esc(familyLeadRole().name) +
             (familyLeadName() ? ' · ' + esc(familyLeadName()) : '') +
             ' leads here</small></button>'
           : '') +
+        '<button class="pill seed" id="storyBtn">▲ Story<small>what happened</small></button>' +
+        '<button class="pill seed" id="verseBtn">★ Verse<small>' + esc(m.ref) + ' · BSB</small></button>' +
+        (isFamily()
+          ? '<button class="pill seed" id="talkBtn">💬 Talk together<small>kid + grown-up question</small></button>'
+          : '') +
+        '<button class="pill seed" id="diveBtn">● Deep dive<small>choose one · none wrong</small></button>' +
         (isNewHeart(viewI)
           ? '<button class="pill seed" id="newHeartBtn">❤️ New Heart<small>' +
             (S.newHeart[viewI] ? 'heart line saved ✓ · inward turn' : 'inward turn · faith hope love') +
             '</small></button>'
           : '') +
+        '<button class="pill seed" id="journalBtn">◎ ' +
+          (isFamily() ? 'Family journal' : 'Journal') + '<small>' +
+          (S.journal[viewI] ? 'note saved ✓' : 'write a line') + '</small></button>' +
         (isReflectionMilestone(viewI)
           ? '<button class="pill seed" id="reflectionBtn">🌱 Reflection<small>' +
             (S.reflectionGrace[viewI] ? 'remembered ✓ · grace gathered' : 'remember the last four · grace') +

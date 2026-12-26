@@ -93,6 +93,9 @@
 - Choices inside are pilled, with one nested level.
 - Closing returns you to the exact place you left.
 - Popups exist only to remove scrolling.
+- Popups follow natural process order: read, choose, write, then Save last.
+- Only a popup's final action row sticks above the keyboard.
+- Voice and who-signing rows never stick.
 - Guide docks on an opaque band.
 - Top docks in flow.
 - Nothing floats over text.
@@ -206,6 +209,14 @@
 - Original code and editorial text: MIT (see LICENSE).
 
 ## Changelog
+
+- `trail-v25-process-steps` (Dec 26, 2026) — natural-process popup standard:
+  - Header, milestone seeds, Guide topics, and completion screens read in process order.
+  - Writing windows put Listen and Speak before the writing box; Save stands last.
+  - Speak privacy points stand before the Speak pill.
+  - Only a popup's final action row sticks; voice and who-signing rows do not.
+  - Reset and Delete stand last, behind a safe Keep default.
+  - Verse text, teachings, supplies, and saved data keys untouched.
 
 - `trail-v24-keyboard-pills` (Dec 26, 2026) — keyboard-range pills:
   - Primary pills stay within keyboard range where it makes sense.

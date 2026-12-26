@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache keyboard pills stage', sw, 'trail-v24-keyboard-pills'],
+  ['sw cache process steps stage', sw, 'trail-v25-process-steps'],
   ['keyboard pills css', css, '--kb-inset'],
   ['keyboard pills js', app, 'keyboardRangePills'],
   ['keyboard viewport resize', index, 'interactive-widget=resizes-content'],
@@ -267,5 +267,112 @@ ok('pill targets 56px', styles.includes('.pill{min-height:56px') && styles.inclu
 ok('pill gaps thumb room', styles.includes('gap:12px;justify-content:center') && styles.includes('gap:14px;margin:16px 0'));
 ok('readme changelog points', readme.includes('trail-v23-points'));
 ok('verse text untouched by points', !app.includes('pointsHTML([esc(m.verse)') && app.includes("'<blockquote class=\"verse\">' + esc(m.verse)"));
+
+/* Natural-process popup standard (Dec 26, 2026): DOM/visual
+   order only — labels, teachings, supply mapping, journal,
+   reflection, New Heart, talk, roles, signing, profile-name
+   order, era/book/anchor order, and data keys preserved. */
+const sliceOf = (src, start, end) => {
+  const a = src.indexOf(start), b = end ? src.indexOf(end, a) : src.length;
+  return a >= 0 && b > a ? src.slice(a, b) : '';
+};
+const ordered = (name, src, needles) => {
+  let at = -1, good = !!src;
+  for (const n of needles) {
+    const j = src.indexOf(n, at + 1);
+    if (j < 0) { good = false; break; }
+    at = j;
+  }
+  ok(name, good);
+};
+ok('readme changelog process steps', readme.includes('trail-v25-process-steps'));
+ok('only final popup row sticks', styles.includes('.popup .pill-row.final-row{') &&
+  !styles.includes('.popup .pill-row{\n  position:sticky'));
+ok('final rows marked', (app.match(/pill-row final-row/g) || []).length >= 12);
+ordered('header process order', index,
+  ['id="modeBtn"', 'id="profileBtn"', 'id="mapBtn"', 'id="themeBtn"', 'id="supplies"']);
+ordered('voice row process order',
+  sliceOf(app, 'function voiceRowHTML', 'function stopListening'),
+  ['data-listen', 'SPEAK_PRIVACY_POINTS.map(esc)', 'data-speak', 'data-voice-status']);
+ok('voice and who rows never final',
+  !sliceOf(app, 'function voiceRowHTML', 'function stopListening').includes('final-row') &&
+  !sliceOf(app, 'function whoAttributionHTML', 'function wireWhoAttribution').includes('final-row'));
+ordered('milestone seeds process order',
+  sliceOf(app, "if (!m) {", "$('#storyBtn')").split("$('#app').innerHTML =\n    '<section class=\"card\">'")[1] || '',
+  ['id="rolesBtn"', 'id="storyBtn"', 'id="verseBtn"', 'id="talkBtn"', 'id="diveBtn"',
+   'id="newHeartBtn"', 'id="journalBtn"', 'id="reflectionBtn"', 'id="backBtn"', 'id="nextBtn"']);
+ordered('completion process order',
+  sliceOf(app, 'Whole Bible complete', "$('#againBtn').addEventListener"),
+  ['Grace with setbacks', 'dots()', 'id="completeJournalBtn"', 'id="completeMapBtn"',
+   'radarPill(TRAIL[total - 1].ref, total)', 'Assistant manager Leroy: playtest report',
+   'id="againBtn"']);
+ordered('deep family why process order',
+  sliceOf(app, 'const nested = openPopup(supplyLabel', 'if (!nested) return;'),
+  ['esc(c.teach)', 'Together choice: each person names why.',
+   "voiceRowHTML('teaching', true)", 'data-together-why',
+   'Saved on this device as you write.', 'data-save-why', 'Back to choices']);
+ok('deep family back plain after save',
+  app.includes("(isFamily() ? '' : ' primary') + '\" data-close-nested>Back to choices"));
+ordered('new heart process order',
+  sliceOf(app, 'function newHeartPopup', 'function journalPopup'),
+  ['New Heart prompt — Trail words', 'esc(newHeartPhase(m))', 'esc(prompt)',
+   '🧒 For kids:', "voiceRowHTML('New Heart prompt', true)", 'id="newHeartNote"',
+   'Who shared from the heart?', 'Promised before the New Testament',
+   'anchors.map', 'Saved on this device as you write.', 'data-save-new-heart']);
+ok('new heart anchors Jeremiah then Ezekiel',
+  app.includes("['Jeremiah 31:33', 'Ezekiel 36:26']"));
+ordered('preview anchor process order',
+  sliceOf(app, "openPopup('Preview anchor", 'wireListen(nested.backdrop, a.ref'),
+  ['<blockquote class="verse">', "voiceRowHTML('preview verse', false)",
+   'radarPill(a.ref, viewI)', 'Exact BSB verse from the Trail’s', 'Back to New Heart']);
+ordered('solo journal process order',
+  sliceOf(app, "openPopup('Trail journal'", '/* Family journal:'),
+  ['Trail journal prompt', 'esc(m.journal)', "voiceRowHTML('prompt', true)",
+   'id="note"', 'Saved on this device as you write.', 'data-save-note']);
+ordered('family journal process order',
+  sliceOf(app, "openPopup('Family journal", 'if (!p) return;\n  const note = p.backdrop.querySelector(\'#note\');\n  wireWhoAttribution'),
+  ['Trail family journal prompt', 'Talk together: ', "voiceRowHTML('prompt', true)",
+   'id="note"', "whoAttributionHTML('Shared by'", 'Saved on this device.',
+   'Family journal page', 'data-save-note']);
+ok('family journal entries newest first', app.includes('S.familyJournal.slice().reverse()'));
+ordered('reflection process order',
+  sliceOf(app, 'function reflectionPopup', 'function eraStops'),
+  ['Trail reflection prompt', 'Four milestones walked',
+   "voiceRowHTML('reflection', true)", 'id="reflectionNote"',
+   'Who remembered with us?', 'Saving gathers grace', 'data-save-reflection']);
+ordered('family names process order',
+  sliceOf(app, 'function familyNamesPopup', 'function talkPopup'),
+  ['One shared family trail', 'Removing a name takes it out',
+   'data-remove-family-name', 'Add a family name', 'data-add-family-name']);
+ordered('solo profiles process order',
+  sliceOf(app, 'function profilePopup', 'const choose = id'),
+  ['ROOT.profiles.map', 'Add a kid', 'data-add-profile', 'Checked name:',
+   'Reset or delete touches only the checked name',
+   'data-reset-profile', 'data-delete-profile']);
+ordered('confirm keep safe before destructive',
+  sliceOf(app, 'const confirmChecked', 'if (!c) return;'),
+  ['pointsHTML(isReset', 'data-keep-checked data-autofocus', 'data-confirm-checked']);
+ok('confirm keep primary, yes plain',
+  app.includes('class="pill primary" data-keep-checked data-autofocus') &&
+  app.includes('class="pill" data-confirm-checked>'));
+ordered('book detail process order',
+  sliceOf(app, 'function showBook', 'showEra();'),
+  ['Walking a book moves your view', 'data-play', 'radarPill(b.anchors',
+   'data-back-era']);
+ok('book detail focuses Walk', app.includes('if (play) play.focus();'));
+ordered('guide topics process order',
+  sliceOf(app, 'function guidePopup', 'function bookCompletePopup'),
+  ["['How to walk',", "['Solo or family',", "['Family depth',",
+   "['Reflection — the grace mechanic',", "['Grace, no game over',",
+   "['Supplies',", "['New Heart mode',", "['What is Scripture here',",
+   "['Speak & Listen',", "['Your journal',", "['Whole-Bible map',",
+   "['Radar for Truth',", "['Offline',"]);
+ordered('book complete process order',
+  sliceOf(app, 'function bookCompletePopup', 'function roadPopup'),
+  ['Grace with setbacks — the journey always continues.',
+   'Trail road event — a game setback', 'Era complete:',
+   '❤️ New Heart mode unlocks', 'Next book:',
+   'Assistant manager Leroy: playtest note', 'data-keep-walking']);
+
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

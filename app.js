@@ -197,7 +197,7 @@ function stopVoice() { stopListening(); stopDictation(); }
    roles and sign shared talk, reflection, and journal entries —
    never separate progress. Names never leave the device. */
 function freshState() {
-  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, gathered:{}, roadEncounters:{}, pendingRoadEncounter:null, pace:'steady', returnFixRecovered:true};
+  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, gathered:{}, roadEncounters:{}, pendingRoadEncounter:null, pace:'steady', remember:{}, chronicle:[], exchanges:{}, gatheredGame:{}, guideLens:null, returnFixRecovered:true};
 }
 function cleanState(raw) {
   const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
@@ -226,6 +226,19 @@ function cleanState(raw) {
   if (!s.roadEncounters || typeof s.roadEncounters !== 'object' || Array.isArray(s.roadEncounters)) s.roadEncounters = {};
   if (!Number.isInteger(s.pendingRoadEncounter) || s.pendingRoadEncounter < 0) s.pendingRoadEncounter = null;
   if (!['linger', 'steady', 'press'].includes(s.pace)) s.pace = 'steady';
+  /* Remaining enrichments (trail-v30): additive keys only, so
+     every older save carries straight across. */
+  if (!s.remember || typeof s.remember !== 'object' || Array.isArray(s.remember)) s.remember = {};
+  if (!Array.isArray(s.chronicle)) s.chronicle = [];
+  s.chronicle = s.chronicle
+    .filter(e => e && typeof e === 'object' && typeof e.text === 'string' && e.text.trim())
+    .map(e => ({date: typeof e.date === 'string' ? e.date.slice(0, 24) : '',
+      kind: typeof e.kind === 'string' ? e.kind.slice(0, 24) : 'road',
+      text: e.text.trim().slice(0, 160)}))
+    .slice(-200);
+  if (!s.exchanges || typeof s.exchanges !== 'object' || Array.isArray(s.exchanges)) s.exchanges = {};
+  if (!s.gatheredGame || typeof s.gatheredGame !== 'object' || Array.isArray(s.gatheredGame)) s.gatheredGame = {};
+  if (!['shepherd', 'scribe', 'steward'].includes(s.guideLens)) s.guideLens = null;
   for (const key of ['talkWho', 'reflectionWho', 'journalWho', 'newHeartWho']) {
     if (!s[key] || typeof s[key] !== 'object' || Array.isArray(s[key])) s[key] = {};
     for (const k of Object.keys(s[key])) {
@@ -511,6 +524,501 @@ const ROAD_ENCOUNTERS = {
 };
 function roadEncounterFor(nextM) {
   return nextM ? ROAD_ENCOUNTERS[nextM.era] || null : null;
+}
+
+/* ---------- Remaining enrichments (trail-v30) ----------
+   Joshua, Dec 27, 2026: build them all, keep harmful stuff
+   out, and slow a fast walker down with depth to linger in —
+   never with a gate. Remember questions, Stones of
+   remembrance, a private Chronicle, Share and trade at era
+   gates, an optional Gather game, and solo guide lenses.
+   Kept out, as before: paraphrased verses, ranking, prices,
+   locked Scripture, hurt, defeat, and game over.
+   Every new prompt is Trail words; Scripture stands only
+   where labeled BSB and quoted whole from the Trail's own
+   milestones. Nothing here blocks Save & continue. */
+function chronicleAdd(kind, text) {
+  const today = new Date().toLocaleDateString();
+  if (S.chronicle.some(e => e.kind === kind && e.text === text && e.date === today)) return;
+  S.chronicle.push({date: today, kind, text});
+  if (S.chronicle.length > 200) S.chronicle = S.chronicle.slice(-200);
+}
+function supplyWord(key, i) {
+  return supplyLabel(key, i).replace(/^\S+\s/, '');
+}
+function gatherSupplyOnce(store, key, i) {
+  /* One gift per milestone per store; learning stays open. */
+  if (store[i]) return false;
+  store[i] = true;
+  S[isNewHeart(i) ? (NEW_HEART_SUPPLY[key] || key) : key]++;
+  return true;
+}
+
+/* Remember: one optional recall question per stop, built from
+   the milestone's own Trail data. A hint is free. Right or
+   missed, the answer is shown kindly beside the exact BSB
+   verse, and the same Wonder (Love in New Heart) gathers
+   once — learning happened either way. No ranking, nothing
+   locked, skipping costs nothing. */
+function rememberQuestion(m) {
+  const kind = ((viewI % 3) + 3) % 3;
+  const near = off => TRAIL[(viewI + off) % TRAIL.length];
+  let q, answer, hint, wrongs;
+  if (kind === 0) {
+    answer = m.keywords[0];
+    q = 'Which keyword belongs to “' + m.title + '”?';
+    hint = 'Hint: it starts with “' + answer.charAt(0) + '” — the Story seed names this stop’s keywords.';
+    wrongs = [near(7).keywords[0], near(31).keywords[0], near(57).keywords[0]];
+  } else if (kind === 1) {
+    answer = m.book;
+    q = 'Which book is “' + m.title + '” (' + m.ref + ') in?';
+    hint = 'Hint: this stop walks in the ' + m.era + ' era.';
+    wrongs = [near(40).book, near(90).book, near(160).book];
+  } else {
+    answer = m.ref;
+    q = 'Which reference goes with “' + m.title + '”?';
+    hint = 'Hint: it stands in ' + m.book + ', in the ' + m.era + ' era.';
+    wrongs = [near(11).ref, near(47).ref, near(101).ref];
+  }
+  const options = [answer];
+  for (const w of wrongs) if (w && !options.includes(w)) options.push(w);
+  /* Deterministic shuffle so the answer is not always first. */
+  const rot = options.length > 1 ? (viewI % options.length) : 0;
+  return {q, answer, hint, options: options.slice(rot).concat(options.slice(0, rot))};
+}
+function rememberPopup(m) {
+  const item = rememberQuestion(m);
+  const already = !!S.remember[viewI];
+  const gift = isNewHeart(viewI) ? 'love' : 'wonder';
+  const p = openPopup('🧠 Remember — ' + m.title,
+    pointsHTML([
+      'Trail recall question — our words, not Scripture.',
+      'Optional, and skipping costs nothing.',
+      'A hint is free, and a miss is met kindly.',
+      already
+        ? 'Already remembered here — play again for the joy of it.'
+        : 'Right or missed, the same +1 ' + supplyWord(gift, viewI) + ' gathers once. Learning happened either way.'
+    ], 'hint') +
+    '<p class="teach">' + esc(item.q) + '</p>' +
+    voiceRowHTML('remember question', false) +
+    '<div data-remember-body>' +
+      '<div class="pill-row"><button class="pill" data-remember-hint>💡 Show a hint</button></div>' +
+      '<p class="hint" data-remember-hint-text role="status"></p>' +
+      item.options.map(o =>
+        '<button class="pill choice" data-remember-option="' + esc(o) + '">' + esc(o) + '</button>').join('') +
+    '</div>');
+  if (!p) return;
+  wireListen(p.backdrop, 'Remember. ' + item.q + ' Choices: ' + item.options.join('. ') + '.');
+  p.backdrop.querySelector('[data-remember-hint]').addEventListener('click', () => {
+    p.backdrop.querySelector('[data-remember-hint-text]').textContent = item.hint;
+  });
+  p.backdrop.querySelectorAll('[data-remember-option]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const picked = btn.dataset.rememberOption;
+      const right = picked === item.answer;
+      const gathered = gatherSupplyOnce(S.remember, gift, viewI);
+      if (gathered) chronicleAdd('remember', 'Remembered at ' + m.title + ' (' + m.ref + ')');
+      save(); chrome();
+      const body = p.backdrop.querySelector('[data-remember-body]');
+      body.innerHTML =
+        '<p class="teach">' + (right
+          ? '✓ Yes — ' + esc(item.answer) + '. Well remembered.'
+          : 'Good try. The answer is ' + esc(item.answer) + ' — now it is yours to carry.') + '</p>' +
+        pointsHTML([
+          gathered
+            ? 'Gathered +1 ' + supplyWord(gift, viewI) + '.'
+            : 'Already gathered here — nothing lost, nothing owed.',
+          'No ranking, and nothing was locked behind this question.',
+          'The exact verse stands below, and in the Verse seed any time.'
+        ]) +
+        '<blockquote class="verse">' + esc(m.verse) + '<br>' +
+        '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
+        '<p class="hint">Exact BSB verse, quoted whole — Scripture.</p>' +
+        radarPill(m.ref, viewI) +
+        '<div class="pill-row final-row"><button class="pill primary" data-remember-done>Keep walking →</button></div>';
+      const done = body.querySelector('[data-remember-done]');
+      done.addEventListener('click', p.close);
+      done.focus();
+    });
+  });
+}
+
+/* Stones of remembrance: one marker per book, placed when the
+   book is fully walked. A stone marks memory; it never gates
+   Scripture — every anchor verse stays reachable through the
+   Era map, the Verse seeds, and Radar, walked or not. */
+function bookStone(book) {
+  const [start, end] = bookRange(book.name);
+  const done = S.done.filter(j => j >= start && j <= end).length;
+  const total = end - start + 1;
+  const anchor = TRAIL.find(x => x.ref === (book.anchors[1] || book.anchors[0])) || TRAIL[start];
+  return {book, done, total, placed: done >= total, anchor};
+}
+function stonesPopup() {
+  const stones = ERAS.flatMap(e => e.books.map(b => bookStone(b)));
+  const placed = stones.filter(s => s.placed).length;
+  const p = openPopup('🪨 Stones of remembrance', '<div data-stones-body></div>');
+  if (!p) return;
+  const section = p.backdrop.querySelector('.popup');
+  const body = () => section.querySelector('[data-stones-body]');
+  function wireClose() {
+    section.querySelector('.close').addEventListener('click', p.close);
+  }
+  function showShelf() {
+    section.setAttribute('aria-label', 'Stones of remembrance');
+    section.innerHTML =
+      '<button class="close" aria-label="Close">✕</button>' +
+      '<h2>🪨 Stones of remembrance</h2>' +
+      pointsHTML([
+        placed + ' of 66 stones placed — one for each book fully walked.',
+        'A stone marks where you have walked. It never locks a verse.',
+        'Unwalked books still open through the Era map and Radar.',
+        'Tap a stone to read its anchor verse, exact BSB.'
+      ], 'hint') +
+      stones.map((s, j) =>
+        '<button class="pill choice" data-stone="' + j + '">' +
+        (s.placed ? '🪨 ✓ ' : '○ ') + esc(s.book.name) +
+        '<small>' + (s.placed
+          ? 'stone placed · ' + esc(s.anchor.ref)
+          : 'not walked yet · ' + s.done + ' of ' + s.total + ' stops') +
+        '</small></button>').join('') +
+      '<div class="pill-row final-row"><button class="pill primary" data-stones-close>Back to the road</button></div>';
+    wireClose();
+    section.querySelector('[data-stones-close]').addEventListener('click', p.close);
+    section.querySelectorAll('[data-stone]').forEach(btn => {
+      btn.addEventListener('click', () => showStone(stones[Number(btn.dataset.stone)]));
+    });
+  }
+  function showStone(s) {
+    section.setAttribute('aria-label', s.book.name + ' stone');
+    section.innerHTML =
+      '<button class="close" aria-label="Close">✕</button>' +
+      '<h2>' + (s.placed ? '🪨 ✓ ' : '○ ') + esc(s.book.name) + '</h2>' +
+      '<p class="teach">' + esc(s.book.note) + '</p>' +
+      pointsHTML([
+        s.placed
+          ? 'Stone placed — this book is fully walked.'
+          : 'Not walked yet — ' + s.done + ' of ' + s.total + ' stops walked. The verse below is yours already.',
+        'Theme words above are Trail words, not Scripture.',
+        'The anchor verse below is exact BSB, quoted whole.'
+      ], 'hint') +
+      '<blockquote class="verse">' + esc(s.anchor.verse) + '<br>' +
+      '<span class="ref">— ' + esc(s.anchor.ref) + ' (BSB)</span></blockquote>' +
+      radarPill(s.anchor.ref) +
+      '<div class="pill-row"><button class="pill primary" data-stone-walk>▶ Walk ' + esc(s.book.name) + '</button></div>' +
+      '<div class="pill-row final-row"><button class="pill" data-stone-back>← Back to the stones</button></div>';
+    wireClose();
+    section.querySelector('[data-stone-back]').addEventListener('click', showShelf);
+    section.querySelector('[data-stone-walk]').addEventListener('click', () => {
+      viewI = BOOK_START[s.book.name] || 0;
+      while (stack.length) closeTopPopup();
+      render(); scrollTo(0, 0);
+    });
+    const walk = section.querySelector('[data-stone-walk]');
+    if (walk) walk.focus();
+  }
+  showShelf();
+}
+
+/* Chronicle: a private timeline of the walk on this device.
+   Counts and dated entries only — no ranking, no best, no
+   victory or defeat. Copy leaves the device only when the
+   walker taps Copy. */
+function chronicleSummary() {
+  const booksDone = ERAS.flatMap(e => e.books).filter(b => bookStone(b).placed).length;
+  const notes = Object.values(S.journal).filter(t => typeof t === 'string' && t.trim()).length;
+  const reflections = Object.values(S.reflections).filter(t => typeof t === 'string' && t.trim()).length;
+  return [
+    S.done.length + ' of 484 milestones walked.',
+    booksDone + ' of 66 books complete · ' + booksDone + ' stones placed.',
+    Object.keys(S.remember).length + ' Remember questions answered.',
+    Object.keys(S.roadEncounters).length + ' road encounters met.',
+    notes + ' journal notes · ' + reflections + ' Evening Camp reflections saved.',
+    isFamily()
+      ? S.familyJournal.length + ' dated family journal entries.'
+      : 'Solo trail — your words stay on this device.'
+  ];
+}
+function chroniclePopup() {
+  const entries = S.chronicle.slice().reverse();
+  const p = openPopup('📜 Trail Chronicle',
+    pointsHTML([
+      'Your private timeline, on this device only.',
+      'No ranking and no best — just where grace has carried the walk.',
+      'Copying is the only road out, and only when you tap it.'
+    ], 'hint') +
+    pointsHTML(chronicleSummary()) +
+    (entries.length
+      ? '<p class="teach">Dated entries, newest first</p>' +
+        entries.map(e => '<p class="hint">' + esc(e.date) + ' · ' + esc(e.text) + '</p>').join('')
+      : '<p class="hint">No dated entries yet — finishing a book, meeting a road encounter, or saving an Evening Camp reflection starts the timeline.</p>') +
+    '<p class="hint" data-chronicle-status role="status"></p>' +
+    '<div class="pill-row final-row">' +
+      '<button class="pill" data-chronicle-copy>Copy my Chronicle</button>' +
+      '<button class="pill primary" data-chronicle-done>Back to the road</button>' +
+    '</div>');
+  if (!p) return;
+  p.backdrop.querySelector('[data-chronicle-done]').addEventListener('click', p.close);
+  p.backdrop.querySelector('[data-chronicle-copy]').addEventListener('click', async () => {
+    const text = 'Adventure Bible Trail — Chronicle\n' +
+      chronicleSummary().join('\n') + '\n' +
+      entries.map(e => e.date + ' · ' + e.text).join('\n');
+    const status = p.backdrop.querySelector('[data-chronicle-status]');
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Copied ✓ — paste it where you want to keep it.';
+    } catch (e) {
+      status.textContent = text;
+    }
+  });
+}
+
+/* Share and trade at era gates: stewardship without money.
+   Exchange one surplus for one needed, give one away for a
+   talk prompt, or rest and receive grace. No prices, no
+   scarcity punishment — a supply never drops below 1 here,
+   and Evening Camp grace stands either way. */
+function isEraGate(i) {
+  return i > 0 && TRAIL[i] && TRAIL[i - 1] && TRAIL[i].era !== TRAIL[i - 1].era;
+}
+const SHARE_PROMPTS = [
+  'Talk together: Who near us could use a share of what we have this week?',
+  'Talk together: What has God given our family that grows when we give it away?',
+  'Talk together: Where have we received kindness we can pass on?'
+];
+function exchangePopup(m) {
+  const keys = supplyKeys(viewI);
+  const baseKeys = isNewHeart(viewI) ? ['food', 'water', 'wonder'] : keys;
+  const state = S.exchanges[viewI] || (S.exchanges[viewI] = {});
+  const p = openPopup('🤝 Share and trade — ' + m.era,
+    pointsHTML([
+      'Trail stewardship at the era gate — our words, not Scripture.',
+      'No money and no prices. Nobody here can be priced out of the road.',
+      'A supply never drops below 1 here, and Evening Camp grace stands either way.',
+      'Each kindness works once at this gate. Walking on costs nothing.'
+    ], 'hint') +
+    '<div data-exchange-body></div>');
+  if (!p) return;
+  const body = p.backdrop.querySelector('[data-exchange-body]');
+  function draw(note) {
+    const surplus = baseKeys.filter(k => S[isNewHeart(viewI) ? NEW_HEART_SUPPLY[k] : k] > 1);
+    body.innerHTML =
+      (note ? '<p class="teach">' + esc(note) + '</p>' : '') +
+      '<p class="teach">Exchange one surplus for one needed</p>' +
+      (state.exchanged
+        ? '<p class="hint">✓ Exchanged at this gate.</p>'
+        : surplus.length
+          ? surplus.map(from => baseKeys.filter(to => to !== from).map(to =>
+              '<button class="pill choice" data-exchange="' + from + ':' + to + '">' +
+              'Give 1 ' + esc(supplyWord(from, viewI)) + ' → receive 1 ' + esc(supplyWord(to, viewI)) +
+              '</button>').join('')).join('')
+          : '<p class="hint">Nothing surplus to exchange right now — grace at Evening Camp refills what runs low.</p>') +
+      '<p class="teach">Give one away</p>' +
+      (state.given
+        ? '<p class="hint">✓ Given at this gate. ' + esc(SHARE_PROMPTS[viewI % SHARE_PROMPTS.length]) + '</p>'
+        : surplus.length
+          ? surplus.map(from =>
+              '<button class="pill choice" data-give="' + from + '">Give 1 ' +
+              esc(supplyWord(from, viewI)) + ' away<small>gather +1 ' +
+              esc(supplyWord(isNewHeart(viewI) ? 'love' : 'wonder', viewI)) + ' · a talk prompt opens</small></button>').join('')
+          : '<p class="hint">Nothing surplus to give right now — a kind word still travels free.</p>') +
+      '<p class="teach">Rest and receive grace</p>' +
+      (state.rested
+        ? '<p class="hint">✓ Rested at this gate — grace received.</p>'
+        : '<div class="pill-row"><button class="pill" data-rest>🏕 Rest — low supplies refill to 3</button></div>') +
+      '<div class="pill-row final-row"><button class="pill primary" data-exchange-done>Keep walking →</button></div>';
+    body.querySelector('[data-exchange-done]').addEventListener('click', p.close);
+    body.querySelectorAll('[data-exchange]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [from, to] = btn.dataset.exchange.split(':');
+        const fromKey = isNewHeart(viewI) ? NEW_HEART_SUPPLY[from] : from;
+        const toKey = isNewHeart(viewI) ? NEW_HEART_SUPPLY[to] : to;
+        if (state.exchanged || S[fromKey] <= 1) return;
+        S[fromKey]--; S[toKey]++; state.exchanged = true;
+        chronicleAdd('exchange', 'Shared and traded at the ' + m.era + ' gate');
+        save(); chrome();
+        draw('Exchanged with thanks. The road provides, and so do neighbors.');
+      });
+    });
+    body.querySelectorAll('[data-give]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const from = btn.dataset.give;
+        const fromKey = isNewHeart(viewI) ? NEW_HEART_SUPPLY[from] : from;
+        if (state.given || S[fromKey] <= 1) return;
+        S[fromKey]--;
+        S[isNewHeart(viewI) ? 'love' : 'wonder']++;
+        state.given = true;
+        chronicleAdd('exchange', 'Gave a supply away at the ' + m.era + ' gate');
+        save(); chrome();
+        draw(SHARE_PROMPTS[viewI % SHARE_PROMPTS.length]);
+      });
+    });
+    const rest = body.querySelector('[data-rest]');
+    if (rest) rest.addEventListener('click', () => {
+      if (state.rested) return;
+      supplyKeys(viewI).forEach(k => { if (S[k] < 3) S[k] = 3; });
+      state.rested = true;
+      chronicleAdd('exchange', 'Rested and received grace at the ' + m.era + ' gate');
+      save(); chrome();
+      draw('Rested. Grace refilled what was low — a gift, not a wage.');
+    });
+  }
+  draw('');
+}
+
+/* Gather: an optional, unhurried tap game. Large labeled
+   targets, shapes and words never color alone, no timer,
+   and a thistle is simply left — no loss, ever. Gathering
+   all six good things gathers +1 of each supply once per
+   milestone; Evening Camp grace gives the same refill to
+   anyone who skips. */
+function gatherTiles(m) {
+  const good = isNewHeart(viewI)
+    ? [{icon:'🕊', label:'Faith'}, {icon:'🌅', label:'Hope'}, {icon:'❤️', label:'Love'},
+       {icon:'🕊', label:'Faith'}, {icon:'🌅', label:'Hope'}, {icon:'❤️', label:'Love'}]
+    : [{icon:'🍞', label:'Bread'}, {icon:'💧', label:'Water'}, {icon:'✨', label:'Wonder'},
+       {icon:'🍞', label:'Bread'}, {icon:'💧', label:'Water'}, {icon:'✨', label:'Wonder'}];
+  const tiles = good.concat([
+    {icon:'🌿', label:'Thistle — leave it', thistle:true},
+    {icon:'🌿', label:'Thistle — leave it', thistle:true},
+    {icon:'🪨', label:'Stone — rest a moment', stone:true},
+    {icon:'🪨', label:'Stone — rest a moment', stone:true},
+    {icon:'🌿', label:'Thistle — leave it', thistle:true},
+    {icon:'🪨', label:'Stone — rest a moment', stone:true}
+  ]);
+  /* Deterministic shuffle per milestone. */
+  let seed = (viewI + 1) * 2654435761 % 4294967296;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  for (let j = tiles.length - 1; j > 0; j--) {
+    const k = Math.floor(rand() * (j + 1));
+    [tiles[j], tiles[k]] = [tiles[k], tiles[j]];
+  }
+  return tiles;
+}
+function gatherPopup(m) {
+  const tiles = gatherTiles(m);
+  const already = !!S.gatheredGame[viewI];
+  let found = 0;
+  const p = openPopup('🧺 Gather — ' + m.title,
+    pointsHTML([
+      'Optional Trail game — our words, not Scripture.',
+      'No timer and no hurry. Tap the good things to gather them.',
+      'A thistle is simply left — tapping one costs nothing.',
+      already
+        ? 'Already gathered here — play again for the joy of it.'
+        : 'Gather all six good things for +1 of each supply, once here. Skipping costs nothing; Evening Camp grace refills either way.'
+    ], 'hint') +
+    '<p class="hint" data-gather-status role="status">Gathered 0 of 6 good things.</p>' +
+    '<div class="gather-grid" role="group" aria-label="Gather game tiles">' +
+    tiles.map((t, j) =>
+      '<button class="pill gather-tile" data-gather-tile="' + j + '" aria-pressed="false">' +
+      t.icon + ' ' + esc(t.label) + '</button>').join('') +
+    '</div>' +
+    '<div data-gather-done></div>' +
+    '<div class="pill-row final-row"><button class="pill primary" data-gather-close>Keep walking →</button></div>');
+  if (!p) return;
+  p.backdrop.querySelector('[data-gather-close]').addEventListener('click', p.close);
+  const status = p.backdrop.querySelector('[data-gather-status]');
+  p.backdrop.querySelectorAll('[data-gather-tile]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = tiles[Number(btn.dataset.gatherTile)];
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      if (t.thistle) {
+        status.textContent = 'Leave the thistle — no loss, no harm. Keep gathering the good things.';
+        return;
+      }
+      if (t.stone) {
+        status.textContent = 'A resting stone. Breathe, then keep gathering — there is no hurry.';
+        return;
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = '✓ ' + t.icon + ' ' + t.label + ' gathered';
+      found++;
+      status.textContent = 'Gathered ' + found + ' of 6 good things.';
+      if (found >= 6) {
+        const gathered = !S.gatheredGame[viewI];
+        if (gathered) {
+          S.gatheredGame[viewI] = true;
+          supplyKeys(viewI).forEach(k => { S[k]++; });
+          chronicleAdd('gather', 'Gathered at ' + m.title + ' (' + m.ref + ')');
+          save(); chrome();
+        }
+        p.backdrop.querySelector('[data-gather-done]').innerHTML =
+          '<p class="teach">🧺 Basket full — well gathered, at your own pace.</p>' +
+          pointsHTML([
+            gathered
+              ? 'Gathered +1 of each supply.'
+              : 'Already gathered here — nothing lost, nothing owed.',
+            'No timer was running, and no thistle could hurt you.'
+          ]);
+      }
+    });
+  });
+}
+
+/* Solo guide lenses: Shepherd, Scribe, and Steward as prompt
+   lenses, never stat classes. Family mode already rotates
+   Reader · Verse finder · Prayer, so lenses are solo only. */
+const GUIDE_LENSES = [
+  {id:'shepherd', label:'🐑 Shepherd', focus:'care and rest',
+   prompts:['Who needs gentle care near this stop — including you?',
+     'Where is rest being offered in this verse?',
+     'What would moving at a shepherd’s pace look like here?']},
+  {id:'scribe', label:'✒️ Scribe', focus:'words and memory',
+   prompts:['Which one word from this verse do you want to carry all week?',
+     'Say the reference out loud once — ' + 'memory grows by hearing.',
+     'What keyword from the Story seed ties to the verse?']},
+  {id:'steward', label:'🤲 Steward', focus:'sharing and provision',
+   prompts:['What has been placed in your hands at this stop?',
+     'Who could share in what this verse shows?',
+     'Where is God providing before you even ask?']}
+];
+function guideLens() {
+  return GUIDE_LENSES.find(l => l.id === S.guideLens) || null;
+}
+function guideLensPrompt(m) {
+  const lens = guideLens();
+  if (!lens) return '';
+  return lens.prompts[((viewI % lens.prompts.length) + lens.prompts.length) % lens.prompts.length];
+}
+function guideLensPopup(m) {
+  const p = openPopup('🧭 Guide lens — solo walk',
+    pointsHTML([
+      'Trail prompt lens — our words, not Scripture.',
+      'A lens changes which question you carry, never your supplies or progress.',
+      'Family mode rotates Reader · Verse finder · Prayer instead.',
+      'Change or lay down your lens any time. Skipping costs nothing.'
+    ], 'hint') +
+    '<div data-lens-body></div>');
+  if (!p) return;
+  const body = p.backdrop.querySelector('[data-lens-body]');
+  function draw() {
+    body.innerHTML =
+      GUIDE_LENSES.map(l =>
+        '<button class="pill choice" data-lens="' + l.id + '" aria-pressed="' +
+        (S.guideLens === l.id ? 'true' : 'false') + '">' +
+        (S.guideLens === l.id ? '✓ ' : '') + esc(l.label) +
+        '<small>notices ' + esc(l.focus) + '</small></button>').join('') +
+      (guideLens()
+        ? '<p class="teach">' + esc(guideLens().label) + ' at “' + esc(m.title) + '”:</p>' +
+          '<p>' + esc(guideLensPrompt(m)) + '</p>' +
+          '<div class="pill-row"><button class="pill" data-lens-none>Lay the lens down</button></div>'
+        : '<p class="hint">No lens chosen — the road is yours either way.</p>') +
+      '<div class="pill-row final-row"><button class="pill primary" data-lens-done>Keep walking →</button></div>';
+    body.querySelector('[data-lens-done]').addEventListener('click', p.close);
+    body.querySelectorAll('[data-lens]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        S.guideLens = btn.dataset.lens;
+        save(); draw(); render();
+      });
+    });
+    const none = body.querySelector('[data-lens-none]');
+    if (none) none.addEventListener('click', () => {
+      S.guideLens = null;
+      save(); draw(); render();
+    });
+  }
+  draw();
 }
 
 /* ---------- Family depth (Joshua, Dec 25, 2026 ~5:38 PM) ----------
@@ -1177,6 +1685,7 @@ function reflectionPopup(m) {
     if (!S.reflectionGrace[viewI]) {
       supplyKeys(viewI).forEach(k => { if (S[k] < 3) S[k] = 3; });
       S.reflectionGrace[viewI] = true;
+      chronicleAdd('camp', 'Evening Camp at ' + m.title + ' (' + m.ref + ')');
     }
     save(); chrome();
     const btn = document.querySelector('#reflectionBtn small');
@@ -1213,8 +1722,12 @@ function mapPopup() {
       'New Heart mode is built in for the New Testament, Matthew through Revelation.',
       'The journey turns inward; supplies shift to Faith, Hope, and Love.',
       'Every stop carries a New Heart seed.'
-    ], 'hint'));
+    ], 'hint') +
+    '<button class="pill choice" data-open-stones>🪨 Stones of remembrance<small>one stone per book walked · verses never locked</small></button>' +
+    '<button class="pill choice" data-open-chronicle>📜 Trail Chronicle<small>your private timeline on this device</small></button>');
   if (!p) return;
+  p.backdrop.querySelector('[data-open-stones]').addEventListener('click', stonesPopup);
+  p.backdrop.querySelector('[data-open-chronicle]').addEventListener('click', chroniclePopup);
   p.backdrop.querySelectorAll('[data-era]').forEach(btn => {
     btn.addEventListener('click', () => eraPopup(ERAS[Number(btn.dataset.era)]));
   });
@@ -1438,6 +1951,46 @@ function guidePopup() {
       'No choice can hurt your supplies, progress, or journal.',
       'Scripture is never locked behind an encounter.'
     ]],
+    ['Remember & Gather — slow down kindly', [
+      'Every stop carries a Remember seed: one optional recall question.',
+      'A hint is free, and a miss is met kindly with the answer.',
+      'Right or missed, the same +1 Wonder gathers once — Love in New Heart mode.',
+      'Learning happened either way. No ranking, nothing locked.',
+      'The Gather seed is an optional, unhurried tap game.',
+      'No timer. Large labeled tiles, shapes and words, never color alone.',
+      'A thistle is simply left — tapping one costs nothing.',
+      'Gather all six good things for +1 of each supply, once per stop.',
+      'Skipping either costs nothing; Evening Camp grace refills either way.',
+      'These seeds slow a fast walker with depth, never with a gate.'
+    ]],
+    ['Stones & Chronicle', [
+      'Stones of remembrance stand inside the Era map.',
+      'One stone per book, placed when the book is fully walked.',
+      'A stone marks memory; it never locks a verse.',
+      'Unwalked books still open through the Era map and Radar.',
+      'Each stone reads its anchor verse, exact BSB, quoted whole.',
+      'The Trail Chronicle is your private timeline on this device.',
+      'Milestones, books, Remember questions, encounters, and dated entries.',
+      'No ranking and no best — just where grace has carried the walk.',
+      'Copying is the only road out, and only when you tap Copy.'
+    ]],
+    ['Share and trade — era gates', [
+      'At each era gate, a Share and trade seed stands under Remember.',
+      'Exchange one surplus supply for one needed supply.',
+      'Give one away and a talk-together prompt opens.',
+      'Or rest and receive grace: low supplies refill to 3.',
+      'No money and no prices. Nobody can be priced out of the road.',
+      'A supply never drops below 1 here.',
+      'Each kindness works once at that gate. Walking on costs nothing.'
+    ]],
+    ['Guide lenses — solo walk', [
+      'Solo walkers may carry a guide lens: Shepherd, Scribe, or Steward.',
+      'Shepherd notices care and rest. Scribe notices words and memory. Steward notices sharing and provision.',
+      'A lens changes which question you carry at each stop.',
+      'It never changes supplies, progress, or what is unlocked.',
+      'Family mode rotates Reader · Verse finder · Prayer instead.',
+      'Change or lay down your lens any time.'
+    ]],
     ['Grace, no game over', [
       'There is no game over.',
       'Road setbacks are Trail game events, invented for the walk.',
@@ -1470,11 +2023,12 @@ function guidePopup() {
       'New Heart prompts are Trail words, not Scripture.'
     ]],
     ['What is Scripture here', [
-      'Scripture stands only where it is labeled BSB and quoted whole: the Verse seed, the Evening Camp verse, and the two New Heart preview anchors.',
+      'Scripture stands only where it is labeled BSB and quoted whole: the Verse seed, the Evening Camp verse, the Remember answer verse, the Stones anchor verse, and the two New Heart preview anchors.',
       'It is the whole verse, BSB, quoted exactly — never part of a verse.',
       'Story summaries are Trail words about the verse, labeled as such.',
       'So are deep-dive teachings, road setbacks, and road encounters.',
       'So are journal prompts, reflection prompts, Trail weather, and pace.',
+      'So are Remember questions, the Gather game, Share and trade, and guide lenses.',
       'So are talk-together questions and New Heart prompts.',
       'So are family roles and together-choice whys.',
       'Scene art is a Trail illustration — an imagined road scene, not a Bible picture.'
@@ -1541,9 +2095,9 @@ function guidePopup() {
      nested topic windows are unchanged. */
   const groups = [
     ['Start here', [0, 1, 2]],
-    ['On the road', [3, 4, 5, 6, 7]],
-    ['Trust & tools', [8, 9, 10]],
-    ['Roads out', [11, 12, 13, 14]]
+    ['On the road', [3, 4, 5, 6, 7, 8, 9, 10, 11]],
+    ['Trust & tools', [12, 13, 14]],
+    ['Roads out', [15, 16, 17, 18]]
   ];
   const p = openPopup('Guide — how the Trail works',
     pointsHTML([
@@ -1583,6 +2137,7 @@ function bookCompletePopup(prevBook, nextM, prevEra, road) {
           'Jeremiah 31:33 and Ezekiel 36:26 preview the promise inside it.'
         ])
       : '') +
+    '<p class="hint">🪨 A stone of remembrance stands for ' + esc(prevBook) + ' in the Era map.</p>' +
     '<p>Next book: <span class="kw">' + esc(nextM.book) + '</span> — first stop ' +
     esc(nextM.title) + ' · ' + esc(nextM.ref) + '.</p>' +
     (encounter
@@ -1636,6 +2191,7 @@ function roadEncounterPopup(nextM) {
   const finish = choice => {
     if (S.roadEncounters[viewI]) return;
     S.roadEncounters[viewI] = choice ? choice.label : 'Walk on';
+    chronicleAdd('encounter', 'Road encounter: ' + encounter.title + ' — ' + S.roadEncounters[viewI]);
     if (S.pendingRoadEncounter === viewI) S.pendingRoadEncounter = null;
     if (choice) {
       const key = isNewHeart(viewI) ? (NEW_HEART_SUPPLY[choice.supply] || choice.supply) : choice.supply;
@@ -1688,6 +2244,8 @@ function render() {
           ? '<h3 class="seed-heading">Remember</h3>' +
             '<button class="pill seed seed-wide" id="completeJournalBtn">◎ Family journal<small>dated entries</small></button>'
           : '') +
+        '<button class="pill seed" id="completeStonesBtn">🪨 Stones<small>66 books remembered</small></button>' +
+        '<button class="pill seed" id="completeChronicleBtn">📜 Chronicle<small>your private timeline</small></button>' +
         '<h3 class="seed-heading">Roads out</h3>' +
         '<button class="pill seed seed-wide" id="completeMapBtn">🗺 Era map<small>whole Bible</small></button>' +
       '</div>' +
@@ -1705,10 +2263,14 @@ function render() {
       /* The one intentional reset: Walk the Trail again. */
       S.i = 0; viewI = 0; S.done = []; S.reflectionGrace = {}; S.gathered = {};
       S.roadEncounters = {}; S.pendingRoadEncounter = null;
+      S.remember = {}; S.exchanges = {}; S.gatheredGame = {};
+      chronicleAdd('road', 'Walked the Trail again from Creation');
       S.food = 3; S.water = 3; S.wonder = 3; S.faith = 3; S.hope = 3; S.love = 3;
       save(); render(); scrollTo(0, 0);
     });
     $('#completeMapBtn').addEventListener('click', mapPopup);
+    $('#completeStonesBtn').addEventListener('click', stonesPopup);
+    $('#completeChronicleBtn').addEventListener('click', chroniclePopup);
     const completeJournalBtn = $('#completeJournalBtn');
     if (completeJournalBtn) completeJournalBtn.addEventListener('click', () =>
       journalPopup(TRAIL[total - 1]));
@@ -1752,6 +2314,20 @@ function render() {
             (S.reflectionGrace[viewI] ? 'Reflection remembered ✓ · grace gathered' : 'Reflection · remember the last four · grace') +
             '</small></button>'
           : '') +
+        '<button class="pill seed" id="rememberBtn">🧠 Remember<small>' +
+          (S.remember[viewI] ? 'remembered ✓ · play again' : 'one kind question · hint free') +
+          '</small></button>' +
+        '<button class="pill seed" id="gatherBtn">🧺 Gather<small>' +
+          (S.gatheredGame[viewI] ? 'basket gathered ✓ · play again' : 'optional · no timer · no hurry') +
+          '</small></button>' +
+        (isEraGate(viewI)
+          ? '<button class="pill seed seed-wide" id="exchangeBtn">🤝 Share and trade<small>era gate · no money, no prices</small></button>'
+          : '') +
+        (!isFamily()
+          ? '<button class="pill seed seed-wide" id="lensBtn">🧭 Guide lens<small>' +
+            (guideLens() ? esc(guideLens().label) + ' · ' + esc(guideLensPrompt(m)) : 'Shepherd · Scribe · Steward — optional') +
+            '</small></button>'
+          : '') +
       '</div>' +
       '<div class="pill-row milestone-nav">' +
         '<button class="pill" id="backBtn"' + (viewI === 0 ? ' disabled' : '') + '>← Back</button>' +
@@ -1775,6 +2351,12 @@ function render() {
   if (reflectionBtn) reflectionBtn.addEventListener('click', () => reflectionPopup(m));
   const encounterBtn = $('#encounterBtn');
   if (encounterBtn) encounterBtn.addEventListener('click', () => roadEncounterPopup(m));
+  $('#rememberBtn').addEventListener('click', () => rememberPopup(m));
+  $('#gatherBtn').addEventListener('click', () => gatherPopup(m));
+  const exchangeBtn = $('#exchangeBtn');
+  if (exchangeBtn) exchangeBtn.addEventListener('click', () => exchangePopup(m));
+  const lensBtn = $('#lensBtn');
+  if (lensBtn) lensBtn.addEventListener('click', () => guideLensPopup(m));
   $('#backBtn').addEventListener('click', () => {
     /* Viewing back never overwrites saved progress. */
     viewI = Math.max(0, viewI - 1); render(); scrollTo(0, 0);
@@ -1811,6 +2393,10 @@ function render() {
     if (wasFrontier && nextM && nextM.era !== prevEra && roadEncounterFor(nextM) &&
         !S.roadEncounters[viewI]) {
       S.pendingRoadEncounter = viewI;
+    }
+    if (wasFrontier && nextM && nextM.book !== prevBook) {
+      chronicleAdd('book', prevBook + ' complete — stone placed');
+      save();
     }
     save(); render(); scrollTo(0, 0);
     if (nextM && nextM.book !== prevBook) {

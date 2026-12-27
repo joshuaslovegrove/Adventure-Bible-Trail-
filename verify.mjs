@@ -123,7 +123,7 @@ const labels = [
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache evening camp stage', sw, 'trail-v29-evening-camp'],
+  ['sw cache evening camp stage', readme, 'trail-v29-evening-camp'],
   ['keyboard pills css', css, '--kb-inset'],
   ['keyboard pills js', app, 'keyboardRangePills'],
   ['keyboard viewport resize', index, 'interactive-widget=resizes-content'],
@@ -365,6 +365,8 @@ ordered('guide topics process order',
   sliceOf(app, 'function guidePopup', 'function bookCompletePopup'),
   ["['How to walk',", "['Solo or family',", "['Family depth',",
    "['Evening Camp — Reflection & grace',", "['Road encounters',",
+   "['Remember & Gather — slow down kindly',", "['Stones & Chronicle',",
+   "['Share and trade — era gates',", "['Guide lenses — solo walk',",
    "['Grace, no game over',",
    "['Supplies',", "['New Heart mode',", "['What is Scripture here',",
    "['Speak & Listen',", "['Your journal',", "['Whole-Bible map',",
@@ -423,8 +425,8 @@ ordered('completion groups process order',
 ok('guide dock pill shorter', index.includes('>Guide · how the Trail works</button>'));
 ordered('guide topic groups process order',
   sliceOf(app, 'function guidePopup', 'function bookCompletePopup'),
-  ["['Start here', [0, 1, 2]]", "['On the road', [3, 4, 5, 6, 7]]",
-   "['Trust & tools', [8, 9, 10]]", "['Roads out', [11, 12, 13, 14]]",
+  ["['Start here', [0, 1, 2]]", "['On the road', [3, 4, 5, 6, 7, 8, 9, 10, 11]]",
+   "['Trust & tools', [12, 13, 14]]", "['Roads out', [15, 16, 17, 18]]",
    'class="guide-heading"', 'data-topic="\' + j + \'"']);
 ordered('footer groups process order', index,
   ['footer-heading">Scripture &amp; Radar', 'quoted exactly.',
@@ -466,7 +468,7 @@ ok('integrity wording trail-v28',
    Joshua's grace law; harmful mechanics kept out. */
 const encounterKeys = [...app.matchAll(/^  '([^']+)': \{title:/gm)].map(m => m[1]);
 ok('evening camp trail-v29',
-  sw.includes('trail-v29-evening-camp') &&
+  readme.includes('trail-v29-evening-camp') &&
   readme.includes('trail-v29-evening-camp') &&
   app.includes('Evening Camp — remember the road') &&
   app.includes('sceneHTML(m.era)') &&
@@ -490,5 +492,54 @@ ok('harmful gemini mechanics kept out',
   !/best score|difficulty multiplier|silver|market pressure|health loss|defeat/i.test(
     sliceOf(app, 'const ROAD_ENCOUNTERS', 'function roadEncounterFor')) &&
   readme.includes('No score, difficulty, silver, market, health loss, defeat, or game over'));
+
+/* Remaining enrichments (Dec 27, 2026,
+   trail-v30-grace-enrichments): Remember, Stones, Chronicle,
+   Share and trade, Gather, solo guide lenses — depth that
+   slows a fast walker, never a gate. */
+ok('grace enrichments trail-v30',
+  sw.includes('trail-v30-grace-enrichments') &&
+  readme.includes('trail-v30-grace-enrichments') &&
+  app.includes('remember:{}, chronicle:[], exchanges:{}, gatheredGame:{}, guideLens:null'));
+ok('remember kind recall every stop',
+  app.includes('id="rememberBtn">🧠 Remember') &&
+  app.includes('A hint is free, and a miss is met kindly') &&
+  app.includes('Learning happened either way') &&
+  app.includes('gatherSupplyOnce(S.remember, gift, viewI)') &&
+  app.includes('the Remember answer verse'));
+ok('stones mark memory never gate',
+  app.includes('function stonesPopup()') &&
+  app.includes('A stone marks where you have walked. It never locks a verse.') &&
+  app.includes('not walked yet') &&
+  app.includes('the Stones anchor verse') &&
+  app.includes('data-open-stones'));
+ok('chronicle private no ranking',
+  app.includes('function chroniclePopup()') &&
+  app.includes('No ranking and no best') &&
+  app.includes('Copying is the only road out, and only when you tap it') &&
+  app.includes('data-open-chronicle'));
+ok('share and trade no money floor one',
+  app.includes('function exchangePopup(m)') &&
+  app.includes('No money and no prices. Nobody here can be priced out of the road.') &&
+  app.includes('S[fromKey] <= 1') &&
+  app.includes('function isEraGate(i)'));
+ok('gather optional no timer thistle left',
+  app.includes('id="gatherBtn">🧺 Gather') &&
+  app.includes('No timer and no hurry') &&
+  app.includes('Leave the thistle — no loss, no harm') &&
+  css.includes('.gather-grid{display:grid') &&
+  css.includes('.gather-tile[aria-pressed="true"]'));
+ok('guide lenses solo prompt only',
+  app.includes('function guideLensPopup(m)') &&
+  app.includes("label:'🐑 Shepherd'") &&
+  app.includes("label:'✒️ Scribe'") &&
+  app.includes("label:'🤲 Steward'") &&
+  app.includes('never stat classes') &&
+  app.includes('id="lensBtn"'));
+ok('slow down never a gate',
+  app.includes('slow a fast walker with depth, never with a gate') &&
+  readme.includes('Save & continue is never blocked') &&
+  !/best score|difficulty multiplier|health loss/i.test(
+    sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

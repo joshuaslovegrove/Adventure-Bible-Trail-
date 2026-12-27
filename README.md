@@ -55,6 +55,60 @@
 - Scripture is never locked behind an encounter.
 - No score, difficulty, silver, market, health loss, defeat, or game over.
 
+## Remember & Gather — slow down kindly
+
+- Every stop carries a **Remember** seed under Remember.
+  - One optional recall question, built from the stop's own Trail data.
+  - A hint is free.
+  - A miss is met kindly with the answer.
+  - Right or missed, the same +1 Wonder gathers once — Love in New Heart mode.
+  - The exact BSB verse stands with the answer, quoted whole.
+  - No ranking, nothing locked, skipping costs nothing.
+- Every stop carries a **Gather** seed.
+  - Optional, unhurried tap game. No timer.
+  - Large labeled tiles — shapes and words, never color alone.
+  - A thistle is simply left; tapping one costs nothing.
+  - Gather all six good things for +1 of each supply, once per stop.
+  - Skipping costs nothing; Evening Camp grace refills either way.
+- These seeds slow a fast walker with depth, never with a gate.
+  - Save & continue is never blocked.
+
+## Stones & Chronicle
+
+- **Stones of remembrance** stand inside the Era map.
+  - One stone per book — 66 in all.
+  - A stone is placed when its book is fully walked.
+  - A stone marks memory; it never locks a verse.
+  - Unwalked books still open through the Era map and Radar.
+  - Each stone reads its anchor verse, exact BSB, quoted whole.
+- The **Trail Chronicle** is a private timeline on the device.
+  - Milestones, books, Remember questions, road encounters, dated entries.
+  - No ranking and no best.
+  - Copying is the only road out, and only when the walker taps Copy.
+
+## Share and trade — era gates
+
+- At each era gate, a **Share and trade** seed stands under Remember.
+  - Exchange one surplus supply for one needed supply.
+  - Give one away and a talk-together prompt opens.
+  - Or rest and receive grace: low supplies refill to 3.
+- No money and no prices.
+- Nobody can be priced out of the road.
+- A supply never drops below 1 here.
+- Each kindness works once at that gate.
+- Walking on costs nothing.
+
+## Guide lenses — solo walk
+
+- Solo walkers may carry a guide lens.
+  - **Shepherd** notices care and rest.
+  - **Scribe** notices words and memory.
+  - **Steward** notices sharing and provision.
+- A lens changes which question the walker carries at each stop.
+- It never changes supplies, progress, or what is unlocked.
+- Family mode rotates Reader · Verse finder · Prayer instead.
+- Change or lay down the lens any time.
+
 ## Solo or family
 
 - Solo walkers each put in their own name.
@@ -204,7 +258,7 @@
 
 ## Honesty labels
 
-- Scripture stands only where it is labeled BSB and quoted whole: the Verse seed, the Evening Camp verse, and the two New Heart preview anchors.
+- Scripture stands only where it is labeled BSB and quoted whole: the Verse seed, the Evening Camp verse, the Remember answer verse, the Stones anchor verse, and the two New Heart preview anchors.
   - The **whole verse**, BSB, quoted exactly.
   - Never part of a verse.
   - Never a range dressed as one verse.
@@ -215,6 +269,7 @@
   - Road setbacks and road encounters.
   - Journal prompts.
   - Reflection prompts, Trail weather, and pace.
+  - Remember questions, the Gather game, Share and trade, and guide lenses.
   - Scene art — imagined road scenes, not Bible pictures.
   - Talk-together questions.
   - New Heart prompts.
@@ -235,6 +290,17 @@
 - Original code and editorial text: MIT (see LICENSE).
 
 ## Changelog
+
+- `trail-v30-grace-enrichments` (Dec 27, 2026) — all remaining enrichments, harmful parts kept out:
+  - Remember seed at every stop: kind recall, free hint, same gift right or missed, exact BSB verse with the answer.
+  - Gather seed at every stop: optional, no timer, thistles simply left, +1 of each supply once per stop.
+  - Stones of remembrance in the Era map: one per book walked, verses never locked.
+  - Private Trail Chronicle timeline; copy only on the walker's tap.
+  - Share and trade at era gates: exchange, give, or rest — no money, no prices, never below 1.
+  - Solo guide lenses: Shepherd, Scribe, Steward prompt lenses, never stat classes.
+  - Built to slow a fast walker with depth, never with a gate; Save & continue is never blocked.
+  - Kept out: paraphrased verses, ranking, prices, locked Scripture, health loss, defeat.
+  - Additive saved keys only; older saves carry straight across. Verse text untouched.
 
 - `trail-v29-evening-camp` (Dec 27, 2026) — Gemini enrichment slice, harmful parts kept out:
   - Reflection restyled as Evening Camp: original code-drawn scene art, Trail weather, pace, exact BSB verse.

@@ -28,10 +28,15 @@
 - Works offline after your first visit.
 - No account, no ads.
 
-## Reflection — grace
+## Evening Camp — Reflection & grace
 
-- After every 4 milestones a **Reflection** pill appears under Deep dive.
-- It is the grace mechanic.
+- After every 4 milestones an **Evening Camp** pill appears under Remember.
+- It is the Reflection grace mechanic, with the same saved keys as before.
+- A code-drawn Trail illustration, Trail weather, and the exact BSB verse stand at camp.
+  - Scene art is an imagined road scene, not a Bible picture.
+  - Weather is story texture only.
+- Pace — **Linger · Steady · Press on** — is story texture only.
+  - It never skips a milestone, costs a supply, or ranks a walker.
 - Look back at the last four stops.
 - Talk or write what you remember.
 - Saving gathers grace.
@@ -39,6 +44,16 @@
   - Once per reflection milestone.
 - Skipping costs nothing.
 - The pill disappears on Save & continue.
+
+## Road encounters
+
+- One road encounter waits at each era crossing — nine in all.
+- The people and moments are invented Trail words, not Bible events.
+- Every choice is viable and gathers a gift.
+- Walking on costs nothing.
+- No choice can hurt supplies, progress, or journal.
+- Scripture is never locked behind an encounter.
+- No score, difficulty, silver, market, health loss, defeat, or game over.
 
 ## Solo or family
 
@@ -62,7 +77,7 @@
     - Turns rotate every stop.
     - A lead role is named at each stop.
     - Assigned by family name when names are added.
-  - A **shared reflection** every 4 milestones, with the same grace refill.
+  - A **shared Evening Camp reflection** every 4 milestones, with the same grace refill.
   - A dated **family journal** page for the era.
   - **Together deep-dive choices**, where each person names why.
 - Solo mode is unchanged by all five.
@@ -189,7 +204,7 @@
 
 ## Honesty labels
 
-- Only the Verse seed is Scripture.
+- Scripture stands only where it is labeled BSB and quoted whole: the Verse seed, the Evening Camp verse, and the two New Heart preview anchors.
   - The **whole verse**, BSB, quoted exactly.
   - Never part of a verse.
   - Never a range dressed as one verse.
@@ -197,9 +212,10 @@
 - These are Trail words about the verse, labeled in-game:
   - Story summaries.
   - Deep-dive teachings.
-  - Road setbacks.
+  - Road setbacks and road encounters.
   - Journal prompts.
-  - Reflection prompts.
+  - Reflection prompts, Trail weather, and pace.
+  - Scene art — imagined road scenes, not Bible pictures.
   - Talk-together questions.
   - New Heart prompts.
   - Family roles.
@@ -219,6 +235,14 @@
 - Original code and editorial text: MIT (see LICENSE).
 
 ## Changelog
+
+- `trail-v29-evening-camp` (Dec 27, 2026) — Gemini enrichment slice, harmful parts kept out:
+  - Reflection restyled as Evening Camp: original code-drawn scene art, Trail weather, pace, exact BSB verse.
+  - Same reflection saved keys and grace refill; older saves carry straight across.
+  - One grace-safe road encounter at each era crossing; every choice viable, walking on costs nothing.
+  - Scenes on Era map, era pages, book-complete, Evening Camp, encounters, and completion.
+  - Kept out: paraphrased verses, score, difficulty, silver/market, locked Scripture, health loss, defeat.
+  - Verse text untouched.
 
 - `trail-v28-integrity` (Dec 26, 2026) — integrity wording fix:
   - Issue-template contact link no longer says "Radar Settings";

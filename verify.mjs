@@ -109,21 +109,21 @@ const labels = [
   ['focus guard named in copy', app, 'focus guard'],
   ['grown-up exit named in copy', app, 'hold the exit pill'],
   ['reflection every 4 milestones', app, 'function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }'],
-  ['reflection seed under deep dive', app, 'id="reflectionBtn">🌱 Reflection'],
+  ['evening camp seed under remember', app, 'id="reflectionBtn">🏕 Evening Camp'],
   ['reflection prompt boundary', app, 'Trail reflection prompt — our words, not Scripture'],
   ['reflection recall last four', app, 'What do you remember from these four stops?'],
   ['reflection grace refill once', app, 'if (!S.reflectionGrace[viewI])'],
   ['reflection skipping costs nothing', app, 'skipping costs nothing'],
   ['reflection disappears on save & continue', app, 'The pill disappears when you Save &amp; continue'],
   ['reflection state persisted', app, 'reflections:{}, reflectionGrace:{}'],
-  ['reflection in README', readme, 'a **Reflection** pill appears under Deep dive'],
+  ['evening camp in README', readme, 'an **Evening Camp** pill appears under Remember'],
   ['solo profiles separate state', app, 'ROOT.profiles.push({id, name, state: freshState()})'],
   ['solo profile switch binds state', app, 'S = ROOT.mode === \'solo\' && activeProfile() ? activeProfile().state : ROOT.family'],
   ['family needs no name', app, 'Family mode is shared and needs no name'],
   ['names stay on device', app, 'Names stay on this device; there is no account'],
   ['profile pill in header', index, 'id="profileBtn"'],
   ['solo profiles in README', readme, 'every kid keeps separate progress, supplies, journal, and reflections'],
-  ['sw cache organized stage', sw, 'trail-v28-integrity'],
+  ['sw cache evening camp stage', sw, 'trail-v29-evening-camp'],
   ['keyboard pills css', css, '--kb-inset'],
   ['keyboard pills js', app, 'keyboardRangePills'],
   ['keyboard viewport resize', index, 'interactive-widget=resizes-content'],
@@ -160,7 +160,7 @@ const labels = [
   ['family roles prayer', app, "name:'🙏 Prayer'"],
   ['family roles rotate every stop', app, 'turns rotate every stop'],
   ['family roles seed family only', app, 'id="rolesBtn">🧭 Family roles'],
-  ['shared reflection family title', app, 'Shared reflection — remember together'],
+  ['shared evening camp family title', app, 'Evening Camp — remember together'],
   ['shared reflection save label', app, 'Save shared reflection'],
   ['family journal dated page', app, "'Family journal — ' + m.book"],
   ['family journal entries dated', app, 'S.familyJournal.push({date: today'],
@@ -337,7 +337,8 @@ ordered('family journal process order',
 ok('family journal entries newest first', app.includes('S.familyJournal.slice().reverse()'));
 ordered('reflection process order',
   sliceOf(app, 'function reflectionPopup', 'function eraStops'),
-  ['Trail reflection prompt', 'Four milestones walked',
+  ['sceneHTML(m.era)', 'Trail reflection prompt', 'esc(m.verse)',
+   'Four milestones walked', 'paceHTML()',
    "voiceRowHTML('reflection', true)", 'id="reflectionNote"',
    'Who remembered with us?', 'Saving gathers grace', 'data-save-reflection']);
 ordered('family names process order',
@@ -363,13 +364,14 @@ ok('book detail focuses Walk', app.includes('if (play) play.focus();'));
 ordered('guide topics process order',
   sliceOf(app, 'function guidePopup', 'function bookCompletePopup'),
   ["['How to walk',", "['Solo or family',", "['Family depth',",
-   "['Reflection — the grace mechanic',", "['Grace, no game over',",
+   "['Evening Camp — Reflection & grace',", "['Road encounters',",
+   "['Grace, no game over',",
    "['Supplies',", "['New Heart mode',", "['What is Scripture here',",
    "['Speak & Listen',", "['Your journal',", "['Whole-Bible map',",
    "['Radar for Truth',", "['Offline',"]);
 ordered('book complete process order',
   sliceOf(app, 'function bookCompletePopup', 'function roadPopup'),
-  ['Grace with setbacks — the journey always continues.',
+  ['sceneHTML(nextM.era)', 'Grace with setbacks — the journey always continues.',
    'Trail road event — a game setback', 'Era complete:',
    '❤️ New Heart mode unlocks', 'Next book:',
    'Assistant manager Leroy: playtest note', 'data-keep-walking']);
@@ -421,8 +423,8 @@ ordered('completion groups process order',
 ok('guide dock pill shorter', index.includes('>Guide · how the Trail works</button>'));
 ordered('guide topic groups process order',
   sliceOf(app, 'function guidePopup', 'function bookCompletePopup'),
-  ["['Start here', [0, 1, 2]]", "['On the road', [3, 4, 5, 6]]",
-   "['Trust & tools', [7, 8, 9]]", "['Roads out', [10, 11, 12, 13]]",
+  ["['Start here', [0, 1, 2]]", "['On the road', [3, 4, 5, 6, 7]]",
+   "['Trust & tools', [8, 9, 10]]", "['Roads out', [11, 12, 13, 14]]",
    'class="guide-heading"', 'data-topic="\' + j + \'"']);
 ordered('footer groups process order', index,
   ['footer-heading">Scripture &amp; Radar', 'quoted exactly.',
@@ -458,7 +460,35 @@ ok('request roads trail-v27',
 ok('integrity wording trail-v28',
   read('.github/ISSUE_TEMPLATE/config.yml').includes('Copy request starter pill in the Trail footer') &&
   !read('.github/ISSUE_TEMPLATE/config.yml').includes('Radar Settings') &&
-  sw.includes('trail-v28-integrity') &&
   readme.includes('trail-v28-integrity'));
+/* Evening Camp + road encounters (Dec 27, 2026,
+   trail-v29-evening-camp): Gemini warmth translated under
+   Joshua's grace law; harmful mechanics kept out. */
+const encounterKeys = [...app.matchAll(/^  '([^']+)': \{title:/gm)].map(m => m[1]);
+ok('evening camp trail-v29',
+  sw.includes('trail-v29-evening-camp') &&
+  readme.includes('trail-v29-evening-camp') &&
+  app.includes('Evening Camp — remember the road') &&
+  app.includes('sceneHTML(m.era)') &&
+  app.includes('esc(m.verse)') &&
+  app.includes('Trail illustration — an imagined road scene, not a Bible picture') &&
+  app.includes('reflections:{}, reflectionGrace:{}') &&
+  css.includes('.trail-scene svg'));
+ok('weather and pace texture only',
+  app.includes('story texture only') &&
+  app.includes("['linger', 'steady', 'press'].includes(s.pace)") &&
+  app.includes('Pace never skips a milestone, costs a supply, or ranks a walker') &&
+  app.includes('aria-pressed'));
+ok('nine era-crossing road encounters',
+  encounterKeys.length === 9 &&
+  app.includes('invented Trail words, not a Bible event') &&
+  app.includes('Every choice is viable and gathers a gift') &&
+  app.includes('Walk on — costs nothing') &&
+  app.includes('S.pendingRoadEncounter = viewI') &&
+  app.includes('roadEncounters:{}, pendingRoadEncounter:null'));
+ok('harmful gemini mechanics kept out',
+  !/best score|difficulty multiplier|silver|market pressure|health loss|defeat/i.test(
+    sliceOf(app, 'const ROAD_ENCOUNTERS', 'function roadEncounterFor')) &&
+  readme.includes('No score, difficulty, silver, market, health loss, defeat, or game over'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

@@ -197,7 +197,7 @@ function stopVoice() { stopListening(); stopDictation(); }
    roles and sign shared talk, reflection, and journal entries —
    never separate progress. Names never leave the device. */
 function freshState() {
-  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, gathered:{}, returnFixRecovered:true};
+  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, gathered:{}, roadEncounters:{}, pendingRoadEncounter:null, pace:'steady', returnFixRecovered:true};
 }
 function cleanState(raw) {
   const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
@@ -221,6 +221,11 @@ function cleanState(raw) {
   }
   if (!s.newHeart || typeof s.newHeart !== 'object' || Array.isArray(s.newHeart)) s.newHeart = {};
   if (!s.gathered || typeof s.gathered !== 'object' || Array.isArray(s.gathered)) s.gathered = {};
+  /* Evening Camp + road encounters (trail-v29): additive keys
+     only, so every older save carries straight across. */
+  if (!s.roadEncounters || typeof s.roadEncounters !== 'object' || Array.isArray(s.roadEncounters)) s.roadEncounters = {};
+  if (!Number.isInteger(s.pendingRoadEncounter) || s.pendingRoadEncounter < 0) s.pendingRoadEncounter = null;
+  if (!['linger', 'steady', 'press'].includes(s.pace)) s.pace = 'steady';
   for (const key of ['talkWho', 'reflectionWho', 'journalWho', 'newHeartWho']) {
     if (!s[key] || typeof s[key] !== 'object' || Array.isArray(s[key])) s[key] = {};
     for (const k of Object.keys(s[key])) {
@@ -336,8 +341,9 @@ const SUPPLY = {food:'🍞 Food', water:'💧 Water', wonder:'✨ Wonder'};
    Ezekiel 36:26 stand as the Old Testament preview anchors —
    their exact BSB verses are pulled from the Trail's own
    milestones, never retyped. Every New Heart prompt is Trail
-   words, not Scripture; only Verse seeds and the two preview
-   anchor verses are Scripture, quoted exactly. */
+   words, not Scripture; Scripture stands only where labeled
+   BSB and quoted whole — Verse seeds, the Evening Camp verse,
+   and the two preview anchor verses. */
 const NT_START = BOOK_START.Matthew;
 const NEW_HEART_SUPPLY = {food:'faith', water:'hope', wonder:'love'};
 const NEW_HEART_LABEL = {faith:'🕊 Faith', hope:'🌅 Hope', love:'❤️ Love'};
@@ -371,6 +377,141 @@ function newHeartTalk(m) {
   };
 }
 function previewAnchor(ref) { return TRAIL.find(m => m.ref === ref); }
+
+/* ---------- Evening Camp + road encounters (trail-v29) ----------
+   Translated from the Gemini AI Studio enrichment audit
+   (Joshua, Dec 27, 2026): warmth and game feel only. Kept out:
+   paraphrased verses, score, difficulty, silver/market pressure,
+   locked Scripture, health loss, defeat, and game over. Scenes
+   are original lightweight Trail illustrations drawn in code —
+   no copied art, no added download weight, works offline after first visit. They
+   are imagined road scenes, never presented as Bible pictures
+   or factual places. Weather and pace are story texture only:
+   they never cost supplies, skip milestones, or rank a walker. */
+const ERA_SCENES = {
+  'Genesis — Beginnings': {kind:'hills', label:'Green hills and a quiet camp at first light'},
+  'Exodus & Law': {kind:'river', label:'A river crossing under a wide morning sky'},
+  'Promised Land': {kind:'hills', label:'Olive hills and a winding road'},
+  'Kings & Chronicles': {kind:'stones', label:'Stone road markers below high hills'},
+  'Return & Rebuild': {kind:'sunrise', label:'Sunrise over a road being rebuilt'},
+  'Songs & Wisdom': {kind:'olive', label:'Olive trees beside a resting place'},
+  'Prophets': {kind:'mountain', label:'A mountain road under moving clouds'},
+  'Jesus — a new heart unlocks': {kind:'river', label:'A gentle river and a road through green hills'},
+  'Church & Letters': {kind:'road', label:'A long road linking small towns at dusk'},
+  'Revelation — journey turns inward': {kind:'sunrise', label:'Dawn breaking over the end of the road'}
+};
+function sceneHTML(era) {
+  const scene = ERA_SCENES[era] || ERA_SCENES['Genesis — Beginnings'];
+  const extra = scene.kind === 'river'
+    ? '<path d="M0 118 C90 96 150 132 240 112 C330 92 400 126 520 104 L520 150 L0 150 Z" fill="#4f7f8c"/><path d="M20 126 C120 108 210 134 330 116 C410 104 470 120 520 112" fill="none" stroke="#d9e6dd" stroke-width="5" stroke-linecap="round"/>'
+    : scene.kind === 'stones'
+      ? '<g fill="#8a7a63" stroke="#5d4c36" stroke-width="3"><path d="M92 132 l14-42 18 8 6 34 Z"/><path d="M392 132 l12-34 20 6 8 28 Z"/></g>'
+      : scene.kind === 'olive'
+        ? '<g stroke="#4d5d35" stroke-width="7" stroke-linecap="round"><path d="M92 132 C96 104 88 88 72 70"/><path d="M428 132 C424 104 434 88 450 70"/></g><g fill="#687c46"><circle cx="70" cy="62" r="30"/><circle cx="104" cy="52" r="24"/><circle cx="450" cy="62" r="30"/><circle cx="418" cy="52" r="24"/></g>'
+        : scene.kind === 'mountain'
+          ? '<path d="M150 132 L262 34 L374 132 Z" fill="#77685c"/><path d="M226 68 L262 34 L298 68 L278 60 L262 74 L246 60 Z" fill="#f3ead8"/>'
+          : '';
+  return '<figure class="trail-scene">' +
+    '<svg viewBox="0 0 520 150" role="img" aria-label="' + esc(scene.label) + '" focusable="false">' +
+      '<rect width="520" height="150" fill="#2c3540"/>' +
+      '<circle cx="430" cy="38" r="24" fill="#e8b96a"/>' +
+      '<path d="M0 104 C90 62 170 88 260 70 C350 52 430 82 520 58 L520 150 L0 150 Z" fill="#5d6b45"/>' +
+      '<path d="M0 128 C110 96 210 122 320 104 C410 90 470 110 520 98 L520 150 L0 150 Z" fill="#46543a"/>' +
+      extra +
+      '<path d="M218 150 C244 124 258 112 286 92 C306 78 322 70 344 62" fill="none" stroke="#d8bd8a" stroke-width="13" stroke-linecap="round"/>' +
+      '<g><path d="M118 132 L146 100 L174 132 Z" fill="#8a5a35"/><path d="M146 100 L146 132" stroke="#5d3c22" stroke-width="4"/>' +
+      '<path d="M188 136 q8-18 18 0 q-9 7-18 0" fill="#e08a3c"/><path d="M194 136 q4-10 8 0 q-4 4-8 0" fill="#f4c95d"/></g>' +
+    '</svg>' +
+    '<figcaption>' + esc(scene.label) + '. Trail illustration — an imagined road scene, not a Bible picture.</figcaption>' +
+  '</figure>';
+}
+const CAMP_WEATHER = [
+  {name:'Clear evening', icon:'☀', prompt:'The sky is clear. What can you see more plainly after these stops?'},
+  {name:'Soft rain', icon:'🌧', prompt:'Soft rain taps the camp. What gift can you thank God for tonight?'},
+  {name:'Cool night air', icon:'🌙', prompt:'The night air is cool. Where do you need God’s nearness as you rest?'},
+  {name:'Warm dusk', icon:'🌅', prompt:'Warm light rests on the road. Which verse still glows in your memory?'},
+  {name:'Gentle wind', icon:'🍃', prompt:'A gentle wind moves through camp. What hurry can you lay down?'}
+];
+function campWeather(i) {
+  const slot = Math.floor(Math.max(0, i) / 4) % CAMP_WEATHER.length;
+  return CAMP_WEATHER[slot];
+}
+const PACE_OPTIONS = [
+  {id:'linger', label:'🐢 Linger', prompt:'Linger: stay with one word or picture from these stops a little longer.'},
+  {id:'steady', label:'🚶 Steady', prompt:'Steady: name the next faithful step, and let that be enough.'},
+  {id:'press', label:'🧭 Press on', prompt:'Press on: carry one verse with you into the next stretch of road.'}
+];
+function paceOption() {
+  return PACE_OPTIONS.find(p => p.id === S.pace) || PACE_OPTIONS[1];
+}
+function paceHTML() {
+  return '<p class="teach">Choose tonight’s pace — story texture only. It never skips a milestone or costs a supply.</p>' +
+    '<div class="pill-row pace-row" role="group" aria-label="Trail pace">' +
+    PACE_OPTIONS.map(p => '<button class="pill pace" data-pace="' + p.id + '" aria-pressed="' +
+      (S.pace === p.id ? 'true' : 'false') + '">' + (S.pace === p.id ? '✓ ' : '') + esc(p.label) + '</button>').join('') +
+    '</div><p class="hint" data-pace-prompt>' + esc(paceOption().prompt) + '</p>';
+}
+function wirePace(backdrop) {
+  backdrop.querySelectorAll('[data-pace]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      S.pace = btn.dataset.pace;
+      save();
+      backdrop.querySelectorAll('[data-pace]').forEach(other => {
+        const chosen = other.dataset.pace === S.pace;
+        const opt = PACE_OPTIONS.find(p => p.id === other.dataset.pace);
+        other.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+        other.textContent = (chosen ? '✓ ' : '') + opt.label;
+      });
+      const prompt = backdrop.querySelector('[data-pace-prompt]');
+      if (prompt) prompt.textContent = paceOption().prompt;
+    });
+  });
+}
+/* One encounter at each era crossing. Every choice is viable,
+   every choice gathers a gift, and walking on costs nothing.
+   The people and moments are invented Trail words — labeled in
+   the popup, never claimed as Bible events. */
+const ROAD_ENCOUNTERS = {
+  'Exodus & Law': {title:'The broken strap', story:'At the edge of a new era, a traveler sits beside the road mending a broken sandal strap. The way ahead is long, and nobody here is in a hurry to leave a neighbor behind.', choices:[
+    {label:'Help mend the strap', supply:'wonder', outcome:'Your hands learn the knot together. The traveler laughs, stands, and points out a wonder on the road you might have missed.'},
+    {label:'Share water and rest', supply:'water', outcome:'You rest in the shade together. Before parting, the traveler shows you where cool water gathers nearby.'},
+    {label:'Walk together a while', supply:'food', outcome:'The road feels shorter with company. At the next resting place, bread is shared and stories are traded.'}]},
+  'Promised Land': {title:'Two buckets at the well', story:'Two families reach a well at the same time, and the rope is short. Everyone is thirsty, and everyone can be cared for.', choices:[
+    {label:'Wait and let them draw first', supply:'water', outcome:'Patience makes room. When your turn comes, the bucket rises full and the families leave as friends.'},
+    {label:'Help draw for everyone', supply:'food', outcome:'Many hands make the work light. Someone opens a meal and insists you share it.'},
+    {label:'Ask what each family needs', supply:'wonder', outcome:'Listening untangles the moment. You notice how a kind question can open a road.'}]},
+  'Kings & Chronicles': {title:'A message for the next town', story:'A young messenger is winded beside a stone road marker. The message matters, but so does the messenger.', choices:[
+    {label:'Carry the message the last stretch', supply:'wonder', outcome:'You deliver the words faithfully and hear a story of the town you would never have known.'},
+    {label:'Share a meal first', supply:'food', outcome:'Food and rest restore the messenger. You eat together before the road calls again.'},
+    {label:'Walk beside and listen', supply:'water', outcome:'The messenger tells the whole story at an easy pace, and a spring appears right when you need it.'}]},
+  'Return & Rebuild': {title:'Stones for the road', story:'Builders are resetting fallen road stones so travelers can find the way home. There is work for strong arms and work for careful eyes.', choices:[
+    {label:'Help carry a stone', supply:'food', outcome:'The stone settles into place. The builders share their lunch and thank you by name.'},
+    {label:'Sort and stack the small stones', supply:'wonder', outcome:'Small stones matter too. The finished marker catches the light and points the way clearly.'},
+    {label:'Encourage the tired builders', supply:'water', outcome:'Kind words travel farther than you expect. Someone brings cool water for the whole crew.'}]},
+  'Songs & Wisdom': {title:'Music under the olive trees', story:'An older traveler rests under olive trees, humming a tune that sounds like gratitude. There is room in the shade.', choices:[
+    {label:'Sit and listen', supply:'wonder', outcome:'The song slows your breathing. One line of it stays with you for the next stretch.'},
+    {label:'Hum along softly', supply:'food', outcome:'The traveler grins and shares figs from a cloth bundle. Music makes a table anywhere.'},
+    {label:'Ask what the song remembers', supply:'water', outcome:'A story of God’s care unfolds. You leave refreshed, carrying more than you brought.'}]},
+  'Prophets': {title:'Wind on the mountain road', story:'Wind pushes dust across a mountain road. A watchful traveler stands at a bend, making sure nobody walks the exposed stretch alone.', choices:[
+    {label:'Walk the bend together', supply:'wonder', outcome:'Side by side, the wind feels smaller. From the far side, the whole valley opens in wonder.'},
+    {label:'Rest behind the rocks', supply:'food', outcome:'Shelter and a shared bite turn a hard stretch into a holy pause.'},
+    {label:'Ask what the watcher sees', supply:'water', outcome:'The watcher names distant water and near danger with equal care. You walk on wiser and refreshed.'}]},
+  'Jesus — a new heart unlocks': {title:'Stones across the stream', story:'A family pauses at a shallow stream. The stepping stones are slick, the children are eager, and there is time to cross with care.', choices:[
+    {label:'Steady each child across', supply:'love', outcome:'Small hands trust yours. On the far bank, love feels less like an idea and more like a road.'},
+    {label:'Share a meal on the bank', supply:'faith', outcome:'Bread tastes better beside running water. Faith grows quiet and strong at the table.'},
+    {label:'Listen to the family’s story', supply:'hope', outcome:'Their story carries sorrow and hope together. You cross carrying both with tenderness.'}]},
+  'Church & Letters': {title:'The letter carrier', story:'A letter carrier rests where two roads meet, guarding a bundle of letters for faraway friends. Every letter is a small act of love.', choices:[
+    {label:'Walk the next stretch together', supply:'faith', outcome:'Company strengthens the carrier. Faith, you notice, often travels on ordinary feet.'},
+    {label:'Share food and a resting place', supply:'love', outcome:'A simple meal becomes fellowship. The carrier leaves rested and known.'},
+    {label:'Encourage the carrier by name', supply:'hope', outcome:'Hope rises in tired eyes. Some roads are carried by kind words as much as by feet.'}]},
+  'Revelation — journey turns inward': {title:'The lamp at dawn', story:'Near the end of the road, a lamp keeper trims a small flame as dawn breaks. The light is small, and it is enough.', choices:[
+    {label:'Help trim the lamp', supply:'hope', outcome:'The flame steadies. Hope does not need to be loud to be true.'},
+    {label:'Watch the sunrise together', supply:'faith', outcome:'Color spreads over the hills. Faith rests in what God is bringing.'},
+    {label:'Thank the lamp keeper', supply:'love', outcome:'Gratitude lights the keeper’s face. Love is the right way to finish a road.'}]}
+};
+function roadEncounterFor(nextM) {
+  return nextM ? ROAD_ENCOUNTERS[nextM.era] || null : null;
+}
 
 /* ---------- Family depth (Joshua, Dec 25, 2026 ~5:38 PM) ----------
    Family mode only; solo walkers see none of this. Five pieces:
@@ -969,22 +1110,29 @@ function journalPopup(m) {
     });
   });
 }
-/* Reflection — the grace mechanic. After every 4 milestones
-   (4, 8, 12, 16) a Reflection seed appears under Deep dive.
-   It helps travelers remember what they learned: recall the
-   last four stops, talk or write a line if you want. Saving a
-   reflection gathers grace once — low supplies refill to 3.
-   Skipping costs nothing and nothing is punished; the pill
-   disappears on Save & continue. */
+/* Evening Camp — Reflection, the grace mechanic. After every
+   4 milestones (4, 8, 12, 16) an Evening Camp seed appears
+   under Remember. Same saved keys and same grace as before:
+   recall the last four stops, talk or write a line if you
+   want, and saving gathers grace once — low supplies refill
+   to 3. Skipping costs nothing and nothing is punished; the
+   pill disappears on Save & continue. Scene, weather, and
+   pace are Trail texture only. */
 function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }
 function reflectionPopup(m) {
   const last4 = TRAIL.slice(viewI - 3, viewI + 1);
   const gathered = !!S.reflectionGrace[viewI];
-  const p = openPopup(isNewHeart(viewI) ? (isFamily() ? 'Shared New Heart reflection — turn inward together' : 'New Heart reflection — turn inward') : (isFamily() ? 'Shared reflection — remember together' : 'Reflection — remember the road'),
+  const weather = campWeather(viewI);
+  const p = openPopup(isNewHeart(viewI) ? (isFamily() ? 'Evening Camp — shared New Heart reflection' : 'Evening Camp — New Heart reflection') : (isFamily() ? 'Evening Camp — remember together' : 'Evening Camp — remember the road'),
+    sceneHTML(m.era) +
     pointsHTML([
       'Trail reflection prompt — our words, not Scripture.',
-      'The exact verses stand in the Verse seeds.'
+      'The verse below is exact BSB, quoted whole.',
+      weather.icon + ' ' + weather.name + ' — Trail weather, story texture only.',
+      weather.prompt
     ], 'hint') +
+    '<blockquote class="verse">' + esc(m.verse) + '<br>' +
+    '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
     '<p class="teach">Four milestones walked. Look back before you walk on:</p>' +
     last4.map(x => '<span class="kw">' + esc(x.title) + ' · ' + esc(x.ref) + '</span>').join(' ') +
     '<p>' + (isNewHeart(viewI)
@@ -994,6 +1142,7 @@ function reflectionPopup(m) {
       : (isFamily()
         ? 'Talk together, then save one shared line: What does our family remember from these four stops? Which verse stayed with us, and why?'
         : 'What do you remember from these four stops? Which verse stayed with you, and why?')) + '</p>' +
+    paceHTML() +
     voiceRowHTML('reflection', true) +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
@@ -1005,12 +1154,14 @@ function reflectionPopup(m) {
          'It is a gift, not a wage — skipping costs nothing.',
          'The pill disappears when you Save &amp; continue.'], 'hint') +
     "<div class=\"pill-row final-row\"><button class=\"pill primary\" data-save-reflection>" +
-    (isFamily() ? 'Save shared reflection' : 'Save reflection') + '</button></div>');
+    (isFamily() ? 'Save shared reflection · Rise and continue' : 'Save reflection · Rise and continue') + '</button></div>');
   if (!p) return;
   const note = p.backdrop.querySelector('#reflectionNote');
+  wirePace(p.backdrop);
   if (isFamily()) wireWhoAttribution(p.backdrop, S.reflectionWho, viewI);
   wireListen(p.backdrop,
-    'Reflection. Four milestones walked: ' +
+    'Evening Camp. ' + weather.name + '. ' + weather.prompt + ' ' +
+    m.ref + '. ' + m.verse + ' Four milestones walked: ' +
     last4.map(x => x.title + ', ' + x.ref).join('. ') + '. ' +
     (isNewHeart(viewI)
       ? (isFamily()
@@ -1046,6 +1197,7 @@ function bookProgress(book) {
 function mapPopup() {
   const total = window.TRAIL_MAP ? window.TRAIL_MAP.totalPlanned : 0;
   const p = openPopup('Era map — whole Bible',
+    sceneHTML((TRAIL[Math.min(viewI, TRAIL.length - 1)] || {}).era) +
     '<p class="teach">66 books · ' + total + ' milestones · all playable now.</p>' +
     pointsHTML([
       'The whole Bible is loaded, era by era, Genesis to Revelation.',
@@ -1082,6 +1234,7 @@ function eraPopup(e) {
     section.innerHTML =
       '<button class="close" aria-label="Close">✕</button>' +
       '<h2>' + esc(e.name) + '</h2>' +
+      sceneHTML(e.name) +
       '<p>' + esc(e.note) + '</p>' +
       '<p class="teach">' + e.books.length + (e.books.length === 1 ? ' book' : ' books') +
       ' · ' + eraStops(e) + ' milestones · ' + eraStatus(e) + '</p>' +
@@ -1239,7 +1392,7 @@ function guidePopup() {
       'One shared trail — never separate progress.',
       'Family walks deeper: Talk together questions at every stop.',
       'Rotating Reader · Verse finder · Prayer roles.',
-      'Shared reflection every 4 milestones.',
+      'Shared Evening Camp reflection every 4 milestones.',
       'A dated family journal page for the era.',
       'Together deep-dive choices, where each person names why.',
       'Solo mode keeps prompts as quiet reflection.',
@@ -1259,21 +1412,31 @@ function guidePopup() {
       'Names can optionally sign who shared in Talk together, the shared reflection, and the family journal.',
       'One shared trail — family names never get separate progress.',
       'Removing a name only takes it out of future turns; past entries keep the name as written.',
-      'Every 4 milestones, Reflection becomes a shared reflection.',
+      'Every 4 milestones, Evening Camp becomes a shared reflection.',
       'Talk together, save one shared line, and grace refills low supplies once.',
       'The family journal is one shared, dated page for the era.',
       'Deep-dive choices are together choices: after picking, each person names why.',
       'The family whys save with the milestone.',
       'All of it is Trail words, not Scripture.'
     ]],
-    ['Reflection — the grace mechanic', [
-      'After every 4 milestones, a Reflection pill appears under Deep dive.',
-      'Look back at the last four stops.',
+    ['Evening Camp — Reflection & grace', [
+      'After every 4 milestones, an Evening Camp pill appears under Remember.',
+      'Look back at the last four stops beside the exact BSB verse.',
+      'Trail weather and pace — Linger, Steady, or Press on — are story texture only.',
+      'Pace never skips a milestone, costs a supply, or ranks a walker.',
       'Talk or write a line if you want — it helps you remember what you learned.',
       'Saving gathers grace: any supply below 3 refills to 3, once at that milestone.',
       'It is a gift, not a wage.',
       'Skipping costs nothing; nothing is punished.',
       'The pill disappears when you Save & continue.'
+    ]],
+    ['Road encounters', [
+      'One road encounter waits at each era crossing.',
+      'The people and moments are invented Trail words, not Bible events.',
+      'Every choice is viable and gathers a gift.',
+      'Walking on costs nothing.',
+      'No choice can hurt your supplies, progress, or journal.',
+      'Scripture is never locked behind an encounter.'
     ]],
     ['Grace, no game over', [
       'There is no game over.',
@@ -1307,13 +1470,14 @@ function guidePopup() {
       'New Heart prompts are Trail words, not Scripture.'
     ]],
     ['What is Scripture here', [
-      'Only the Verse seed is Scripture.',
+      'Scripture stands only where it is labeled BSB and quoted whole: the Verse seed, the Evening Camp verse, and the two New Heart preview anchors.',
       'It is the whole verse, BSB, quoted exactly — never part of a verse.',
       'Story summaries are Trail words about the verse, labeled as such.',
-      'So are deep-dive teachings and road setbacks.',
-      'So are journal prompts and reflection prompts.',
+      'So are deep-dive teachings, road setbacks, and road encounters.',
+      'So are journal prompts, reflection prompts, Trail weather, and pace.',
       'So are talk-together questions and New Heart prompts.',
-      'So are family roles and together-choice whys.'
+      'So are family roles and together-choice whys.',
+      'Scene art is a Trail illustration — an imagined road scene, not a Bible picture.'
     ]],
     ['Speak & Listen', [
       'Listen pills read aloud with your browser or device voice.',
@@ -1377,9 +1541,9 @@ function guidePopup() {
      nested topic windows are unchanged. */
   const groups = [
     ['Start here', [0, 1, 2]],
-    ['On the road', [3, 4, 5, 6]],
-    ['Trust & tools', [7, 8, 9]],
-    ['Roads out', [10, 11, 12, 13]]
+    ['On the road', [3, 4, 5, 6, 7]],
+    ['Trust & tools', [8, 9, 10]],
+    ['Roads out', [11, 12, 13, 14]]
   ];
   const p = openPopup('Guide — how the Trail works',
     pointsHTML([
@@ -1404,7 +1568,9 @@ function guidePopup() {
   });
 }
 function bookCompletePopup(prevBook, nextM, prevEra, road) {
+  const encounter = prevEra && S.pendingRoadEncounter === viewI ? roadEncounterFor(nextM) : null;
   const p = openPopup(prevBook + ' complete 🎉',
+    sceneHTML(nextM.era) +
     '<p class="teach">Grace with setbacks — the journey always continues.</p>' +
     (road ? '<p class="hint">Trail road event — a game setback, not a Bible event ' +
       'and not a punishment for any choice.</p><p>' + esc(road) + '</p>' : '') +
@@ -1419,11 +1585,19 @@ function bookCompletePopup(prevBook, nextM, prevEra, road) {
       : '') +
     '<p>Next book: <span class="kw">' + esc(nextM.book) + '</span> — first stop ' +
     esc(nextM.title) + ' · ' + esc(nextM.ref) + '.</p>' +
+    (encounter
+      ? '<p class="teach">🧭 A road encounter waits at the era crossing: ' + esc(encounter.title) + '.</p>' +
+        '<p class="hint">Trail words, invented for the walk — not a Bible event. Every choice is viable; walking on costs nothing.</p>'
+      : '') +
     '<p class="hint">Assistant manager Leroy: playtest note for ' + esc(prevBook) +
     ' — what broke, confused, bored, worked, one change.</p>' +
-    '<div class="pill-row final-row"><button class="pill primary" data-keep-walking>Keep walking →</button></div>');
+    '<div class="pill-row final-row"><button class="pill primary" data-keep-walking>' +
+    (encounter ? 'Meet the road encounter →' : 'Keep walking →') + '</button></div>');
   if (!p) return;
-  p.backdrop.querySelector('[data-keep-walking]').addEventListener('click', p.close);
+  p.backdrop.querySelector('[data-keep-walking]').addEventListener('click', () => {
+    p.close();
+    if (encounter) roadEncounterPopup(nextM);
+  });
 }
 function roadPopup(text) {
   const p = openPopup('On the road',
@@ -1435,6 +1609,65 @@ function roadPopup(text) {
   wireListen(p.backdrop, text);
   p.backdrop.querySelector('[data-close-road]').addEventListener('click', p.close);
 }
+function roadEncounterPopup(nextM) {
+  const encounter = roadEncounterFor(nextM);
+  if (!encounter || S.roadEncounters[viewI]) return;
+  const weather = campWeather(viewI);
+  const p = openPopup('Road encounter — ' + encounter.title,
+    sceneHTML(nextM.era) +
+    pointsHTML([
+      'Trail road encounter — invented Trail words, not a Bible event.',
+      'Every choice is viable and gathers a gift.',
+      'Walking on costs nothing; Scripture is never locked behind this.',
+      weather.icon + ' ' + weather.name + ' · Pace: ' + paceOption().label.replace(/^\S+\s/, '') +
+        ' — story texture only.'
+    ], 'hint') +
+    '<p class="teach">' + esc(encounter.story) + '</p>' +
+    voiceRowHTML('road encounter', false) +
+    '<div data-encounter-choices>' +
+      encounter.choices.map((c, j) =>
+        '<button class="pill choice" data-encounter-choice="' + j + '">' + esc(c.label) +
+        '<small>gather +1 ' + esc(supplyLabel(c.supply, viewI).replace(/^\S+\s/, '')) + '</small></button>').join('') +
+      '<div class="pill-row final-row"><button class="pill" data-encounter-walk-on>Walk on — costs nothing</button></div>' +
+    '</div>');
+  if (!p) return;
+  wireListen(p.backdrop, encounter.title + '. ' + encounter.story + ' ' +
+    encounter.choices.map(c => c.label).join('. ') + '.');
+  const finish = choice => {
+    if (S.roadEncounters[viewI]) return;
+    S.roadEncounters[viewI] = choice ? choice.label : 'Walk on';
+    if (S.pendingRoadEncounter === viewI) S.pendingRoadEncounter = null;
+    if (choice) {
+      const key = isNewHeart(viewI) ? (NEW_HEART_SUPPLY[choice.supply] || choice.supply) : choice.supply;
+      S[key]++;
+    }
+    save(); chrome(); render();
+  };
+  p.backdrop.querySelector('[data-encounter-walk-on]').addEventListener('click', () => {
+    finish(null);
+    p.close();
+  });
+  p.backdrop.querySelectorAll('[data-encounter-choice]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const choice = encounter.choices[Number(btn.dataset.encounterChoice)];
+      finish(choice);
+      const box = p.backdrop.querySelector('[data-encounter-choices]');
+      box.innerHTML =
+        '<p class="teach">' + esc(choice.outcome) + '</p>' +
+        pointsHTML([
+          'Gathered +1 ' + esc(supplyLabel(choice.supply, viewI).replace(/^\S+\s/, '')) + '.',
+          'No choice was wrong, and none was punished.',
+          isFamily()
+            ? 'Talk together: Who could use this kind of kindness from our family this week?'
+            : 'Journal prompt if you want it: Who could use this kind of kindness from you this week?'
+        ]) +
+        '<div class="pill-row final-row"><button class="pill primary" data-encounter-done>Keep walking →</button></div>';
+      const done = box.querySelector('[data-encounter-done]');
+      done.addEventListener('click', p.close);
+      done.focus();
+    });
+  });
+}
 
 /* ---------- Trail screen ---------- */
 function render() {
@@ -1444,6 +1677,7 @@ function render() {
   if (!m) {
     $('#app').innerHTML =
       '<section class="card"><h2>Whole Bible complete 🎉</h2>' +
+      sceneHTML(TRAIL[total - 1].era) +
       pointsHTML([
         'Grace with setbacks — the journey always continues.',
         'Genesis to Revelation — 66 books, 484 milestones walked.'
@@ -1470,6 +1704,7 @@ function render() {
     $('#againBtn').addEventListener('click', () => {
       /* The one intentional reset: Walk the Trail again. */
       S.i = 0; viewI = 0; S.done = []; S.reflectionGrace = {}; S.gathered = {};
+      S.roadEncounters = {}; S.pendingRoadEncounter = null;
       S.food = 3; S.water = 3; S.wonder = 3; S.faith = 3; S.hope = 3; S.love = 3;
       save(); render(); scrollTo(0, 0);
     });
@@ -1492,6 +1727,10 @@ function render() {
             (familyLeadName() ? ' · ' + esc(familyLeadName()) : '') +
             ' leads here</small></button>'
           : '') +
+        (S.pendingRoadEncounter === viewI && roadEncounterFor(m) && !S.roadEncounters[viewI]
+          ? '<button class="pill seed seed-wide" id="encounterBtn">🧭 Road encounter<small>' +
+            esc(roadEncounterFor(m).title) + ' · every choice viable</small></button>'
+          : '') +
         '<button class="pill seed" id="storyBtn">▲ Story<small>what happened</small></button>' +
         '<button class="pill seed" id="verseBtn">★ Verse<small>' + esc(m.ref) + ' · BSB</small></button>' +
         '<h3 class="seed-heading">' + (isFamily() ? 'Talk &amp; choose' : 'Choose') + '</h3>' +
@@ -1509,8 +1748,8 @@ function render() {
           (isFamily() ? 'Family journal' : 'Journal') + '<small>' +
           (S.journal[viewI] ? 'note saved ✓' : 'write a line') + '</small></button>' +
         (isReflectionMilestone(viewI)
-          ? '<button class="pill seed" id="reflectionBtn">🌱 Reflection<small>' +
-            (S.reflectionGrace[viewI] ? 'remembered ✓ · grace gathered' : 'remember the last four · grace') +
+          ? '<button class="pill seed" id="reflectionBtn">🏕 Evening Camp<small>' +
+            (S.reflectionGrace[viewI] ? 'Reflection remembered ✓ · grace gathered' : 'Reflection · remember the last four · grace') +
             '</small></button>'
           : '') +
       '</div>' +
@@ -1534,6 +1773,8 @@ function render() {
   if (rolesBtn) rolesBtn.addEventListener('click', () => rolesPopup(m));
   const reflectionBtn = $('#reflectionBtn');
   if (reflectionBtn) reflectionBtn.addEventListener('click', () => reflectionPopup(m));
+  const encounterBtn = $('#encounterBtn');
+  if (encounterBtn) encounterBtn.addEventListener('click', () => roadEncounterPopup(m));
   $('#backBtn').addEventListener('click', () => {
     /* Viewing back never overwrites saved progress. */
     viewI = Math.max(0, viewI - 1); render(); scrollTo(0, 0);
@@ -1543,6 +1784,7 @@ function render() {
        Re-walking an earlier milestone just moves the view —
        no road cost, no progress change. */
     let road = '';
+    const wasFrontier = viewI === S.i;
     /* Frontier exact (audit Dec 25, 2026): Save & continue
        advances progress only at the saved frontier. Viewing a
        later book from the Era map and tapping continue moves
@@ -1564,8 +1806,13 @@ function render() {
       S.i = viewI + 1;
     }
     const prevBook = m.book, prevEra = m.era;
-    viewI++; save(); render(); scrollTo(0, 0);
+    viewI++;
     const nextM = TRAIL[viewI];
+    if (wasFrontier && nextM && nextM.era !== prevEra && roadEncounterFor(nextM) &&
+        !S.roadEncounters[viewI]) {
+      S.pendingRoadEncounter = viewI;
+    }
+    save(); render(); scrollTo(0, 0);
     if (nextM && nextM.book !== prevBook) {
       bookCompletePopup(prevBook, nextM, nextM.era !== prevEra ? prevEra : '', road);
     } else if (road) roadPopup(road);

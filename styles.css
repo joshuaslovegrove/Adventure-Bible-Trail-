@@ -93,6 +93,14 @@ footer .points{font-size:16px;margin:4px auto 0}
 .popup .choice{display:block;width:100%;margin:10px 0;border-radius:28px;text-align:center}
 .popup .era{display:block;width:100%;margin:12px 0;border-radius:28px}
 .teach{font-size:23px;line-height:1.5}
+/* Evening Camp scenes (trail-v29): original code-drawn Trail
+   illustrations above the words, never behind Scripture. The
+   caption carries the honesty label in plain text. */
+.trail-scene{margin:10px 0 14px}
+.trail-scene svg{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:20px;background:#2c3540}
+.trail-scene figcaption{color:var(--mut);font-size:16px;line-height:1.4;margin-top:6px}
+.pace-row .pill{flex:1 1 150px}
+.pace-row .pill[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);outline:3px solid var(--ink);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){
   .popup{animation:seed-open .18s ease-out}
   @keyframes seed-open{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}

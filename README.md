@@ -291,6 +291,17 @@
 
 ## Changelog
 
+- `trail-v37-handoff-guards` (Dec 27, 2026) — Gemini friction on v36:
+  - First-minute to named play: adding family names joins the same trail with place and words kept; a solo name starts its own trail and the family trail waits untouched — named on the first-minute card, both name windows, and the Guide.
+  - Keep screen awake re-acquires after tab switches and phone locks, and its label only claims the screen is held while a lock is actually held.
+  - Backup password fields refuse browser password-manager saving/filling (not a site login — decline saving for github.io), with a Show password road.
+  - Storage-full recovery: saving warns before the limit and, if a write fails, points straight to Export backup; journal words are never auto-deleted to make room.
+  - A paste longer than one note holds is clipped openly with the clipping named, never silently; a full note says so.
+  - Keyboard/screen-reader parity: Tab stays inside an open window even if focus starts outside it, Escape closes, and focus returns to the opening pill — or Save & continue if a re-render replaced it.
+  - Test backup file in the footer data pill proves a saved backup opens cleanly (encrypted ones ask the password) and changes nothing.
+  - Choosing Later on an update is named safe: this tab keeps walking on the version it loaded, all of one piece; the new version waits for Refresh or the next visit.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v36-first-walk` (Dec 27, 2026) — Gemini friction on v35:
   - New families: a first-minute card at milestone 1 — no names needed, tap Verse, Save & continue; dismissible, gone once walking.
   - Long notes warn past about 4,000 letters as you write; one note holds up to 20,000.

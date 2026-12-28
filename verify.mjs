@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v36-first-walk') &&
+  sw.includes('trail-v37-handoff-guards') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -603,5 +603,18 @@ ok('first walk trail-v36',
   index.includes('id="wakeBtn"') && app.includes('wakeLock') &&
   app.includes('popstate') && app.includes('trailPopup') &&
   !app.includes("msg + ' File: '"));
+ok('handoff guards trail-v37',
+  readme.includes('trail-v37-handoff-guards') &&
+  app.includes('Adding family names later joins this same trail') &&
+  app.includes('Screen awake wanted — tap to hold it on this tab') &&
+  app.includes('data-lpignore') && app.includes('not a site login') &&
+  app.includes('data-show-pass') &&
+  app.includes('Trail journal is getting large') &&
+  app.includes('never deletes journal words') &&
+  app.includes('the end was clipped here, not saved') &&
+  app.includes('entry.returnFocus.isConnected') &&
+  app.includes('Backup test passed') &&
+  index.includes('id="backupTestBtn"') &&
+  app.includes('keeps walking on the version it loaded'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

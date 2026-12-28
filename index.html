@@ -61,13 +61,14 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <li>Optional Speak dictation may send your voice to the browser maker.</li>
         <li>The Trail records no audio, and typing always works.</li>
         <li>Anyone who opens the Trail on this device can read the journal here — there is no lock.</li>
-        <li>Export backup offers full, password-encrypted, or progress-only (no journal words). Import can merge two devices or replace.</li>
+        <li>Export backup offers full, password-encrypted, or progress-only (no journal words). Import can merge two devices or replace. Test backup file proves a saved backup opens, changing nothing.</li>
         <li>Browsers can clear saved data after long non-use, especially Safari — export now and then.</li>
         <li>Backup files land in Downloads — on iPhone, Files app, then Downloads.</li>
       </ul>
       <div class="pill-row">
         <button class="pill" id="backupExportBtn" type="button">Export backup</button>
         <button class="pill" id="backupImportBtn" type="button">Import backup</button>
+        <button class="pill" id="backupTestBtn" type="button">Test backup file</button>
         <button class="pill" id="copyTrailLinkBtn" type="button">Copy Trail link</button>
       </div>
       <input type="file" id="backupFile" accept="application/json,.json" hidden>

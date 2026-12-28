@@ -312,9 +312,11 @@ function recoverProgress(st) {
 }
 bindState();
 let saveWarned = false;
+let saveSizeWarned = false;
 const save = () => {
   ROOT.mode = S.mode; ROOT.theme = S.theme;
-  try { localStorage.setItem('trail', JSON.stringify(ROOT)); }
+  const payload = JSON.stringify(ROOT);
+  try { localStorage.setItem('trail', payload); }
   catch (e) {
     /* Never lose a journal silently: if device storage is full
        or blocked, say so once, plainly (audit Dec 25, 2026). */
@@ -325,11 +327,43 @@ const save = () => {
           'This device would not save your trail just now — storage may be full or blocked.',
           'Your words on screen are not lost yet.',
           'They may not stay after closing.',
-          'Free space or allow site storage, then write a line again — that should save.'
+          'Recovery road: Export a backup now so your words live in a file outside this limit.',
+          'Then free space or allow site storage, and write a line again — that should save.',
+          'The Trail never deletes journal words on its own to make room.'
         ]) +
-        '<div class="pill-row final-row"><button class="pill primary" data-close-save-warn>Keep walking</button></div>',
-        {onOpen: (bd, close) => bd.querySelector('[data-close-save-warn]').addEventListener('click', close)}), 0);
+        '<div class="pill-row final-row"><button class="pill primary" data-save-export>Export backup now</button>' +
+        '<button class="pill" data-close-save-warn>Keep walking</button></div>',
+        {onOpen: (bd, close) => {
+          bd.querySelector('[data-close-save-warn]').addEventListener('click', close);
+          bd.querySelector('[data-save-export]').addEventListener('click', () => {
+            close();
+            const b = document.getElementById('backupExportBtn');
+            if (b) b.click();
+          });
+        }}), 0);
     }
+    return;
+  }
+  /* Near-full warning before a save can fail: browsers allow
+     only a few MB here. Warn once, name the export road. */
+  if (!saveSizeWarned && payload.length > 3500000) {
+    saveSizeWarned = true;
+    setTimeout(() => openPopup('Trail journal is getting large',
+      pointsHTML([
+        'Saved words here are past about 3.5 MB — browsers allow only a few MB on this device.',
+        'Nothing is lost, and the Trail never deletes journal words on its own.',
+        'Export a backup now so a full device cannot surprise you mid-reflection.'
+      ]) +
+      '<div class="pill-row final-row"><button class="pill primary" data-size-export>Export backup now</button>' +
+      '<button class="pill" data-size-keep>Keep walking</button></div>',
+      {onOpen: (bd, close) => {
+        bd.querySelector('[data-size-keep]').addEventListener('click', close);
+        bd.querySelector('[data-size-export]').addEventListener('click', () => {
+          close();
+          const b = document.getElementById('backupExportBtn');
+          if (b) b.click();
+        });
+      }}), 0);
   }
 };
 let recoveredAny = recoverProgress(ROOT.family);
@@ -1109,7 +1143,8 @@ function familyNamesPopup() {
       'One shared family trail — names here never get separate progress.',
       'Names take turns in the family roles: Reader · Verse finder · Prayer.',
       'Names can optionally sign talk, reflection, and journal entries.',
-      'Names stay on this device; there is no account.'
+      'Names stay on this device; there is no account.',
+      'Adding a name never moves your place or loses a word — it joins the trail you are already walking.'
     ]) +
     (names.length
       ? pointsHTML([
@@ -1303,7 +1338,14 @@ function closePopup(entry, fromPop) {
       localStorage.removeItem('trailReturnPopup');
     } catch (e) {}
   }
-  if (entry.returnFocus && entry.returnFocus.focus) entry.returnFocus.focus();
+  /* Focus returns to the pill that opened the window; if a
+     re-render replaced it, land on Save & continue instead of
+     dropping keyboard/screen-reader users at the top. */
+  const backTo = (entry.returnFocus && entry.returnFocus.isConnected &&
+      entry.returnFocus !== document.body)
+    ? entry.returnFocus
+    : (document.getElementById('nextBtn') || document.getElementById('guideBtn'));
+  if (backTo && backTo.focus) backTo.focus();
   if (!fromPop && history.state && history.state.trailPopup) {
     suppressPop = true; try { history.back(); } catch (e) { suppressPop = false; }
   }
@@ -1321,8 +1363,9 @@ document.addEventListener('keydown', e => {
       .filter(el => el.getClientRects().length);
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    const inside = top.contains(document.activeElement);
+    if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
   }
 });
 
@@ -1812,7 +1855,8 @@ function profilePopup() {
     pointsHTML([
       'Each name keeps its own trail — progress, supplies, journal, and reflections.',
       'Names stay on this device; there is no account.',
-      'Family mode is shared and needs no name.'
+      'Family mode is shared and needs no name.',
+      'A new solo name starts its own trail at milestone 1 — first-minute family words stay safe on the family trail, and switching back loses nothing.'
     ]) +
     ROOT.profiles.map(prof =>
       '<button class="pill choice" data-profile="' + esc(prof.id) + '">' +
@@ -1903,6 +1947,7 @@ function guidePopup() {
   const topics = [
     ['How to walk', [
       'New here? First 60 seconds: tap Verse, read it together, then Save & continue. No names needed — family mode walks as you are.',
+      'Adding names later never stops the walk: family names join the same trail with place and words kept; a solo name starts its own trail and the family trail waits untouched.',
       'Each milestone is a seed.',
       'Tap Story, Verse, Deep dive, or Journal — one pill at a time.',
       'Each pill breaks open, then closes back to the exact trail place you left.',
@@ -2076,6 +2121,9 @@ function guidePopup() {
       'Encrypted backup: only your password opens it, and there is no reset road — keep the password somewhere safe, apart from the file.',
       'Progress only shares where you have walked without sharing private journal words.',
       'Import backup restores that file on this or a new device — replace this trail, or merge two devices\' words and progress together.',
+      'Test backup file checks a saved backup opens cleanly — encrypted ones ask the password — and changes nothing here. Test it the day you save it, not the day you need it.',
+      'A backup password is not a site login — decline any browser offer to save it for github.io.',
+      'If this device ever fills up, saving says so plainly and points to Export; the Trail never deletes journal words to make room.',
       'Anyone with a plain backup file can read it — keep it somewhere private.',
       'Browsers, especially Safari on iPhone, can clear saved data after long non-use — export now and then, and after a book is finished.',
       'Clearing browser data or losing the device without a backup loses the trail here.',
@@ -2123,6 +2171,7 @@ function guidePopup() {
       'Open Radar once opens a new tab — this Trail stays right here; close the Radar tab or switch back when done. Radar does not need to stay open.',
       'iPhone note: Safari and a Home Screen copy keep separate saves. Pick one home for the Trail, or Export from one and Import into the other to move.',
       'Updates: when a new Trail version arrives, a Trail updated banner offers Refresh — notes save as you write, and Refresh asks first if a writing window is open.',
+      'Choosing Later is safe: this tab keeps walking on the version it loaded, all of one piece, and the new version waits for Refresh or your next visit.',
       'Read-aloud sitting: the footer Offline pill holds Keep screen awake, so the phone does not auto-lock while kids talk. Tap it off when done.',
       'A back-swipe while a window is open closes that window — it does not leave the Trail mid-reflection.',
       'Scripture here is marked do-not-translate, so browser auto-translation cannot mangle the exact BSB wording.'
@@ -2328,6 +2377,7 @@ function render() {
     ? '<section class="card first-walk"><h2>New here? Walk the first minute</h2>' +
       pointsHTML([
         'No names to set up — family mode walks as you are; names can come later.',
+        'Adding family names later joins this same trail — your place and first words stay exactly where they are.',
         'Tap Verse and read Genesis 1:1 together — exact BSB, whole verse.',
         'Talk, choose, or write a line if you want. Nothing is wrong, nothing is punished.',
         'Save & continue moves to the next stop. One milestone and stop loses nothing.'
@@ -2560,6 +2610,18 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       {name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256'},
       base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
   }
+  function wireShowPass(root) {
+    const btn = root.querySelector('[data-show-pass]');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const show = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.textContent = show ? 'Hide password' : 'Show password';
+      root.querySelectorAll('input[type="password"], input[data-pass-shown]')
+        .forEach(i => { i.type = show ? 'text' : 'password';
+          if (show) i.setAttribute('data-pass-shown', ''); });
+    });
+  }
   function stripWords(state) {
     const c = cleanState(JSON.parse(JSON.stringify(state)));
     c.journal = {}; c.reflections = {}; c.familyJournal = [];
@@ -2616,13 +2678,16 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
           'Pick a password you will remember — without it, nobody can open this file, not even the Trail.',
           'There is no reset road. Keep the password apart from the file.',
           'Write the password on paper kept apart from the file — a forgotten password loses this backup for good.',
-          'A second Progress only export keeps your place shareable even if this password is lost.'
+          'A second Progress only export keeps your place shareable even if this password is lost.',
+          'This is a backup password, not a site login — if the browser offers to save a password for github.io, decline; a saved site password filled in here would lock you out.'
         ]) +
-        '<label>Password <input type="password" data-enc-pass autocomplete="new-password"></label>' +
-        '<label>Password again <input type="password" data-enc-pass2 autocomplete="new-password"></label>' +
+        '<label>Backup password <input type="password" name="trail-backup-passphrase" data-enc-pass autocomplete="off" data-1p-ignore data-lpignore="true"></label>' +
+        '<label>Backup password again <input type="password" name="trail-backup-passphrase-again" data-enc-pass2 autocomplete="off" data-1p-ignore data-lpignore="true"></label>' +
+        '<div class="pill-row"><button class="pill" type="button" data-show-pass aria-pressed="false">Show password</button></div>' +
         '<p class="hint" data-enc-status role="status"></p>' +
         '<div class="pill-row final-row"><button class="pill primary" data-enc-go>Save encrypted backup</button></div>');
       if (!q) return;
+      wireShowPass(q.backdrop);
       q.backdrop.querySelector('[data-enc-go]').addEventListener('click', async () => {
         const pw = q.backdrop.querySelector('[data-enc-pass]').value;
         const pw2 = q.backdrop.querySelector('[data-enc-pass2]').value;
@@ -2722,11 +2787,30 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     const root = data && data.app === 'adventure-bible-trail' && data.root && typeof data.root === 'object'
       ? data.root : null;
     if (!root || (!root.family && !Array.isArray(root.profiles))) {
+      pendingTest = false;
       if (status) status.textContent = 'That file is not a Trail backup, or it is damaged — nothing was changed.';
       return;
     }
     const names = Array.isArray(root.profiles) ? root.profiles.length : 0;
     const when = typeof data.exportedAt === 'string' ? data.exportedAt.slice(0, 10) : 'unknown date';
+    if (pendingTest) {
+      pendingTest = false;
+      const fam = root.family || {};
+      const words = fam.journal ? Object.keys(fam.journal).length : 0;
+      const p = openPopup('Backup test passed \u2713',
+        pointsHTML([
+          'This file opens cleanly: backup from ' + when + ' · ' + names +
+            ' solo name' + (names === 1 ? '' : 's') + ' plus the family trail' +
+            (data.scope === 'progress' ? ' · progress only, no journal words' : '') + '.',
+          'Family journal notes inside: ' + words + '. Milestones walked: ' +
+            ((fam.done || []).length) + '.',
+          'Nothing on this device was changed — this was only a test.'
+        ]) +
+        '<div class="pill-row final-row"><button class="pill primary" data-test-ok>Good — keep walking</button></div>',
+        {onOpen: (bd, close) => bd.querySelector('[data-test-ok]').addEventListener('click', close)});
+      if (status) status.textContent = 'Backup test passed \u2713 — file opens cleanly; nothing was changed.';
+      return;
+    }
     const p = openPopup('Restore this backup?',
       pointsHTML([
         'Backup from ' + when + ' · ' + names + ' solo name' + (names === 1 ? '' : 's') + ' plus the family trail' +
@@ -2762,33 +2846,39 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       });
     });
   }
-  imp.addEventListener('click', () => file.click());
+  let pendingTest = false;
+  imp.addEventListener('click', () => { pendingTest = false; file.click(); });
+  const testBtn = document.getElementById('backupTestBtn');
+  if (testBtn) testBtn.addEventListener('click', () => { pendingTest = true; file.click(); });
   file.addEventListener('change', async () => {
     const f = file.files && file.files[0]; file.value = '';
+    const wasTest = pendingTest;
     if (!f) return;
     let data = null;
     const rawText = await f.text();
     if (!rawText.trim()) {
-      if (status) status.textContent = 'That backup file is empty — damaged or unfinished download. Nothing was changed; export or download it again.';
+      if (status) status.textContent = (wasTest ? 'Backup test failed — ' : '') + 'That backup file is empty — damaged or unfinished download. Nothing was changed; export or download it again.';
       return;
     }
     try { data = JSON.parse(rawText); } catch (e) {
-      if (status) status.textContent = 'That file is damaged or unfinished — it is not readable backup text. Nothing was changed; a fresh export or download is the road.';
+      if (status) status.textContent = (wasTest ? 'Backup test failed — ' : '') + 'That file is damaged or unfinished — it is not readable backup text. Nothing was changed; a fresh export or download is the road.';
       return;
     }
     if (data && data.kind === 'trail-backup-encrypted' &&
         !(typeof data.salt === 'string' && typeof data.iv === 'string' &&
           typeof data.data === 'string' && data.data.length > 40)) {
-      if (status) status.textContent = 'That encrypted backup is damaged or unfinished — pieces are missing, so no password can open it. Nothing was changed.';
+      if (status) status.textContent = (wasTest ? 'Backup test failed — ' : '') + 'That encrypted backup is damaged or unfinished — pieces are missing, so no password can open it. Nothing was changed.';
       return;
     }
     if (data && data.kind === 'trail-backup-encrypted') {
       const q = openPopup('Encrypted backup',
-        pointsHTML(['This backup is locked. Enter its password to open it — nothing changes until you confirm the restore.']) +
-        '<label>Password <input type="password" data-dec-pass autocomplete="current-password"></label>' +
+        pointsHTML(['This backup is locked. Enter its password to open it — nothing changes until you confirm the restore.', 'This is a backup password, not a site login — if the browser fills a saved site password here, clear it and type the backup password.']) +
+        '<label>Backup password <input type="password" name="trail-backup-passphrase" data-dec-pass autocomplete="off" data-1p-ignore data-lpignore="true"></label>' +
+        '<div class="pill-row"><button class="pill" type="button" data-show-pass aria-pressed="false">Show password</button></div>' +
         '<p class="hint" data-dec-status role="status"></p>' +
         '<div class="pill-row final-row"><button class="pill primary" data-dec-go>Unlock backup</button></div>');
       if (!q) return;
+      wireShowPass(q.backdrop);
       q.backdrop.querySelector('[data-dec-go]').addEventListener('click', async () => {
         const st = q.backdrop.querySelector('[data-dec-status]');
         try {
@@ -2992,7 +3082,15 @@ if ('serviceWorker' in navigator) {
   const laterBtn = document.getElementById('updateLaterBtn');
   if (laterBtn) laterBtn.addEventListener('click', () => {
     const bar = document.getElementById('updateBanner');
-    if (bar) bar.hidden = true;
+    if (bar) {
+      /* Declining Refresh is safe: this tab keeps walking on
+         the version it loaded — every seed, era, and verse in
+         this sitting stays that one consistent version. The
+         new version waits for the next Refresh or visit. */
+      bar.firstChild.textContent =
+        'Trail updated — this tab keeps walking on the version it loaded, all of one piece. Refresh when the sitting ends; place and journal stay. ';
+      laterBtn.hidden = true;
+    }
   });
 }
 /* Ask the browser to keep Trail data (eviction guard,
@@ -3044,6 +3142,31 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 /* trail-v36 guards (Gemini cons Dec 27, 2026): entry-size
    warning before a save can fail, Refresh asks while a
    writing window is open, wake lock for read-aloud sittings. */
+document.addEventListener('paste', e => {
+  const t = e.target;
+  if (!t || t.tagName !== 'TEXTAREA') return;
+  const text = (e.clipboardData || window.clipboardData || {}).getData
+    ? (e.clipboardData || window.clipboardData).getData('text') : '';
+  if (!text) return;
+  const room = 20000 - (t.value.length -
+    ((t.selectionEnd || 0) - (t.selectionStart || 0)));
+  if (text.length <= room) return;
+  e.preventDefault();
+  const fits = text.slice(0, Math.max(0, room));
+  const at = t.selectionStart || t.value.length;
+  t.value = t.value.slice(0, at) + fits +
+    t.value.slice(t.selectionEnd || at);
+  t.dispatchEvent(new Event('input', {bubbles: true}));
+  let hint = t.parentElement && t.parentElement.querySelector('[data-entry-size]');
+  if (!hint) {
+    hint = document.createElement('p');
+    hint.className = 'hint'; hint.setAttribute('data-entry-size', '');
+    hint.setAttribute('role', 'status');
+    t.insertAdjacentElement('afterend', hint);
+  }
+  hint.textContent = 'That paste was longer than one note holds (20,000 letters) — ' +
+    'the end was clipped here, not saved. Split it across milestones, or Export a backup and keep the full text in a file.';
+});
 document.addEventListener('input', e => {
   const t = e.target;
   if (!t || t.tagName !== 'TEXTAREA') return;
@@ -3056,7 +3179,10 @@ document.addEventListener('input', e => {
     hint.setAttribute('role', 'status');
     t.insertAdjacentElement('afterend', hint);
   }
-  hint.textContent = 'Long note — ' + t.value.length.toLocaleString() +
+  if (hint.textContent.startsWith('That paste was longer')) return;
+  hint.textContent = (t.value.length >= 20000
+    ? 'This note is full — 20,000 letters, the most one note holds. New typing will not be added here; start the rest at the next milestone. '
+    : 'Long note — ') + t.value.length.toLocaleString() +
     ' of 20,000 letters in this one note. It still saves as you write; ' +
     'Export a backup now and then so a full device cannot surprise you.';
 });
@@ -3067,16 +3193,26 @@ document.addEventListener('input', e => {
   try { wanted = localStorage.getItem('trailWake') === '1'; } catch (e) {}
   const paint = () => {
     btn.setAttribute('aria-pressed', wanted ? 'true' : 'false');
-    btn.textContent = wanted ? '✓ Screen staying awake — tap to rest' : 'Keep screen awake';
+    /* Honest label: browsers drop the wake lock when the tab
+       hides (Verse seed to Radar, phone lock). Only claim the
+       screen is held while a lock is actually held. */
+    btn.textContent = !wanted ? 'Keep screen awake'
+      : lock ? '✓ Screen staying awake — tap to rest'
+      : 'Screen awake wanted — tap to hold it on this tab';
   };
   async function acquire() {
     if (!wanted || lock || !('wakeLock' in navigator)) return;
     try {
       lock = await navigator.wakeLock.request('screen');
-      lock.addEventListener('release', () => { lock = null; });
+      lock.addEventListener('release', () => {
+        lock = null; paint();
+        if (wanted && document.visibilityState === 'visible') acquire();
+      });
+      paint();
     } catch (e) { lock = null; }
   }
   btn.addEventListener('click', async () => {
+    if (wanted && !lock) { await acquire(); paint(); return; }
     wanted = !wanted;
     try { localStorage.setItem('trailWake', wanted ? '1' : '0'); } catch (e) {}
     if (wanted) {
@@ -3089,8 +3225,10 @@ document.addEventListener('input', e => {
     paint();
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') acquire();
+    if (document.visibilityState === 'visible') { acquire(); paint(); }
   });
+  addEventListener('pageshow', () => { acquire(); paint(); });
+  addEventListener('focus', () => { acquire(); paint(); });
   paint(); acquire();
 })();
 

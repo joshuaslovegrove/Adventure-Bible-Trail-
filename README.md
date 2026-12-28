@@ -291,6 +291,14 @@
 
 ## Changelog
 
+- `trail-v41-print-access` (Dec 27, 2026) — Gemini friction on v40:
+  - Keepsake print: Print keepsake prints only the reflections, each milestone kept whole across page breaks, no buttons or modal chrome, black on white.
+  - Interrupted update: a half-populated new cache never activates — every shell file is checked first, an incomplete download is discarded, and the version you have keeps walking whole. Offline navigations land on the cached shell, never a browser error page.
+  - Names stay as written: autocorrect and spellcheck underlines are off in Trail writing fields, so biblical and family names are never mangled mid-sentence; sentence capitals still help.
+  - Era map skip landmarks: Skip to your era and Skip to your book jump keyboard and switch users straight to where the walk stands; era and book pills name their place (era 3 of 10).
+  - Reduced motion and forced colors respected: no popup animation or smooth scrolling under prefers-reduced-motion; Windows High Contrast system colors carry borders, focus, and state under forced-colors.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v40-keepsake-guards` (Dec 27, 2026) — Gemini friction on v39:
   - Query-tagged shared links (?fbclid=…) still hit the offline cache — the service worker matches ignoring search parameters.
   - Hard-blocked site storage is named at boot: walk and read here, but words cannot save until site data is allowed or a backup is exported.

@@ -1884,8 +1884,10 @@ function mapPopup() {
       'Viewing never overwrites saved progress.',
       'Assistant manager Leroy playtests each era — his calls shape what gets tuned.'
     ]) +
+    '<nav aria-label="Skip to an era">' +
+    '<button class="pill choice" data-skip-era>⏭ Skip to your era<small>' + esc((TRAIL[Math.min(S.i, TRAIL.length-1)]||{}).era || '') + ' — where your walk stands</small></button></nav>' +
     ERAS.map((e, j) =>
-      '<button class="pill era" data-era="' + j + '">' + esc(e.name) +
+      '<button class="pill era" data-era="' + j + '" aria-label="' + esc(e.name) + ', era ' + (j+1) + ' of ' + ERAS.length + '">' + esc(e.name) +
       '<small>' + e.books.length + (e.books.length === 1 ? ' book' : ' books') +
       ' · ' + eraStops(e) + ' milestones · ' + eraStatus(e) + '</small></button>').join('') +
     pointsHTML([
@@ -1902,6 +1904,13 @@ function mapPopup() {
   p.backdrop.querySelector('[data-open-chronicle]').addEventListener('click', chroniclePopup);
   p.backdrop.querySelectorAll('[data-era]').forEach(btn => {
     btn.addEventListener('click', () => eraPopup(ERAS[Number(btn.dataset.era)]));
+  });
+  const skipEra=p.backdrop.querySelector('[data-skip-era]');
+  if(skipEra)skipEra.addEventListener('click',()=>{
+    const cur=(TRAIL[Math.min(S.i,TRAIL.length-1)]||{}).era;
+    const j=ERAS.findIndex(e=>e.name===cur);
+    const target=p.backdrop.querySelector('[data-era="'+Math.max(j,0)+'"]');
+    if(target){target.focus();target.scrollIntoView({block:'center'});}
   });
 }
 /* Nested level: era books as pills. Tapping a book swaps this same
@@ -1923,8 +1932,10 @@ function eraPopup(e) {
       '<p>' + esc(e.note) + '</p>' +
       '<p class="teach">' + e.books.length + (e.books.length === 1 ? ' book' : ' books') +
       ' · ' + eraStops(e) + ' milestones · ' + eraStatus(e) + '</p>' +
+      (e.books.some(b=>b.name===(TRAIL[Math.min(S.i,TRAIL.length-1)]||{}).book)
+        ? '<nav aria-label="Skip to a book"><button class="pill choice" data-skip-book>⏭ Skip to your book<small>' + esc((TRAIL[Math.min(S.i,TRAIL.length-1)]||{}).book) + ' — where your walk stands</small></button></nav>' : '') +
       e.books.map((b, j) =>
-        '<button class="pill era" data-book="' + j + '">' + esc(b.name) +
+        '<button class="pill era" data-book="' + j + '" aria-label="' + esc(b.name) + ', book ' + (j+1) + ' of ' + e.books.length + ' in ' + esc(e.name) + '">' + esc(b.name) +
         '<small>' + b.count + ' milestones · ' +
         bookProgress(b.name) + '</small></button>').join('') +
       '<div class="pill-row final-row"><button class="pill primary" data-close-nested>Back to era map</button></div>';
@@ -1932,6 +1943,13 @@ function eraPopup(e) {
     section.querySelector('[data-close-nested]').addEventListener('click', p.close);
     section.querySelectorAll('[data-book]').forEach(btn => {
       btn.addEventListener('click', () => showBook(e.books[Number(btn.dataset.book)]));
+    });
+    const skipBook=section.querySelector('[data-skip-book]');
+    if(skipBook)skipBook.addEventListener('click',()=>{
+      const cur=(TRAIL[Math.min(S.i,TRAIL.length-1)]||{}).book;
+      const j=e.books.findIndex(b=>b.name===cur);
+      const target=section.querySelector('[data-book="'+Math.max(j,0)+'"]');
+      if(target){target.focus();target.scrollIntoView({block:'center'});}
     });
     const first = section.querySelector('[data-book]') || section.querySelector('.close');
     if (first) first.focus();
@@ -3454,25 +3472,30 @@ document.addEventListener('input', e => {
   if(!btn) return;
   btn.addEventListener('click',()=>{
     const lines=['Adventure Bible Trail — Keepsake','Grace with setbacks. But the journey always continues.',''];
+    const entries=[];
     let count=0;
     TRAIL.forEach((m,j)=>{
       const note=(S.journal[j]||'').trim(), refl=(S.reflections[j]||'').trim(), why=(S.togetherWhy[j]||'').trim();
       if(!note&&!refl&&!why) return;
       count++;
-      lines.push(m.book+' — milestone '+(j+1)+' of 484 · '+m.ref);
-      if(note)lines.push('Journal: '+note);
-      if(refl)lines.push('Evening Camp: '+refl);
-      if(why)lines.push('Together: '+why);
+      const head=m.book+' — milestone '+(j+1)+' of 484 · '+m.ref;
+      const body=[];
+      lines.push(head);
+      if(note){lines.push('Journal: '+note);body.push('Journal: '+note);}
+      if(refl){lines.push('Evening Camp: '+refl);body.push('Evening Camp: '+refl);}
+      if(why){lines.push('Together: '+why);body.push('Together: '+why);}
       lines.push('');
+      entries.push({head,body});
     });
-    (S.familyJournal||[]).forEach(e=>{ if(e&&e.text){count++;lines.push('Family journal'+(e.date?' · '+e.date:'')+': '+e.text,'');} });
-    if(!count)lines.push('No reflections saved yet — walk a milestone and write a line, and it will stand here.');
+    (S.familyJournal||[]).forEach(e=>{ if(e&&e.text){count++;const head='Family journal'+(e.date?' · '+e.date:'');lines.push(head+': '+e.text,'');entries.push({head,body:[e.text]});} });
+    if(!count){lines.push('No reflections saved yet — walk a milestone and write a line, and it will stand here.');entries.push({head:'No reflections saved yet',body:['Walk a milestone and write a line, and it will stand here.']});}
     const text=lines.join('\n');
+    const entriesHTML='<div class="keepsake-entries">'+entries.map(en=>'<section class="keepsake-entry"><h3>'+esc(en.head)+'</h3>'+en.body.map(b=>'<p>'+esc(b)+'</p>').join('')+'</section>').join('')+'</div>';
     const p=openPopup('📜 Keepsake — read our reflections',
       pointsHTML(['A plain reading copy of your saved words, milestone by milestone.','This is a keepsake, not a backup — Export backup is the restore road.','Download it as a text file, copy it, or print this page from your browser.'],'hint')+
-      '<pre class="keepsake" style="white-space:pre-wrap;text-align:left;font:inherit">'+esc(text)+'</pre>'+
+      entriesHTML+
       '<p class="hint" data-keepsake-status role="status"></p>'+
-      '<div class="pill-row final-row"><button class="pill" data-keepsake-download>Download keepsake (.txt)</button><button class="pill" data-keepsake-copy>Copy keepsake</button><button class="pill primary" data-keepsake-done>Back to the road</button></div>');
+      '<div class="pill-row final-row"><button class="pill" data-keepsake-download>Download keepsake (.txt)</button><button class="pill" data-keepsake-copy>Copy keepsake</button><button class="pill" data-keepsake-print>Print keepsake</button><button class="pill primary" data-keepsake-done>Back to the road</button></div>');
     if(!p)return;
     p.backdrop.querySelector('[data-keepsake-done]').addEventListener('click',p.close);
     p.backdrop.querySelector('[data-keepsake-download]').addEventListener('click',()=>{
@@ -3486,6 +3509,18 @@ document.addEventListener('input', e => {
       const st=p.backdrop.querySelector('[data-keepsake-status]');
       try{await navigator.clipboard.writeText(text);st.textContent='Copied ✓';}
       catch(e){st.textContent='Copy was blocked here — Download keepsake instead.';}
+    });
+    p.backdrop.querySelector('[data-keepsake-print]').addEventListener('click',()=>{
+      /* trail-v41: print only the keepsake, one milestone kept
+         whole per page-break — no modal chrome, no split entries. */
+      let area=document.getElementById('printArea');
+      if(!area){area=document.createElement('div');area.id='printArea';document.body.appendChild(area);}
+      area.innerHTML='<h1>Adventure Bible Trail — Keepsake</h1><p><em>Grace with setbacks. But the journey always continues.</em></p>'+entriesHTML;
+      document.body.classList.add('printing-keepsake');
+      const done=()=>{document.body.classList.remove('printing-keepsake');window.removeEventListener('afterprint',done);};
+      window.addEventListener('afterprint',done);
+      setTimeout(done,60000);
+      window.print();
     });
   });
 })();
@@ -3593,4 +3628,48 @@ document.addEventListener('input', e => {
     }
     t.__trailPrev = t.value;
   });
+})();
+
+/* trail-v41 print & access guards (Gemini cons Dec 27, 2026):
+   keepsake print rules (styles.css), half-populated cache never
+   activates (sw.js), names never autocorrected, Era-map skip
+   landmarks, reduced-motion and forced-colors respected. */
+(function printAccessGuards(){
+  /* Biblical and family names stay as written: no autocorrect,
+     no red spellcheck underlines in Trail writing fields.
+     Sentence capitals still help a child's reflection read back. */
+  function nameSafe(el){
+    if(!el||!el.setAttribute||el.dataset.trailNameSafe)return;
+    const tag=(el.tagName||'').toLowerCase();
+    if(tag!=='textarea'&&!(tag==='input'&&el.type==='text'))return;
+    el.dataset.trailNameSafe='1';
+    el.setAttribute('autocorrect','off');
+    el.setAttribute('spellcheck','false');
+    el.setAttribute('autocapitalize',(el.id==='profileName'||el.id==='familyName')?'words':'sentences');
+  }
+  document.querySelectorAll('textarea,input[type="text"]').forEach(nameSafe);
+  if(window.MutationObserver){
+    new MutationObserver(muts=>{
+      for(const m of muts)for(const n of m.addedNodes){
+        if(n.nodeType!==1)continue;
+        nameSafe(n);
+        if(n.querySelectorAll)n.querySelectorAll('textarea,input[type="text"]').forEach(nameSafe);
+      }
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  /* Reduced motion: smooth scrolls become instant jumps. */
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const origScrollTo=window.scrollTo.bind(window);
+    window.scrollTo=function(a,b){
+      if(a&&typeof a==='object')return origScrollTo(Object.assign({},a,{behavior:'auto'}));
+      return origScrollTo(a,b);
+    };
+    if(Element.prototype.scrollIntoView){
+      const origSIV=Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView=function(opts){
+        if(opts&&typeof opts==='object')return origSIV.call(this,Object.assign({},opts,{behavior:'auto'}));
+        return origSIV.call(this,opts);
+      };
+    }
+  }
 })();

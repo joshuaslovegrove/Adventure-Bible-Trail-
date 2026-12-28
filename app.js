@@ -434,7 +434,7 @@ function stopVoice() { stopListening(); stopDictation(); }
    roles and sign shared talk, reflection, and journal entries —
    never separate progress. Names never leave the device. */
 function freshState() {
-  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, gathered:{}, roadEncounters:{}, pendingRoadEncounter:null, pace:'steady', remember:{}, chronicle:[], exchanges:{}, gatheredGame:{}, guideLens:null, returnFixRecovered:true};
+  return {i:0, food:3, water:3, wonder:3, faith:3, hope:3, love:3, journal:{}, done:[], reflections:{}, reflectionGrace:{}, familyJournal:[], togetherWhy:{}, familyRoleOffset:0, familyNames:[], talkWho:{}, reflectionWho:{}, journalWho:{}, newHeart:{}, newHeartWho:{}, gathered:{}, roadEncounters:{}, pendingRoadEncounter:null, pace:'steady', remember:{}, chronicle:[], exchanges:{}, gatheredGame:{}, guideLens:null, anchors:{}, returnFixRecovered:true};
 }
 function cleanState(raw) {
   const s = Object.assign(freshState(), (raw && typeof raw === 'object') ? raw : {});
@@ -488,8 +488,31 @@ function cleanState(raw) {
     ? Object.assign({}, e, {who: Array.isArray(e.who)
         ? e.who.filter(n => typeof n === 'string' && n.trim()).map(n => n.trim().slice(0, 24)) : []})
     : e);
+  /* trail-v49 journal anchors: each saved note carries the
+     prompt it answered, the date, and the Trail version, so a
+     later prompt revision never rewrites what the words meant.
+     Additive key only; older saves carry across, their notes
+     simply have no anchor recorded. */
+  if (!s.anchors || typeof s.anchors !== 'object' || Array.isArray(s.anchors)) s.anchors = {};
+  for (const k of Object.keys(s.anchors)) {
+    const a = s.anchors[k];
+    if (!a || typeof a !== 'object') { delete s.anchors[k]; continue; }
+    s.anchors[k] = {
+      prompt: typeof a.prompt === 'string' ? a.prompt.slice(0, 400) : '',
+      date: typeof a.date === 'string' ? a.date.slice(0, 24) : '',
+      version: typeof a.version === 'string' ? a.version.slice(0, 24) : ''};
+  }
   s.returnFixRecovered = !!(raw && raw.returnFixRecovered === true);
   return s;
+}
+/* trail-v49: anchor a note to its prompt at save time. */
+const TRAIL_VERSION = 'trail-v49-evidence';
+function anchorNote(kind, idx, prompt) {
+  try {
+    if (!S.anchors || typeof S.anchors !== 'object') S.anchors = {};
+    S.anchors[kind + ':' + idx] = {prompt: String(prompt || '').slice(0, 400),
+      date: new Date().toLocaleDateString(), version: TRAIL_VERSION};
+  } catch (e) {}
 }
 let ROOT;
 /* Corrupted-storage boot (Gemini cons Dec 27, 2026): a crash or
@@ -614,6 +637,7 @@ function mergeState(curRaw, incRaw) {
     const k = e.kind + '|' + e.text;
     if (!seenC.has(k)) { seenC.add(k); out.chronicle.push(e); }
   }
+  out.anchors = Object.assign({}, inc.anchors || {}, cur.anchors || {});
   out.familyNames = [...new Set([...cur.familyNames, ...inc.familyNames])];
   return cleanState(out);
 }
@@ -1948,10 +1972,10 @@ function journalPopup(m) {
     if (!p) return;
     const note = p.backdrop.querySelector('#note');
     wireListen(p.backdrop, 'Trail journal. ' + m.journal);
-    note.addEventListener('input', () => { S.journal[viewI] = note.value; save(); });
+    note.addEventListener('input', () => { S.journal[viewI] = note.value; if (note.value.trim()) anchorNote('journal', viewI, m.journal); save(); });
     wireDictation(p.backdrop, note);
     p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
-      S.journal[viewI] = note.value; save(); p.close();
+      S.journal[viewI] = note.value; if (note.value.trim()) anchorNote('journal', viewI, m.journal); save(); p.close();
     });
     return;
   }
@@ -1985,7 +2009,7 @@ function journalPopup(m) {
   const note = p.backdrop.querySelector('#note');
   wireWhoAttribution(p.backdrop, S.journalWho, journalI);
   wireListen(p.backdrop, 'Family journal. Talk together: ' + m.journal);
-  note.addEventListener('input', () => { S.journal[journalI] = note.value; save(); });
+  note.addEventListener('input', () => { S.journal[journalI] = note.value; if (note.value.trim()) anchorNote('journal', journalI, m.journal); save(); });
   wireDictation(p.backdrop, note);
   p.backdrop.querySelector('[data-save-note]').addEventListener('click', () => {
     S.journal[journalI] = note.value;
@@ -1995,10 +2019,10 @@ function journalPopup(m) {
       const who = (S.journalWho[journalI] || []).slice();
       const existing = S.familyJournal.find(e =>
         e.milestone === journalI && e.date === today);
-      if (existing) { existing.text = text; existing.who = who; }
+      if (existing) { existing.text = text; existing.who = who; existing.prompt = m.journal; existing.version = TRAIL_VERSION; }
       else {
         S.familyJournal.push({date: today, milestone: journalI,
-          title: m.title, ref: m.ref, text, who});
+          title: m.title, ref: m.ref, text, who, prompt: m.journal, version: TRAIL_VERSION});
       }
     }
     save(); p.close(); render();
@@ -2031,6 +2055,11 @@ function journalPopup(m) {
 function isReflectionMilestone(i) { return (i + 1) % 4 === 0; }
 function reflectionPopup(m) {
   const last4 = TRAIL.slice(viewI - 3, viewI + 1);
+  const campPrompt = isNewHeart(viewI)
+    ? (isFamily() ? 'Talk together, then save one shared line: What is changing inside our family across these four stops? Where did faith, hope, or love grow?'
+                  : 'What is changing inside you across these four stops? Where did faith, hope, or love grow, and which verse stayed with you?')
+    : (isFamily() ? 'Talk together, then save one shared line: What does our family remember from these four stops? Which verse stayed with us, and why?'
+                  : 'What do you remember from these four stops? Which verse stayed with you, and why?');
   const gathered = !!S.reflectionGrace[viewI];
   const weather = campWeather(viewI);
   const p = openPopup(isNewHeart(viewI) ? (isFamily() ? 'Evening Camp — shared New Heart reflection' : 'Evening Camp — New Heart reflection') : (isFamily() ? 'Evening Camp — remember together' : 'Evening Camp — remember the road'),
@@ -2082,13 +2111,13 @@ function reflectionPopup(m) {
       : (isFamily()
         ? 'Talk together, then save one shared line: What does our family remember from these four stops? Which verse stayed with us, and why?'
         : 'What do you remember from these four stops? Which verse stayed with you, and why?')));
-  note.addEventListener('input', () => { S.reflections[viewI] = note.value; save(); });
+  note.addEventListener('input', () => { S.reflections[viewI] = note.value; if (note.value.trim()) anchorNote('reflection', viewI, campPrompt); save(); });
   wireDictation(p.backdrop, note);
   p.backdrop.querySelector('[data-camp-later]').addEventListener('click', () => {
-    S.reflections[viewI] = note.value; save(); p.close();
+    S.reflections[viewI] = note.value; if (note.value.trim()) anchorNote('reflection', viewI, campPrompt); save(); p.close();
   });
   p.backdrop.querySelector('[data-save-reflection]').addEventListener('click', () => {
-    S.reflections[viewI] = note.value;
+    S.reflections[viewI] = note.value; if (note.value.trim()) anchorNote('reflection', viewI, campPrompt);
     if (!S.reflectionGrace[viewI]) {
       supplyKeys(viewI).forEach(k => { if (S[k] < 3) S[k] = 3; });
       S.reflectionGrace[viewI] = true;
@@ -2563,6 +2592,20 @@ function guidePopup() {
       'Self-verification has a ceiling: checker and data live in the same repo. An independent person running scripts/check-verses.mjs and publishing the result somewhere Joshua does not control breaks that ceiling — that witness is invited, not yet claimed.',
       'Hard places: difficult texts stand included, narration neither graphicizes nor sanitizes, and prompts are Trail words open to correction — outside readers across traditions are the audit no checker can run.',
       'Name note: Adventure Bible Trail is a descriptive name; no trademark is claimed here, and a name check stands before any print keepsake run.'
+    ]],
+    ['Coverage map — what was chosen', [
+      'Every one of the 66 books walks; no book has zero milestones. The smallest books carry 3 stops (Obadiah, Nahum, Haggai, 2 Timothy, Titus, Philemon, 2 John, 3 John, Jude); the widest is Psalms at 18, then Genesis 16.',
+      'Era shape: Genesis 16 · Exodus & Law 42 · Promised Land 23 · Kings & Chronicles 56 · Return & Rebuild 19 · Songs & Wisdom 49 · Prophets 104 · Jesus 51 · Church & Letters 112 · Revelation 12 — 484 in all.',
+      'Compression is real and named: centuries can pass between two stops, and law, genealogies, poetry, prophecy, and letters are walked by anchor verses, not chapter by chapter. A stop is a doorway, not the whole room — Read anywhere opens the rest.',
+      'Where dates, places, or identifications are disputed, narration keeps to what the verse itself says and labels the rest as Trail words; certainty the text does not carry is not claimed.',
+      'Genre matters: a psalm of lament and a letter are not turned into fetch quests — choices notice, carry, and continue; setbacks never bounce cheerfully over grief.',
+      'Selection is interpretation, chosen by Joshua Lovegrove, revised Dec 27, 2026. If the trail is ever re-cut, the change will be logged in the README before it ships, with a map from old position to new.'
+    ]],
+    ['Rehearsals — evidence, not only names', [
+      'Dated rehearsal results are published in the repo README (trail-v49-evidence): what was run, on what, what passed, and what remains untested by human hands.',
+      'Named is not tested: a screen-reader walk by a person, an independent checker run published elsewhere, outside readers at the hard places, and observed family walks are still invited, not claimed.',
+      'Journal words keep their context: each new note carries the prompt it answered, the date, and the Trail version; the Keepsake prints the prompt beside the answer. Older notes say prompt not recorded rather than guessing.',
+      'If maintenance ever stops: the last version stays downloadable, formats stay published, nobody will ever ask for your backup password, and editorial revisions stay logged in the README — a changed prompt is never a silent change.'
     ]],
     ['Radar for Truth', [
       'The Trail and Radar for Truth read the same exact BSB text.',
@@ -3104,7 +3147,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     const c = cleanState(JSON.parse(JSON.stringify(state)));
     c.journal = {}; c.reflections = {}; c.familyJournal = [];
     c.togetherWhy = {}; c.chronicle = [];
-    c.talkWho = {}; c.reflectionWho = {}; c.journalWho = {}; c.newHeartWho = {};
+    c.talkWho = {}; c.reflectionWho = {}; c.journalWho = {}; c.newHeartWho = {}; c.anchors = {};
     return c;
   }
   function payloadFor(scope) {
@@ -3115,7 +3158,9 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
          activeProfile: ROOT.activeProfile}
       : ROOT;
     return {app: 'adventure-bible-trail', kind: 'trail-backup', scope,
-      exportedAt: new Date().toISOString(), root};
+      exportedAt: new Date().toISOString(), version: TRAIL_VERSION,
+      about: 'Adventure Bible Trail backup. Plain file: progress and journal words inside can be read by anyone holding it. Restore road: open the Trail, footer Your data & voice, Import backup, pick this file. Scripture in the Trail is exact BSB quoted whole; journal words are the walker\'s own; prompts are Trail words, not Scripture. No account or password opens this plain file.',
+      root};
   }
   function download(obj, name, msg) {
     const blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'});
@@ -3193,6 +3238,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
           const cipher = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key,
             new TextEncoder().encode(JSON.stringify(payloadFor('full'))));
           download({app: 'adventure-bible-trail', kind: 'trail-backup-encrypted',
+            about: 'Adventure Bible Trail encrypted backup. Only the backup password opens it; there is no reset road. Restore: open the Trail, footer Your data & voice, Import backup. Format published in the repo README; scripts/decrypt-backup.mjs opens it outside the Trail.',
             exportedAt: new Date().toISOString(),
             kdf: 'PBKDF2-SHA256-310000', cipher: 'AES-GCM-256',
             salt: b64(salt), iv: b64(iv), data: b64(cipher)},
@@ -3934,7 +3980,11 @@ document.addEventListener('input', e => {
   const btn=document.getElementById('keepsakeBtn');
   if(!btn) return;
   btn.addEventListener('click',()=>{
-    const lines=['Adventure Bible Trail — Keepsake','Grace with setbacks. But the journey always continues.',''];
+    const lines=['Adventure Bible Trail — Keepsake','Grace with setbacks. But the journey always continues.','',
+      'What this is: a plain-text keepsake of one family\'s or walker\'s own journal and Evening Camp words from Adventure Bible Trail, a free whole-Bible walk (484 milestones, Genesis to Revelation).',
+      'Whose words: the journal and reflection lines are the walker\'s own words. Verse references name exact Berean Standard Bible (BSB) verses, quoted whole in the Trail itself; prompts labeled as Trail words are not Scripture.',
+      'How to open it: any text reader — no app, account, or password needed. This is a keepsake, not a backup; a Trail backup file is the restore road.',
+      'Made ' + new Date().toLocaleDateString() + ' · ' + TRAIL_VERSION + '.',''];
     const entries=[];
     let count=0;
     TRAIL.forEach((m,j)=>{
@@ -3944,18 +3994,19 @@ document.addEventListener('input', e => {
       const head=m.book+' — milestone '+(j+1)+' of 484 · '+m.ref;
       const body=[];
       lines.push(head);
-      if(note){lines.push('Journal: '+note);body.push('Journal: '+note);}
-      if(refl){lines.push('Evening Camp: '+refl);body.push('Evening Camp: '+refl);}
+      const ja=(S.anchors||{})['journal:'+j], ra=(S.anchors||{})['reflection:'+j];
+      if(note){const q=ja&&ja.prompt?'Prompt answered (Trail words): '+ja.prompt+(ja.date?' · '+ja.date:''):'Prompt not recorded for this older note.';lines.push(q,'Journal: '+note);body.push(q,'Journal: '+note);}
+      if(refl){const q=ra&&ra.prompt?'Prompt answered (Trail words): '+ra.prompt+(ra.date?' · '+ra.date:''):'Prompt not recorded for this older note.';lines.push(q,'Evening Camp: '+refl);body.push(q,'Evening Camp: '+refl);}
       if(why){lines.push('Together: '+why);body.push('Together: '+why);}
       lines.push('');
       entries.push({head,body});
     });
-    (S.familyJournal||[]).forEach(e=>{ if(e&&e.text){count++;const head='Family journal'+(e.date?' · '+e.date:'');lines.push(head+': '+e.text,'');entries.push({head,body:[e.text]});} });
+    (S.familyJournal||[]).forEach(e=>{ if(e&&e.text){count++;const head='Family journal'+(e.date?' · '+e.date:'');const q=e.prompt?'Prompt answered (Trail words): '+e.prompt:'Prompt not recorded for this older entry.';lines.push(head,q,e.text,'');entries.push({head,body:[q,e.text]});} });
     if(!count){lines.push('No reflections saved yet — walk a milestone and write a line, and it will stand here.');entries.push({head:'No reflections saved yet',body:['Walk a milestone and write a line, and it will stand here.']});}
     const text=lines.join('\n');
     const entriesHTML='<div class="keepsake-entries">'+entries.map(en=>'<section class="keepsake-entry"><h3>'+esc(en.head)+'</h3>'+en.body.map(b=>'<p>'+esc(b)+'</p>').join('')+'</section>').join('')+'</div>';
     const p=openPopup('📜 Keepsake — read our reflections',
-      pointsHTML(['A plain reading copy of your saved words, milestone by milestone.','This is a keepsake, not a backup — Export backup is the restore road.','Download it as a text file, copy it, or print this page from your browser.'],'hint')+
+      pointsHTML(['A plain reading copy of your saved words, milestone by milestone.','This is a keepsake, not a backup — Export backup is the restore road. Each note prints the prompt it answered, so the words keep their context.','Download it as a text file, copy it, or print this page from your browser.'],'hint')+
       entriesHTML+
       '<p class="hint" data-keepsake-status role="status"></p>'+
       '<div class="pill-row final-row"><button class="pill" data-keepsake-download>Download keepsake (.txt)</button><button class="pill" data-keepsake-copy>Copy keepsake</button><button class="pill" data-keepsake-print>Print keepsake</button><button class="pill primary" data-keepsake-done>Back to the road</button></div>');

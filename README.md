@@ -559,3 +559,63 @@
   back, and no surveillance is added.
 - Name note: Adventure Bible Trail is descriptive; no trademark
   is claimed, and a name check stands before any print run.
+
+## Evidence trail-v49-evidence (Meta Dec 27, 2026)
+
+Named is not tested. This section publishes rehearsal results —
+what was run, when, what passed, and what remains untested by
+human hands — the way checksums are published.
+
+- Rehearsal script: `scripts/rehearse.mjs` (standalone, no
+  dependencies). Run Dec 27, 2026: **12 pass, 0 fail** —
+  archival shell files present, no remote scripts/fonts/media,
+  484 milestones loaded, verse-list checksum recomputes to the
+  pin, coverage 66 books none at zero, era counts
+  16/42/23/56/19/49/104/51/112/12 sum to 484, migration
+  fixtures (below), anchor sanitizing, accessibility static
+  checks (reduced motion, forced colors, live region, labeled
+  controls, states in words, focus return wired).
+- Migration fixtures: a pre-v29-shaped save (journal with
+  accented/emoji text, reflections, progress) run through the
+  shipped `cleanState` — journal words byte-identical after
+  migration, additive keys filled, anchors empty rather than
+  guessed. The first true migration test is no longer a
+  family's actual journal alone; fixtures stand in the repo.
+- Archival copy driven: shell files copied to a clean folder
+  Dec 27, 2026; data loads from files alone — 484 milestones,
+  10 eras, no server. A browser walk of the unzipped copy on a
+  clean device is still a human receipt, not claimed here.
+- Not claimed, still invited: a human screen-reader walk
+  (which reader, which browser, what failed), an independent
+  checker run published somewhere Joshua does not control,
+  outside readers across traditions at the hard places, and
+  observed family walks with results — including unflattering
+  ones. Reading level and milestone timing are unmeasured
+  until observed; no analytics will ever measure them.
+- Journal context preserved: each new journal/Evening Camp
+  note carries its anchor — the prompt it answered, the date,
+  and the Trail version (`anchors`, additive key; merge keeps
+  both sides' anchors; Progress only strips them with the
+  words). The Keepsake prints the prompt beside the answer;
+  older notes print "Prompt not recorded" rather than guessing.
+  Family journal entries carry prompt and version too.
+- Coverage map published in Guide ("Coverage map — what was
+  chosen"): every book walks, smallest books 3 stops, Psalms
+  widest at 18; era shape named; compression named (centuries
+  between stops, anchor verses not chapter by chapter);
+  disputed dates/places keep to what the verse says; genre
+  audit named (lament and letters are not fetch quests). If
+  the trail is ever re-cut, the change is logged here first,
+  with a map from old position to new.
+- Stranger test for artifacts: the Keepsake now opens with
+  what it is, whose words, Scripture versus reflection, and
+  how to open it with no app; plain and encrypted backup
+  files carry an `about` field naming what they are and the
+  restore road, readable before any import.
+- Succession: editorial revisions are logged in this README
+  per version — a changed prompt or milestone is never a
+  silent change. A wrong verse or broken restore can be
+  reported with no account via the footer request starter.
+  If maintenance stops, the last version stays downloadable,
+  formats stay published, and nobody will ever ask for a
+  backup password.

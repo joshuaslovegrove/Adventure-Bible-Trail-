@@ -225,3 +225,5 @@ img,svg{max-width:100%;height:auto}
   .popup{max-height:94dvh}
   .inapp-banner{padding:10px 12px}
 }
+
+.voice-label{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:bold;margin:14px 0 2px}

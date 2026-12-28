@@ -475,3 +475,11 @@
   - Wider pill gaps; 56px tap targets kept.
   - Verse text untouched; story/teaching/prompt words untouched.
 - `trail-v22-audit` (Dec 25, 2026) — integrity and playability audit.
+
+## Visible grace trail-v45-visible-grace (Meta review Dec 27, 2026)
+
+- Milestone card names era count and whole-Trail count together; next faithful step emphasized over the mountain.
+- Read anywhere — Era map door on every milestone: walk in order here, read anywhere anytime, Scripture never locked.
+- Plain progress-safety line: saved on this device, last backup date, backup tested or not, ready offline after first visit. No score, no nagging.
+- Voices separated: exact BSB labeled quoted whole; Trail narration and reflection prompts labeled our words.
+- Evening Camp Later road preserves words and never blocks the walk.

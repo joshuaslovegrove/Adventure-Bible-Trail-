@@ -1001,7 +1001,7 @@ function rememberPopup(m) {
           'No ranking, and nothing was locked behind this question.',
           'The exact verse stands below, and in the Verse seed any time.'
         ]) +
-        '<blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
+        '<p class="voice-label">Exact BSB Scripture — quoted whole</p><blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
         '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
         '<p class="hint">Exact BSB verse, quoted whole — Scripture.</p>' +
         radarPill(m.ref, viewI) +
@@ -1705,6 +1705,18 @@ document.addEventListener('keydown', e => {
   }
 });
 
+/* Meta review Dec 27, 2026: make scale, safety, and freedom
+   visible in the first minute — era count beside whole-trail
+   count, a plain progress-safety line, and a visible
+   read-anywhere door. No score, no nagging, no shame state. */
+function eraRange(era){let a=-1,b=-1;TRAIL.forEach((x,j)=>{if(x.era===era){if(a<0)a=j;b=j;}});return[a,b];}
+function safetyLine(){
+  let last='',tested='';
+  try{last=localStorage.getItem('trailLastBackup')||'';tested=localStorage.getItem('trailBackupTested')||'';}catch(e){}
+  return 'Saved on this device · '+(last?'last backup '+last:'no backup exported yet')+
+    ' · backup '+(tested?'tested \u2713 '+tested:'not tested yet')+
+    ' · Ready to walk offline after your first visit.';
+}
 /* ---------- Chrome ---------- */
 function chrome() {
   $('#modeBtn').textContent = S.mode === 'family' ? '👨‍👩‍👦 Family mode' : '🧍 Solo mode';
@@ -1742,7 +1754,7 @@ function dots() {
 function storyPopup(m) {
   const p = openPopup('Story — ' + m.title,
     pointsHTML([
-      'Trail story summary — our words, not Scripture.',
+      'Trail narration — our words, not Scripture. Exact BSB stands in the Verse seed, labeled.',
       'The exact verse stands in the Verse seed.'
     ], 'hint') +
     '<p>' + esc(m.context) + '</p>' +
@@ -1754,7 +1766,7 @@ function storyPopup(m) {
 }
 function versePopup(m, restored) {
   const p = openPopup('Verse — ' + m.ref,
-    '<blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
+    '<p class="voice-label">Exact BSB Scripture — quoted whole</p><blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
     voiceRowHTML('verse', false) +
     radarPill(m.ref, viewI, 'verse') +
@@ -2027,7 +2039,7 @@ function reflectionPopup(m) {
       weather.icon + ' ' + weather.name + ' — Trail weather, story texture only.',
       weather.prompt
     ], 'hint') +
-    '<blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
+    '<p class="voice-label">Exact BSB Scripture — quoted whole</p><blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
     '<p class="teach">Four milestones walked. Look back before you walk on:</p>' +
     last4.map(x => '<span class="kw">' + esc(x.title) + ' · ' + esc(x.ref) + '</span>').join(' ') +
@@ -2049,7 +2061,8 @@ function reflectionPopup(m) {
       : ['Saving gathers grace: any supply below 3 refills to 3, once at this milestone.',
          'It is a gift, not a wage — skipping costs nothing.',
          'The pill disappears when you Save &amp; continue.'], 'hint') +
-    "<div class=\"pill-row final-row\"><button class=\"pill primary\" data-save-reflection>" +
+    '<div class="pill-row final-row"><button class="pill" data-camp-later>Later — keep walking, reflection waits</button>' +
+    "<button class=\"pill primary\" data-save-reflection>" +
     (isFamily() ? 'Save shared reflection · Rise and continue' : 'Save reflection · Rise and continue') + '</button></div>');
   if (!p) return;
   const note = p.backdrop.querySelector('#reflectionNote');
@@ -2068,6 +2081,9 @@ function reflectionPopup(m) {
         : 'What do you remember from these four stops? Which verse stayed with you, and why?')));
   note.addEventListener('input', () => { S.reflections[viewI] = note.value; save(); });
   wireDictation(p.backdrop, note);
+  p.backdrop.querySelector('[data-camp-later]').addEventListener('click', () => {
+    S.reflections[viewI] = note.value; save(); p.close();
+  });
   p.backdrop.querySelector('[data-save-reflection]').addEventListener('click', () => {
     S.reflections[viewI] = note.value;
     if (!S.reflectionGrace[viewI]) {
@@ -2313,7 +2329,10 @@ function guidePopup() {
       'There is no win condition and no game over — finishing is walking the whole Bible, at your pace.',
       'Resting points: one milestone is a few minutes; four milestones reach an Evening Camp, about one family sitting; a finished book is a natural place to rest.',
       'Short on time? Walk one milestone and stop — your place is kept, nothing is lost.',
-      'Grace with setbacks. But the journey always continues.'
+      'Grace with setbacks. But the journey always continues.',
+      'Walk in order here. Read anywhere, anytime — the Era map door stands on every milestone; Scripture is never locked.',
+      'The card names your place two ways: milestone in this era, and Trail stop of 484 — the next faithful step is this one stop, not the mountain.',
+      'Evening Camp has a Later road: your words save as you write, and the reflection waits without guilt.'
     ]],
     ['Solo or family', [
       'Family mode is shared and needs no name.',
@@ -2762,7 +2781,12 @@ function render() {
     : '';
   $('#app').innerHTML = firstWalk +
     '<section class="card">' +
-      '<p class="ref">' + esc(m.era) + ' · ' + esc(m.book) + '<br>Milestone ' + (viewI + 1) + ' of ' + total + ' · ' + esc(m.ref) + '</p>' +
+      '<p class="ref">' + esc(m.era) + ' era · Milestone ' + (viewI - eraRange(m.era)[0] + 1) +
+        ' of ' + (eraRange(m.era)[1] - eraRange(m.era)[0] + 1) + ' in this era<br>Trail ' +
+        (viewI + 1) + ' of ' + total + ' · ' + esc(m.book) + ' · ' + esc(m.ref) + '</p>' +
+      '<p class="hint">Next faithful step: this one stop. Walk in order here. Read anywhere, anytime — Scripture is never locked.</p>' +
+      '<div class="pill-row"><button class="pill" id="readAnywhereBtn">📖 Read anywhere — Era map</button></div>' +
+      '<p class="hint" data-safety-line>' + esc(safetyLine()) + '</p>' +
       '<h2>' + esc(m.title) + '</h2>' +
       dots() +
       '<div class="seed-grid">' +
@@ -2828,6 +2852,7 @@ function render() {
     try { localStorage.setItem('trailFirstWalkSeen', '1'); } catch (e) {}
     render();
   });
+  $('#readAnywhereBtn').addEventListener('click', mapPopup);
   $('#storyBtn').addEventListener('click', () => storyPopup(m));
   $('#verseBtn').addEventListener('click', () => versePopup(m));
   $('#diveBtn').addEventListener('click', () => deepDivePopup(m));
@@ -3198,6 +3223,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
         ]) +
         '<div class="pill-row final-row"><button class="pill primary" data-test-ok>Good — keep walking</button></div>',
         {onOpen: (bd, close) => bd.querySelector('[data-test-ok]').addEventListener('click', close)});
+      try { localStorage.setItem('trailBackupTested', new Date().toISOString().slice(0, 10)); } catch (e) {}
       if (status) status.textContent = 'Backup test passed \u2713 — file opens cleanly; nothing was changed.';
       return;
     }

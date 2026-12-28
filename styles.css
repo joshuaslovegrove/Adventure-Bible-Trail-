@@ -143,3 +143,10 @@ html{scroll-padding-bottom:calc(var(--kb-inset) + 96px)}
 
 .inapp-banner{max-width:760px;margin:0 auto 10px;background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:14px 16px;text-align:center}
 .inapp-banner .pill{display:block;margin:10px auto 0}
+
+/* trail-v36: Start fresh kept apart from routine backup;
+   edge-swipe guard so a back-swipe cannot exit mid-reflection. */
+.danger-zone{margin-top:28px;padding-top:16px;border-top:2px dashed var(--mut)}
+body{overscroll-behavior-x:none}
+.popup-backdrop{touch-action:pan-y;overscroll-behavior:contain}
+.first-walk{border:2px solid var(--acc,#c9a227)}

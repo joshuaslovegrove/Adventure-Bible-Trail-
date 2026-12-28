@@ -291,6 +291,18 @@
 
 ## Changelog
 
+- `trail-v36-first-walk` (Dec 27, 2026) — Gemini friction on v35:
+  - New families: a first-minute card at milestone 1 — no names needed, tap Verse, Save & continue; dismissible, gone once walking.
+  - Long notes warn past about 4,000 letters as you write; one note holds up to 20,000.
+  - Update Refresh asks first while a writing window is open; notes save as you write.
+  - Start fresh sits apart below the backup pills, so a routine-backup tap cannot reach it.
+  - Import names the trouble: empty/damaged/unfinished file versus a password that did not open it; retrying never harms the backup.
+  - Scripture marked do-not-translate, so browser auto-translation cannot mangle exact BSB wording.
+  - Keep screen awake road in the footer Offline pill for read-aloud sittings.
+  - Back-swipe closes an open window instead of leaving the Trail mid-reflection.
+  - Bonus fix: Speak status line no longer carries stray backup-file text.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v35-edge-cases` (Dec 27, 2026) — Gemini subtle friction on v34:
   - Merge order follows the road (milestone), never the device clock; dates stay as written, so a wrong clock cannot scramble the journal.
   - Round-trip merges dedupe written segments and entries, so back-and-forth sync never multiplies words.

@@ -132,7 +132,7 @@ function wireDictation(backdrop, textarea) {
   const status = backdrop.querySelector('[data-voice-status]');
   if (!btn || !textarea || !SPEAK_OK) return;
   btn.dataset.speakLabel = btn.innerHTML;
-  const setStatus = msg => { if (status) status.textContent = msg + ' File: ' + name + ' — find it in Downloads (iPhone: Files app, then Downloads).'; };
+  const setStatus = msg => { if (status) status.textContent = msg; };
   btn.addEventListener('click', () => {
     if (activeSpeakBtn === btn) { stopDictation(); setStatus('Stopped. Your words so far are in the note.'); return; }
     stopListening();
@@ -631,7 +631,7 @@ function rememberPopup(m) {
           'No ranking, and nothing was locked behind this question.',
           'The exact verse stands below, and in the Verse seed any time.'
         ]) +
-        '<blockquote class="verse">' + esc(m.verse) + '<br>' +
+        '<blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
         '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
         '<p class="hint">Exact BSB verse, quoted whole — Scripture.</p>' +
         radarPill(m.ref, viewI) +
@@ -702,7 +702,7 @@ function stonesPopup() {
         'Theme words above are Trail words, not Scripture.',
         'The anchor verse below is exact BSB, quoted whole.'
       ], 'hint') +
-      '<blockquote class="verse">' + esc(s.anchor.verse) + '<br>' +
+      '<blockquote class="verse notranslate" translate="no">' + esc(s.anchor.verse) + '<br>' +
       '<span class="ref">— ' + esc(s.anchor.ref) + ' (BSB)</span></blockquote>' +
       radarPill(s.anchor.ref) +
       '<div class="pill-row"><button class="pill primary" data-stone-walk>▶ Walk ' + esc(s.book.name) + '</button></div>' +
@@ -1281,6 +1281,7 @@ function openPopup(title, bodyHTML, opts) {
   const entry = {backdrop, returnFocus: document.activeElement, kind: opts.kind || null, onClose: opts.onClose || null};
   if (entry.kind) openSeedKind = entry.kind;
   stack.push(entry);
+  try { history.pushState({trailPopup: stack.length}, ''); } catch (e) {}
   const close = () => closePopup(entry);
   backdrop.querySelector('.close').addEventListener('click', close);
   backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
@@ -1289,7 +1290,8 @@ function openPopup(title, bodyHTML, opts) {
   if (first) first.focus();
   return {backdrop, close};
 }
-function closePopup(entry) {
+let suppressPop = false;
+function closePopup(entry, fromPop) {
   const idx = stack.indexOf(entry);
   if (idx === -1) return;
   stopVoice();
@@ -1302,7 +1304,14 @@ function closePopup(entry) {
     } catch (e) {}
   }
   if (entry.returnFocus && entry.returnFocus.focus) entry.returnFocus.focus();
+  if (!fromPop && history.state && history.state.trailPopup) {
+    suppressPop = true; try { history.back(); } catch (e) { suppressPop = false; }
+  }
 }
+addEventListener('popstate', () => {
+  if (suppressPop) { suppressPop = false; return; }
+  if (stack.length) closePopup(stack[stack.length - 1], true);
+});
 function closeTopPopup() { if (stack.length) closePopup(stack[stack.length - 1]); }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeTopPopup();
@@ -1366,7 +1375,7 @@ function storyPopup(m) {
 }
 function versePopup(m, restored) {
   const p = openPopup('Verse — ' + m.ref,
-    '<blockquote class="verse">' + esc(m.verse) + '<br>' +
+    '<blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
     voiceRowHTML('verse', false) +
     radarPill(m.ref, viewI, 'verse') +
@@ -1521,7 +1530,7 @@ function newHeartPopup(m) {
       const a = previewAnchor(btn.dataset.previewAnchor);
       if (!a) return;
       const nested = openPopup('Preview anchor — ' + a.ref,
-        '<blockquote class="verse">' + esc(a.verse) + '<br>' +
+        '<blockquote class="verse notranslate" translate="no">' + esc(a.verse) + '<br>' +
         '<span class="ref">— ' + esc(a.ref) + ' (BSB)</span></blockquote>' +
         voiceRowHTML('preview verse', false) +
         radarPill(a.ref, viewI) +
@@ -1639,7 +1648,7 @@ function reflectionPopup(m) {
       weather.icon + ' ' + weather.name + ' — Trail weather, story texture only.',
       weather.prompt
     ], 'hint') +
-    '<blockquote class="verse">' + esc(m.verse) + '<br>' +
+    '<blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
     '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
     '<p class="teach">Four milestones walked. Look back before you walk on:</p>' +
     last4.map(x => '<span class="kw">' + esc(x.title) + ' · ' + esc(x.ref) + '</span>').join(' ') +
@@ -1893,6 +1902,7 @@ function guidePopup() {
      and closing the Guide returns to the exact trail place. */
   const topics = [
     ['How to walk', [
+      'New here? First 60 seconds: tap Verse, read it together, then Save & continue. No names needed — family mode walks as you are.',
       'Each milestone is a seed.',
       'Tap Story, Verse, Deep dive, or Journal — one pill at a time.',
       'Each pill breaks open, then closes back to the exact trail place you left.',
@@ -2072,7 +2082,9 @@ function guidePopup() {
       'Opened inside Facebook, Messenger, or another app? That storage can vanish when the app closes — open the Trail in your real browser so your place sticks.',
       'Merging two devices keeps each device\'s own order and dates as written — a wrong clock on a kids\' tablet cannot scramble the road order.',
       'Backup files land in Downloads — on iPhone, open the Files app, then Downloads, to find or import one.',
-      'Handing this device on? The footer Your data & voice pill holds Start fresh — it clears every trail here, only after a plain confirm. Export a backup first.',
+      'Handing this device on? The footer Your data & voice pill holds Start fresh, kept apart below the backup pills — it clears every trail here, only after a plain confirm. Export a backup first.',
+      'Long notes: a note past about 4,000 letters earns a size warning as you write, and one note holds up to 20,000 — past that, Export a backup and start a fresh line at the next stop.',
+      'A backup file that will not open says which trouble it is: damaged or unfinished file, or a password that did not open it. Trying a password again never harms the backup.',
       'One exception to nothing leaving the phone: optional Speak dictation.',
       'The browser speech service may send your voice to the browser maker.',
       'Typing always works instead.'
@@ -2110,7 +2122,10 @@ function guidePopup() {
       'If you tap a Verse seed offline before Radar is saved here, the verse still stands in the Trail Verse seed — nothing is lost, open Radar later.',
       'Open Radar once opens a new tab — this Trail stays right here; close the Radar tab or switch back when done. Radar does not need to stay open.',
       'iPhone note: Safari and a Home Screen copy keep separate saves. Pick one home for the Trail, or Export from one and Import into the other to move.',
-      'Updates: when a new Trail version arrives, a Trail updated banner offers Refresh — your saved place and journal stay.'
+      'Updates: when a new Trail version arrives, a Trail updated banner offers Refresh — notes save as you write, and Refresh asks first if a writing window is open.',
+      'Read-aloud sitting: the footer Offline pill holds Keep screen awake, so the phone does not auto-lock while kids talk. Tap it off when done.',
+      'A back-swipe while a window is open closes that window — it does not leave the Trail mid-reflection.',
+      'Scripture here is marked do-not-translate, so browser auto-translation cannot mangle the exact BSB wording.'
     ]],
     ['Make a request', [
       'Idea, problem, or question — two roads, pick either.',
@@ -2307,7 +2322,20 @@ function render() {
       journalPopup(TRAIL[total - 1]));
     return;
   }
-  $('#app').innerHTML =
+  const firstWalk = (!S.done.length && S.i === 0 && viewI === 0 &&
+      !Object.values(S.journal).some(t => typeof t === 'string' && t.trim()) &&
+      (() => { try { return localStorage.getItem('trailFirstWalkSeen') !== '1'; } catch (e) { return true; } })())
+    ? '<section class="card first-walk"><h2>New here? Walk the first minute</h2>' +
+      pointsHTML([
+        'No names to set up — family mode walks as you are; names can come later.',
+        'Tap Verse and read Genesis 1:1 together — exact BSB, whole verse.',
+        'Talk, choose, or write a line if you want. Nothing is wrong, nothing is punished.',
+        'Save & continue moves to the next stop. One milestone and stop loses nothing.'
+      ]) +
+      '<div class="pill-row"><button class="pill primary" id="firstWalkBtn">★ Start — read the first verse</button>' +
+      '<button class="pill" id="firstWalkDone">We know the road ✓</button></div></section>'
+    : '';
+  $('#app').innerHTML = firstWalk +
     '<section class="card">' +
       '<p class="ref">' + esc(m.era) + ' · ' + esc(m.book) + '<br>Milestone ' + (viewI + 1) + ' of ' + total + ' · ' + esc(m.ref) + '</p>' +
       '<h2>' + esc(m.title) + '</h2>' +
@@ -2368,6 +2396,13 @@ function render() {
         (isNewHeart(viewI) ? '❤️ New Heart — the journey turns inward. ' : '') +
         'Tap one seed; Close returns you here, exactly as you left it.</p>' +
     '</section>';
+  const fw = $('#firstWalkBtn');
+  if (fw) fw.addEventListener('click', () => versePopup(m));
+  const fwd = $('#firstWalkDone');
+  if (fwd) fwd.addEventListener('click', () => {
+    try { localStorage.setItem('trailFirstWalkSeen', '1'); } catch (e) {}
+    render();
+  });
   $('#storyBtn').addEventListener('click', () => storyPopup(m));
   $('#verseBtn').addEventListener('click', () => versePopup(m));
   $('#diveBtn').addEventListener('click', () => deepDivePopup(m));
@@ -2687,7 +2722,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     const root = data && data.app === 'adventure-bible-trail' && data.root && typeof data.root === 'object'
       ? data.root : null;
     if (!root || (!root.family && !Array.isArray(root.profiles))) {
-      if (status) status.textContent = 'That file is not a Trail backup — nothing was changed.';
+      if (status) status.textContent = 'That file is not a Trail backup, or it is damaged — nothing was changed.';
       return;
     }
     const names = Array.isArray(root.profiles) ? root.profiles.length : 0;
@@ -2732,7 +2767,21 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     const f = file.files && file.files[0]; file.value = '';
     if (!f) return;
     let data = null;
-    try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
+    const rawText = await f.text();
+    if (!rawText.trim()) {
+      if (status) status.textContent = 'That backup file is empty — damaged or unfinished download. Nothing was changed; export or download it again.';
+      return;
+    }
+    try { data = JSON.parse(rawText); } catch (e) {
+      if (status) status.textContent = 'That file is damaged or unfinished — it is not readable backup text. Nothing was changed; a fresh export or download is the road.';
+      return;
+    }
+    if (data && data.kind === 'trail-backup-encrypted' &&
+        !(typeof data.salt === 'string' && typeof data.iv === 'string' &&
+          typeof data.data === 'string' && data.data.length > 40)) {
+      if (status) status.textContent = 'That encrypted backup is damaged or unfinished — pieces are missing, so no password can open it. Nothing was changed.';
+      return;
+    }
     if (data && data.kind === 'trail-backup-encrypted') {
       const q = openPopup('Encrypted backup',
         pointsHTML(['This backup is locked. Enter its password to open it — nothing changes until you confirm the restore.']) +
@@ -2747,7 +2796,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
           const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(data.iv)}, key, unb64(data.data));
           const inner = JSON.parse(new TextDecoder().decode(plain));
           q.close(); confirmRestore(inner);
-        } catch (e) { st.textContent = 'That password did not open this backup — nothing was changed.'; }
+        } catch (e) { st.textContent = 'That password did not open this backup — check it and try again; trying never harms the file, and nothing was changed. If the right password still fails, the file itself is damaged.'; }
       });
       return;
     }
@@ -2909,8 +2958,37 @@ if ('serviceWorker' in navigator) {
     const bar = document.getElementById('updateBanner');
     if (bar) bar.hidden = false;
   });
+}
+/* Refresh/Later wire whether or not this browser offers a
+   service worker — the banner must never be a dead end. */
+{
   const refreshBtn = document.getElementById('updateRefreshBtn');
-  if (refreshBtn) refreshBtn.addEventListener('click', () => location.reload());
+  if (refreshBtn) refreshBtn.addEventListener('click', () => {
+    /* Notes autosave on input; still, never reload under an
+       open writing window without asking (Gemini cons). */
+    document.querySelectorAll('textarea').forEach(t =>
+      t.dispatchEvent(new Event('input', {bubbles: true})));
+    const writing = document.querySelector('.popup textarea, .popup input');
+    if (!writing) { location.reload(); return; }
+    if (stack.length >= 2) {
+      const bar = document.getElementById('updateBanner');
+      if (bar) bar.firstChild.textContent =
+        'Trail updated — close this writing window first (your note saves as you write), then tap Refresh. ';
+      return;
+    }
+    const p = openPopup('Refresh now?',
+      pointsHTML([
+        'A writing window is open.',
+        'Journal and reflection notes save on this device as you write, so your words stay.',
+        'Names or passwords half-typed in a box would not stay.',
+        'Keep writing, or refresh now — your place and journal stay either way.'
+      ]) +
+      '<div class="pill-row final-row"><button class="pill primary" data-refresh-no>Keep writing</button>' +
+      '<button class="pill" data-refresh-yes>Refresh now</button></div>');
+    if (!p) return;
+    p.backdrop.querySelector('[data-refresh-no]').addEventListener('click', p.close);
+    p.backdrop.querySelector('[data-refresh-yes]').addEventListener('click', () => location.reload());
+  });
   const laterBtn = document.getElementById('updateLaterBtn');
   if (laterBtn) laterBtn.addEventListener('click', () => {
     const bar = document.getElementById('updateBanner');
@@ -2960,6 +3038,60 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   document.addEventListener('focusout', () =>
     setTimeout(measure, 120));
   measure();
+})();
+
+
+/* trail-v36 guards (Gemini cons Dec 27, 2026): entry-size
+   warning before a save can fail, Refresh asks while a
+   writing window is open, wake lock for read-aloud sittings. */
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!t || t.tagName !== 'TEXTAREA') return;
+  t.maxLength = 20000;
+  let hint = t.parentElement && t.parentElement.querySelector('[data-entry-size]');
+  if (t.value.length < 4000) { if (hint) hint.remove(); return; }
+  if (!hint) {
+    hint = document.createElement('p');
+    hint.className = 'hint'; hint.setAttribute('data-entry-size', '');
+    hint.setAttribute('role', 'status');
+    t.insertAdjacentElement('afterend', hint);
+  }
+  hint.textContent = 'Long note — ' + t.value.length.toLocaleString() +
+    ' of 20,000 letters in this one note. It still saves as you write; ' +
+    'Export a backup now and then so a full device cannot surprise you.';
+});
+(function wakeLockRoad() {
+  const btn = document.getElementById('wakeBtn');
+  if (!btn) return;
+  let lock = null, wanted = false;
+  try { wanted = localStorage.getItem('trailWake') === '1'; } catch (e) {}
+  const paint = () => {
+    btn.setAttribute('aria-pressed', wanted ? 'true' : 'false');
+    btn.textContent = wanted ? '✓ Screen staying awake — tap to rest' : 'Keep screen awake';
+  };
+  async function acquire() {
+    if (!wanted || lock || !('wakeLock' in navigator)) return;
+    try {
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', () => { lock = null; });
+    } catch (e) { lock = null; }
+  }
+  btn.addEventListener('click', async () => {
+    wanted = !wanted;
+    try { localStorage.setItem('trailWake', wanted ? '1' : '0'); } catch (e) {}
+    if (wanted) {
+      if (!('wakeLock' in navigator)) {
+        btn.textContent = 'Keep screen awake — not offered by this browser; lengthen auto-lock in phone settings';
+        wanted = false; paint(); return;
+      }
+      await acquire();
+    } else if (lock) { try { await lock.release(); } catch (e) {} lock = null; }
+    paint();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') acquire();
+  });
+  paint(); acquire();
 })();
 
 /* In-app browser banner (Gemini cons Dec 27, 2026): Facebook,

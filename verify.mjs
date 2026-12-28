@@ -266,7 +266,7 @@ ok('points style left aligned', styles.includes('.points{max-width:560px') && st
 ok('pill targets 56px', styles.includes('.pill{min-height:56px') && styles.includes('.popup .close{float:right;width:56px;height:56px'));
 ok('pill gaps thumb room', styles.includes('gap:12px;justify-content:center') && styles.includes('gap:10px;margin:12px 0'));
 ok('readme changelog points', readme.includes('trail-v23-points'));
-ok('verse text untouched by points', !app.includes('pointsHTML([esc(m.verse)') && app.includes("'<blockquote class=\"verse\">' + esc(m.verse)"));
+ok('verse text untouched by points', !app.includes('pointsHTML([esc(m.verse)') && app.includes("'<blockquote class=\"verse notranslate\" translate=\"no\">' + esc(m.verse)"));
 
 /* Natural-process popup standard (Dec 26, 2026): DOM/visual
    order only — labels, teachings, supply mapping, journal,
@@ -298,7 +298,7 @@ ok('voice and who rows never final',
   !sliceOf(app, 'function voiceRowHTML', 'function stopListening').includes('final-row') &&
   !sliceOf(app, 'function whoAttributionHTML', 'function wireWhoAttribution').includes('final-row'));
 ordered('milestone seeds process order',
-  sliceOf(app, "if (!m) {", "$('#storyBtn')").split("$('#app').innerHTML =\n    '<section class=\"card\">'")[1] || '',
+  sliceOf(app, "if (!m) {", "$('#storyBtn')").split("'<section class=\"card\">' +\n      '<p class=\"ref\">'")[1] || '',
   ['id="rolesBtn"', 'id="storyBtn"', 'id="verseBtn"', 'id="talkBtn"', 'id="diveBtn"',
    'id="newHeartBtn"', 'id="journalBtn"', 'id="reflectionBtn"', 'id="backBtn"', 'id="nextBtn"']);
 ordered('completion process order',
@@ -323,7 +323,7 @@ ok('new heart anchors Jeremiah then Ezekiel',
   app.includes("['Jeremiah 31:33', 'Ezekiel 36:26']"));
 ordered('preview anchor process order',
   sliceOf(app, "openPopup('Preview anchor", 'wireListen(nested.backdrop, a.ref'),
-  ['<blockquote class="verse">', "voiceRowHTML('preview verse', false)",
+  ['<blockquote class="verse notranslate"', "voiceRowHTML('preview verse', false)",
    'radarPill(a.ref, viewI)', 'Exact BSB verse from the Trail’s', 'Back to New Heart']);
 ordered('solo journal process order',
   sliceOf(app, "openPopup('Trail journal'", '/* Family journal:'),
@@ -401,7 +401,7 @@ ok('dots labeled book stops', app.includes("esc(cur.book) + ' stops</p>'") &&
   app.includes('aria-label="\' + esc(cur.book) + \' stops">') &&
   styles.includes('.dots-label{'));
 const milestoneSrc =
-  sliceOf(app, "if (!m) {", "$('#storyBtn')").split("$('#app').innerHTML =\n    '<section class=\"card\">'")[1] || '';
+  sliceOf(app, "if (!m) {", "$('#storyBtn')").split("'<section class=\"card\">' +\n      '<p class=\"ref\">'")[1] || '';
 ordered('milestone seed groups process order', milestoneSrc,
   ['seed-heading">Begin', 'id="rolesBtn"', 'id="storyBtn"', 'id="verseBtn"',
    "'Talk &amp; choose' : 'Choose'", 'id="talkBtn"', 'id="diveBtn"',
@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v35-edge-cases') &&
+  sw.includes('trail-v36-first-walk') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -590,5 +590,18 @@ ok('edge cases trail-v35',
   index.includes('Backup, Import, and Start fresh live in') &&
   index.includes('id="updateBanner"') && app.includes('controllerchange') &&
   app.includes('reg.update()'));
+ok('first walk trail-v36',
+  readme.includes('trail-v36-first-walk') &&
+  app.includes('firstWalkBtn') && app.includes('trailFirstWalkSeen') &&
+  app.includes('data-entry-size') && app.includes('20000') &&
+  app.includes('Refresh now?') && app.includes('Keep writing') &&
+  index.includes('danger-zone') &&
+  index.indexOf('id="backupStatus"') < index.indexOf('id="startFreshBtn"') &&
+  app.includes('damaged or unfinished') &&
+  app.includes('trying never harms the file') &&
+  index.includes('notranslate') && app.includes('verse notranslate') &&
+  index.includes('id="wakeBtn"') && app.includes('wakeLock') &&
+  app.includes('popstate') && app.includes('trailPopup') &&
+  !app.includes("msg + ' File: '"));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

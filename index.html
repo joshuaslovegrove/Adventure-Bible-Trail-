@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Adventure Bible Trail — Free BSB Bible Game</title>
 <meta name="description" content="Free Bible trail game: all 66 books playable era by era, 484 milestones, exact BSB verses, grace with setbacks, no game over. Solo or family. Works offline after first visit.">
@@ -9,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="notranslate" translate="no">
 <script>/* Smooth switch: saved theme paints first frame, no flash. */
 try{var r=JSON.parse(localStorage.getItem('trail')||'{}');
 if(r.theme==='light')document.body.className='light';}catch(e){}</script>
@@ -68,11 +69,14 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <button class="pill" id="backupExportBtn" type="button">Export backup</button>
         <button class="pill" id="backupImportBtn" type="button">Import backup</button>
         <button class="pill" id="copyTrailLinkBtn" type="button">Copy Trail link</button>
-        <button class="pill" id="startFreshBtn" type="button">Start fresh</button>
       </div>
       <input type="file" id="backupFile" accept="application/json,.json" hidden>
       <p class="hint" id="trailStorageSize"></p>
       <p class="hint" id="backupStatus" role="status"></p>
+      <div class="danger-zone">
+        <p class="hint">Handing this device on? This one clears the trail here — kept apart from backup so a tired tap cannot reach it by accident.</p>
+        <button class="pill" id="startFreshBtn" type="button">Start fresh — clear this device</button>
+      </div>
     </div>
     <div class="footer-body" data-footer-body="request">
       <ul class="points">
@@ -94,9 +98,11 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <li>The Radar jump needs a connection unless Radar is already saved here — open it once while online.</li>
         <li>Open Radar once opens a new tab — this Trail stays here; close that tab or switch back. Radar does not need to stay open.</li>
         <li>iPhone: Safari and a Home Screen copy keep separate saves — pick one home, or Export from one and Import into the other.</li>
+        <li>Read-aloud sitting? Keep screen awake holds the screen on while you talk — tap it off when done; it uses a little more battery.</li>
       </ul>
       <div class="pill-row">
         <a class="pill" href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Open Radar once — save it for offline</a>
+        <button class="pill" id="wakeBtn" type="button" aria-pressed="false">Keep screen awake</button>
       </div>
     </div>
   </div>

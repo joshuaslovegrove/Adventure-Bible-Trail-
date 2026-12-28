@@ -626,3 +626,10 @@ human hands — the way checksums are published.
   cream page (`#efe0c3`) and card (`#f5ead2`), dark brown
   ink kept at high contrast, softer on the eyes. Dark theme
   unchanged. Same call Joshua made for Radar the same night.
+
+## Bolder letters trail-v51-bolder-letters (Joshua, Dec 27, 2026)
+
+- Bible paper looked right; letters were too thin. Base
+  text semibold (600) in both themes, headings 800,
+  pill supporting text lifted from normal to 600.
+  Same call Joshua made for Radar the same night.

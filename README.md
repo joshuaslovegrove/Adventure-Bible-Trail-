@@ -619,3 +619,10 @@ human hands — the way checksums are published.
   If maintenance stops, the last version stays downloadable,
   formats stay published, and nobody will ever ask for a
   backup password.
+
+## Bible paper trail-v50-bible-paper (Joshua, Dec 27, 2026)
+
+- Light theme is warm Bible paper, not bright white: aged
+  cream page (`#efe0c3`) and card (`#f5ead2`), dark brown
+  ink kept at high contrast, softer on the eyes. Dark theme
+  unchanged. Same call Joshua made for Radar the same night.

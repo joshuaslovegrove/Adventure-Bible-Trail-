@@ -202,3 +202,26 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .verse{border-left:6px solid Highlight}
   a{color:LinkText}
 }
+
+/* trail-v42: browser zoom 200-400% reflow (WCAG) — no
+   horizontal scrolling, banners never cover the milestone,
+   popups and pills shrink to the zoomed viewport. */
+html,body{overflow-x:hidden;max-width:100%}
+img,svg{max-width:100%;height:auto}
+.inapp-banner{position:static;max-width:min(760px,100%)}
+.popup{max-width:min(640px,100%)}
+.popup-backdrop{padding:12px}
+.pill,.seed,.card,.verse,.points li{overflow-wrap:anywhere}
+@media(max-width:320px){
+  body{padding:8px 8px 0;font-size:18px}
+  h1{font-size:26px}
+  .verse{font-size:22px;padding-left:10px}
+  .pill{padding:10px 14px;min-height:52px}
+  .seed-grid,.header-controls,.footer-pills,.gather-grid{grid-template-columns:1fr}
+  .popup{padding:14px;border-radius:20px}
+  .guide-pill{min-width:0;width:100%}
+}
+@media(max-height:480px){
+  .popup{max-height:94dvh}
+  .inapp-banner{padding:10px 12px}
+}

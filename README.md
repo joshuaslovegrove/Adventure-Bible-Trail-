@@ -291,6 +291,13 @@
 
 ## Changelog
 
+- `trail-v42-reading-guards` (Dec 27, 2026) — Gemini friction on v41:
+  - Hard biblical names are said plainly by Listen — a spoken respelling help only; the printed BSB words never change.
+  - Orientation flip re-anchors: rotating the phone or tablet brings back the milestone or Era-map spot being read instead of losing it in the scroll.
+  - Backup passphrase cleanup: extra spaces at the ends, non-breaking spaces, curly quotes, and invisible characters copied from a notes app are cleaned the same way at export and import, so they cannot cause a wrong-password lockout. Inner spaces stay exactly as typed.
+  - Browser zoom 200–400% reflows without horizontal scrolling; banners stand in flow and never cover the milestone; popups and pills shrink to the zoomed viewport.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v41-print-access` (Dec 27, 2026) — Gemini friction on v40:
   - Keepsake print: Print keepsake prints only the reflections, each milestone kept whole across page breaks, no buttons or modal chrome, black on white.
   - Interrupted update: a half-populated new cache never activates — every shell file is checked first, an incomplete download is discarded, and the version you have keeps walking whole. Offline navigations land on the cached shell, never a browser error page.

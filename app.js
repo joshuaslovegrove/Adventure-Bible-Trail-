@@ -56,6 +56,98 @@ const SPEAK_PRIVACY_POINTS = [
   'The Trail records no audio; only saved words stay on this device.'
 ];
 const SPEAK_PRIVACY = SPEAK_PRIVACY_POINTS.join(' ');
+/* trail-v42: hard biblical names get a spoken respelling for
+   Listen only — the printed BSB words never change. Screen
+   readers and young readers hear the name said plainly. */
+const TRAIL_PRONOUNCE = {
+  Methuselah:'muh-THOO-zuh-luh', Melchizedek:'mel-KIZ-uh-dek',
+  Nebuchadnezzar:'neb-yuh-kud-NEZ-er', Beersheba:'beer-SHEE-buh',
+  Shechem:'SHEK-em', Bethel:'BETH-el', Hebron:'HEE-bron',
+  Gilgal:'GIL-gal', Jericho:'JAIR-uh-koh', Capernaum:'kuh-PER-nay-um',
+  Bethlehem:'BETH-leh-hem', Nazareth:'NAZ-uh-reth',
+  Gethsemane:'geth-SEM-uh-nee', Golgotha:'GOL-guh-thuh',
+  Arimathea:'air-uh-muh-THEE-uh', Nicodemus:'nik-uh-DEE-mus',
+  Zacchaeus:'zak-KEE-us', Bartimaeus:'bar-tuh-MAY-us',
+  Onesimus:'oh-NES-uh-mus', Philemon:'fy-LEE-mun',
+  Thessalonica:'thes-uh-luh-NY-kuh', Corinth:'KOR-inth',
+  Ephesus:'EF-uh-sus', Philippi:'FIL-uh-py', Colossae:'kuh-LOS-ee',
+  Laodicea:'lay-od-uh-SEE-uh', Sardis:'SAR-dis',
+  Philadelphia:'fil-uh-DEL-fee-uh', Smyrna:'SMER-nuh',
+  Pergamum:'PER-guh-mum', Thyatira:'thy-uh-TY-ruh',
+  Zerubbabel:'zuh-RUB-uh-bel', Nehemiah:'nee-uh-MY-uh',
+  Ezra:'EZ-ruh', Haggai:'HAG-ee-eye', Zechariah:'zek-uh-RY-uh',
+  Malachi:'MAL-uh-ky', Habakkuk:'huh-BAK-uk',
+  Zephaniah:'zef-uh-NY-uh', Obadiah:'oh-buh-DY-uh',
+  Jonah:'JOH-nuh', Micah:'MY-kuh', Nahum:'NAY-hum',
+  Jehoshaphat:'juh-HOSH-uh-fat', Hezekiah:'hez-uh-KY-uh',
+  Josiah:'joh-SY-uh', Manasseh:'muh-NAS-uh',
+  Jehoiakim:'juh-HOY-uh-kim', Zedekiah:'zed-uh-KY-uh',
+  Belshazzar:'bel-SHAZ-er', Cyrus:'SY-rus', Darius:'duh-RY-us',
+  Artaxerxes:'ar-tuh-ZERK-seez', Ahasuerus:'uh-haz-yoo-EER-us',
+  Mordecai:'MOR-duh-ky', Vashti:'VASH-ty',
+  Shadrach:'SHAD-rak', Meshach:'MEE-shak', Abednego:'uh-BED-nuh-goh',
+  Sennacherib:'suh-NAK-uh-rib', Tiglath:'TIG-lath',
+  Pileser:'py-LEE-zer', Shalmaneser:'shal-muh-NEE-zer',
+  Samaria:'suh-MAIR-ee-uh', Galilee:'GAL-uh-lee',
+  Judea:'joo-DEE-uh', Perea:'puh-REE-uh', Decapolis:'duh-KAP-uh-lis',
+  Caesarea:'ses-uh-REE-uh', Antioch:'AN-tee-ok',
+  Damascus:'duh-MAS-kus', Tyre:'TY-er', Sidon:'SY-dun',
+  Ashkelon:'ASH-kuh-lon', Ashdod:'ASH-dod', Gath:'GATH',
+  Ekron:'EK-ron', Moab:'MOH-ab', Ammon:'AM-un', Edom:'EE-dum',
+  Midian:'MID-ee-un', Amalek:'AM-uh-lek', Philistines:'FIL-uh-steenz',
+  Canaan:'KAY-nun', Hittites:'HIT-eyets', Amorites:'AM-uh-rytes',
+  Jebusites:'JEB-yuh-sytes', Perizzites:'PAIR-uh-zytes',
+  Hivites:'HY-vytes', Girgashites:'GER-guh-sytes',
+  Issachar:'IS-uh-kar', Zebulun:'ZEB-yuh-lun', Naphtali:'NAF-tuh-ly',
+  Asher:'ASH-er', Gad:'GAD', Reuben:'ROO-ben', Simeon:'SIM-ee-un',
+  Levi:'LEE-vy', Judah:'JOO-duh', Benjamin:'BEN-juh-min',
+  Ephraim:'EE-fray-im', Manasseh:'muh-NAS-uh',
+  Jairus:'JY-rus', Jair:'JY-er', Jephthah:'JEF-thuh',
+  Samson:'SAM-sun', Delilah:'duh-LY-luh', Gideon:'GID-ee-un',
+  Abimelech:'uh-BIM-uh-lek', Eli:'EE-ly', Samuel:'SAM-yoo-el',
+  Saul:'SAWL', Absalom:'AB-suh-lum', Joab:'JOH-ab',
+  Bathsheba:'bath-SHEE-buh', Solomon:'SOL-uh-mun',
+  Rehoboam:'ree-uh-BOH-um', Jeroboam:'jair-uh-BOH-um',
+  Ahab:'AY-hab', Jezebel:'JEZ-uh-bel', Elijah:'uh-LY-juh',
+  Elisha:'uh-LY-shuh', Naaman:'NAY-uh-mun', Gehazi:'guh-HAY-zy',
+  Uzziah:'uh-ZY-uh', Jotham:'JOH-thum', Ahaz:'AY-haz',
+  Isaiah:'eye-ZAY-uh', Jeremiah:'jair-uh-MY-uh',
+  Ezekiel:'uh-ZEE-kee-el', Daniel:'DAN-yul', Hosea:'hoh-ZAY-uh',
+  Joel:'JOH-el', Amos:'AY-mus', Ruth:'ROOTH', Naomi:'nay-OH-mee',
+  Boaz:'BOH-az', Esther:'ES-ter', Job:'JOHB',
+  Zacharias:'zak-uh-RY-us', Elizabeth:'uh-LIZ-uh-beth',
+  Gabriel:'GAY-bree-el', Michael:'MY-kul',
+  Barnabas:'BAR-nuh-bus', Silas:'SY-lus', Timothy:'TIM-uh-thee',
+  Titus:'TY-tus', Apollos:'uh-POL-us', Priscilla:'pris-IL-uh',
+  Aquila:'AK-wuh-luh', Lydia:'LID-ee-uh', Cornelius:'kor-NEE-lee-us',
+  Festus:'FES-tus', Felix:'FEE-liks', Agrippa:'uh-GRIP-uh',
+  Ephraim:'EE-fray-im', Bethsaida:'beth-SAY-uh-duh',
+  Chorazin:'kor-AY-zin', Magdala:'MAG-duh-luh',
+  Bethany:'BETH-uh-nee', Emmaus:'uh-MAY-us',
+  Patmos:'PAT-mos', Crete:'KREET', Malta:'MAWL-tuh',
+  Cyprus:'SY-prus', Pamphylia:'pam-FIL-ee-uh',
+  Pisidia:'pih-SID-ee-uh', Lycaonia:'lik-ay-OH-nee-uh',
+  Galatia:'guh-LAY-shuh', Bithynia:'bih-THIN-ee-uh',
+  Cappadocia:'kap-uh-DOH-shuh', Pontus:'PON-tus',
+  Phrygia:'FRIJ-ee-uh', Mysia:'MISH-ee-uh', Troas:'TROH-as',
+  Neapolis:'nee-AP-uh-lis', Berea:'buh-REE-uh',
+  Athens:'ATH-enz', Rome:'ROHM', Babylon:'BAB-uh-lun',
+  Nineveh:'NIN-uh-vuh', Tarshish:'TAR-shish',
+  Joppa:'JOP-uh', Carmel:'KAR-mel', Lebanon:'LEB-uh-nun',
+  Jordan:'JOR-dun', Euphrates:'yoo-FRAY-teez',
+  Tigris:'TY-gris', Nile:'NYLE', Sinai:'SY-ny',
+  Horeb:'HOR-eb', Pisgah:'PIZ-guh', Nebo:'NEE-boh',
+  Aijalon:'AY-juh-lon', Mizpah:'MIZ-puh', Ramah:'RAY-muh',
+  Shiloh:'SHY-loh', Nob:'NOB', Keilah:'kee-EYE-luh',
+  Ziklag:'ZIK-lag', En:'EN', Gedi:'GED-ee',
+  Rehoboth:'ruh-HOH-buth', Gerar:'GEE-rar', Moriah:'muh-RY-uh',
+  Paddan:'PAD-un', Aram:'AIR-um', Haran:'HAIR-un',
+  Ur:'ER', Chaldeans:'kal-DEE-unz', Sumer:'SOO-mer'
+};
+function spokenText(text){
+  return String(text).replace(/[A-Za-z]+/g, w =>
+    TRAIL_PRONOUNCE[w] || TRAIL_PRONOUNCE[w[0].toUpperCase()+w.slice(1)] || w);
+}
 let activeListenBtn = null;
 let activeListenToken = 0;
 let activeRecognition = null;
@@ -100,7 +192,7 @@ function wireListen(backdrop, text) {
     const token = ++activeListenToken;
     const spoken = typeof text === 'function' ? text() : text;
     if (!spoken) return;
-    const utter = new window.SpeechSynthesisUtterance(spoken);
+    const utter = new window.SpeechSynthesisUtterance(spokenText(spoken)); /* spoken respelling only; printed BSB unchanged */
     utter.lang = 'en-US';
     utter.rate = 0.95;
     const done = () => {
@@ -2238,6 +2330,7 @@ function guidePopup() {
     ]],
     ['Speak & Listen', [
       'Listen pills read aloud with your browser or device voice.',
+      'Hard biblical names are said plainly by Listen — a spoken help only; the printed BSB words never change.',
       'They read the story, verse, deep-dive choices, talk-together questions, and reflection prompt.',
       'Speak pills dictate into journal, reflection, and together-why notes.',
       'Speak works where the browser supports speech recognition.',
@@ -2265,6 +2358,7 @@ function guidePopup() {
       'Import backup restores that file on this or a new device — replace this trail, or merge two devices\' words and progress together.',
       'Test backup file checks a saved backup opens cleanly — encrypted ones ask the password — and changes nothing here. Test it the day you save it, not the day you need it.',
       'A backup password is not a site login — decline any browser offer to save it for github.io.',
+      'Pasting a backup password from a notes app? Extra spaces at the ends, curly quotes, and invisible characters are cleaned the same way at export and import, so they cannot lock you out.',
       'If this device ever fills up, saving says so plainly and points to Export; the Trail never deletes journal words to make room.',
       'Anyone with a plain backup file can read it — keep it somewhere private.',
       'Browsers, especially Safari on iPhone, can clear saved data after long non-use — export now and then, and after a book is finished.',
@@ -2790,6 +2884,18 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
   if (!exp || !imp || !file) return;
   const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
   const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  /* trail-v42: a passphrase copied from a notes app can carry
+     invisible baggage — trailing spaces, non-breaking spaces,
+     smart quotes, zero-width characters. Clean those the same
+     way at export and import, so the same password opens.
+     Inner spaces and real characters stay exactly as typed. */
+  function cleanPassphrase(pw) {
+    return String(pw == null ? '' : pw)
+      .replace(/[\u200B-\u200D\uFEFF]/g, '')
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/^[\s\u00A0]+|[\s\u00A0]+$/g, '');
+  }
   async function deriveKey(password, salt) {
     const base = await crypto.subtle.importKey('raw',
       new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -2880,6 +2986,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
           'There is no reset road. Keep the password apart from the file.',
           'Write the password on paper kept apart from the file — a forgotten password loses this backup for good.',
           'A second Progress only export keeps your place shareable even if this password is lost.',
+          'Copied the password from a notes app? Extra spaces at the ends and curly quotes are cleaned the same way here and at import, so invisible characters do not lock you out.',
           'This is a backup password, not a site login — if the browser offers to save a password for github.io, decline; a saved site password filled in here would lock you out.'
         ]) +
         '<label>Backup password <input type="password" name="trail-backup-passphrase" data-enc-pass autocomplete="off" data-1p-ignore data-lpignore="true"></label>' +
@@ -2890,8 +2997,8 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       if (!q) return;
       wireShowPass(q.backdrop);
       q.backdrop.querySelector('[data-enc-go]').addEventListener('click', async () => {
-        const pw = q.backdrop.querySelector('[data-enc-pass]').value;
-        const pw2 = q.backdrop.querySelector('[data-enc-pass2]').value;
+        const pw = cleanPassphrase(q.backdrop.querySelector('[data-enc-pass]').value);
+        const pw2 = cleanPassphrase(q.backdrop.querySelector('[data-enc-pass2]').value);
         const st = q.backdrop.querySelector('[data-enc-status]');
         if (!pw || pw !== pw2) { st.textContent = 'Passwords do not match — nothing saved yet.'; return; }
         try {
@@ -3025,7 +3132,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     }
     if (data && data.kind === 'trail-backup-encrypted') {
       const q = openPopup('Encrypted backup',
-        pointsHTML(['This backup is locked. Enter its password to open it — nothing changes until you confirm the restore.', 'This is a backup password, not a site login — if the browser fills a saved site password here, clear it and type the backup password.']) +
+        pointsHTML(['This backup is locked. Enter its password to open it — nothing changes until you confirm the restore.', 'This is a backup password, not a site login — if the browser fills a saved site password here, clear it and type the backup password.', 'Pasted from a notes app? Extra spaces at the ends and curly quotes are cleaned for you — invisible characters will not cause a wrong-password error. Use Show password to check what stands here.']) +
         '<label>Backup password <input type="password" name="trail-backup-passphrase" data-dec-pass autocomplete="off" data-1p-ignore data-lpignore="true"></label>' +
         '<div class="pill-row"><button class="pill" type="button" data-show-pass aria-pressed="false">Show password</button></div>' +
         '<p class="hint" data-dec-status role="status"></p>' +
@@ -3035,8 +3142,18 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       q.backdrop.querySelector('[data-dec-go]').addEventListener('click', async () => {
         const st = q.backdrop.querySelector('[data-dec-status]');
         try {
-          const key = await deriveKey(q.backdrop.querySelector('[data-dec-pass]').value, unb64(data.salt));
-          const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(data.iv)}, key, unb64(data.data));
+          const rawPw = q.backdrop.querySelector('[data-dec-pass]').value;
+          let plain;
+          try {
+            const key = await deriveKey(cleanPassphrase(rawPw), unb64(data.salt));
+            plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(data.iv)}, key, unb64(data.data));
+          } catch (e1) {
+            /* Older backups may carry the uncleaned password
+               exactly as typed — try it as-is before refusing. */
+            if (cleanPassphrase(rawPw) === rawPw) throw e1;
+            const key2 = await deriveKey(rawPw, unb64(data.salt));
+            plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(data.iv)}, key2, unb64(data.data));
+          }
           const inner = JSON.parse(new TextDecoder().decode(plain));
           q.close(); confirmRestore(inner);
         } catch (e) { st.textContent = 'That password did not open this backup — check it and try again; trying never harms the file, and nothing was changed. If the right password still fails, the file itself is damaged.'; }
@@ -3672,4 +3789,39 @@ document.addEventListener('input', e => {
       };
     }
   }
+})();
+
+/* trail-v42 reading guards (Gemini cons Dec 27, 2026):
+   orientation re-anchor, zoom reflow naming. Pronunciation
+   help stands with Listen above; passphrase cleanup stands
+   with the backup roads. */
+(function readingGuards(){
+  /* Orientation flip mid-scroll: rotating the phone must not
+     lose the milestone or Era-map spot being read. Remember
+     the card nearest the top before the flip, bring it back
+     after layout settles. */
+  let anchorEl = null, anchorTimer = null, lastW = innerWidth;
+  function pickAnchor(){
+    const els = document.querySelectorAll('#app .card, .popup .era, .popup .keepsake-entry, #app h2');
+    let best = null, bestTop = -1e9;
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top <= 120 && r.top > bestTop) { bestTop = r.top; best = el; }
+    });
+    return best;
+  }
+  function reanchor(){
+    if (!anchorEl || !anchorEl.isConnected) return;
+    const el = anchorEl; anchorEl = null;
+    try { el.scrollIntoView({block:'start', behavior:'auto'}); } catch(e) {}
+  }
+  function onFlip(){
+    if (!anchorEl) anchorEl = pickAnchor();
+    clearTimeout(anchorTimer);
+    anchorTimer = setTimeout(reanchor, 350);
+  }
+  addEventListener('orientationchange', onFlip);
+  addEventListener('resize', () => {
+    if (Math.abs(innerWidth - lastW) > 80) { lastW = innerWidth; onFlip(); }
+  }, {passive:true});
 })();

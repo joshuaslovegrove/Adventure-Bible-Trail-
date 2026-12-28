@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v41-print-access') &&
+  sw.includes('trail-v42-reading-guards') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -632,7 +632,7 @@ ok('tab guards trail-v38',
   css.includes('text-size-adjust:100%'));
 ok('recovery guards trail-v39',
   readme.includes('trail-v39-recovery-guards') &&
-  sw.includes('trail-v41-print-access') &&
+  sw.includes('trail-v42-reading-guards') &&
   app.includes('trailCorruptRaw') &&
   index.includes('id="corruptBanner"') &&
   app.includes('never') && app.includes('silently reset') &&
@@ -644,7 +644,7 @@ ok('recovery guards trail-v39',
   app.includes('Undo last edit'));
 ok('keepsake guards trail-v40',
   readme.includes('trail-v40-keepsake-guards') &&
-  sw.includes('trail-v41-print-access') && sw.includes('ignoreSearch:true') &&
+  sw.includes('trail-v42-reading-guards') && sw.includes('ignoreSearch:true') &&
   index.includes('id="storageBanner"') && index.includes('blocking site storage') &&
   app.includes('trailMicBlocked') && app.includes('mic blocked') &&
   css.includes('color-scheme:dark') && index.includes('name="color-scheme"') &&
@@ -652,7 +652,7 @@ ok('keepsake guards trail-v40',
   app.includes('Back to current milestone'));
 ok('print access trail-v41',
   readme.includes('trail-v41-print-access') &&
-  sw.includes('trail-v41-print-access') && sw.includes('incomplete cache') &&
+  sw.includes('trail-v42-reading-guards') && sw.includes('incomplete cache') &&
   sw.includes('caches.delete(C)') &&
   app.includes('data-keepsake-print') && app.includes('printing-keepsake') &&
   app.includes('keepsake-entry') &&
@@ -664,5 +664,14 @@ ok('print access trail-v41',
   css.includes('prefers-reduced-motion:reduce') &&
   css.includes('forced-colors:active') &&
   index.includes('Names stay as you write them'));
+ok('reading guards trail-v42',
+  readme.includes('trail-v42-reading-guards') &&
+  sw.includes('trail-v42-reading-guards') &&
+  app.includes('TRAIL_PRONOUNCE') && app.includes('spokenText(spoken)') &&
+  app.includes('printed BSB words never change') &&
+  app.includes('orientationchange') && app.includes('reanchor') &&
+  app.includes('cleanPassphrase') &&
+  app.includes('invisible characters do not lock you out') &&
+  css.includes('overflow-x:hidden') && css.includes('@media(max-width:320px)'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

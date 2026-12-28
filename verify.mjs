@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v34-gemini-cons') &&
+  sw.includes('trail-v35-edge-cases') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -580,5 +580,15 @@ ok('gemini cons trail-v34',
   index.includes('id="startFreshBtn"') && app.includes('Start fresh on this device?') &&
   app.includes('youngest first, so nobody only listens') &&
   app.includes('can fail offline at camp'));
+ok('edge cases trail-v35',
+  readme.includes('trail-v35-edge-cases') &&
+  app.includes('Clock-skew guard') && app.includes('Round-trip dedupe') &&
+  app.includes('separate saves') && index.includes('separate saves') &&
+  app.includes('Files app, then Downloads') &&
+  index.includes('id="trailStorageSize"') && app.includes('484 milestones') &&
+  index.includes('does not need to stay open') &&
+  index.includes('Backup, Import, and Start fresh live in') &&
+  index.includes('id="updateBanner"') && app.includes('controllerchange') &&
+  app.includes('reg.update()'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

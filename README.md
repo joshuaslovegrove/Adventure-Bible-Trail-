@@ -291,6 +291,16 @@
 
 ## Changelog
 
+- `trail-v35-edge-cases` (Dec 27, 2026) — Gemini subtle friction on v34:
+  - Merge order follows the road (milestone), never the device clock; dates stay as written, so a wrong clock cannot scramble the journal.
+  - Round-trip merges dedupe written segments and entries, so back-and-forth sync never multiplies words.
+  - iPhone Safari vs Home Screen separate saves named; Export/Import is the moving road.
+  - Export status names the file and where it lands (Downloads; iPhone Files app).
+  - Saved-size line in the data pill names journal growth against the browser limit.
+  - Open Radar once names the new tab and the way back; footer hint names where Backup/Import/Start fresh live.
+  - Update banner offers Refresh when a new version takes over; checks on load, online, and return.
+  - Verse text and saved keys untouched; older saves and backups still restore.
+
 - `trail-v34-gemini-cons` (Dec 27, 2026) — Gemini cons on v32, with v33 footer pills already answering footer crowding:
   - Merge keeps same-milestone words from both devices labeled "also written on the other device"; family journal and Chronicle sort by date.
   - Merge both is the primary import road; Replace asks a second plain confirm naming the wipe.

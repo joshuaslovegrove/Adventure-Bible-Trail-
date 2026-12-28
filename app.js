@@ -132,7 +132,7 @@ function wireDictation(backdrop, textarea) {
   const status = backdrop.querySelector('[data-voice-status]');
   if (!btn || !textarea || !SPEAK_OK) return;
   btn.dataset.speakLabel = btn.innerHTML;
-  const setStatus = msg => { if (status) status.textContent = msg; };
+  const setStatus = msg => { if (status) status.textContent = msg + ' File: ' + name + ' — find it in Downloads (iPhone: Files app, then Downloads).'; };
   btn.addEventListener('click', () => {
     if (activeSpeakBtn === btn) { stopDictation(); setStatus('Stopped. Your words so far are in the note.'); return; }
     stopListening();
@@ -2070,6 +2070,8 @@ function guidePopup() {
       'Browsers, especially Safari on iPhone, can clear saved data after long non-use — export now and then, and after a book is finished.',
       'Clearing browser data or losing the device without a backup loses the trail here.',
       'Opened inside Facebook, Messenger, or another app? That storage can vanish when the app closes — open the Trail in your real browser so your place sticks.',
+      'Merging two devices keeps each device\'s own order and dates as written — a wrong clock on a kids\' tablet cannot scramble the road order.',
+      'Backup files land in Downloads — on iPhone, open the Files app, then Downloads, to find or import one.',
       'Handing this device on? The footer Your data & voice pill holds Start fresh — it clears every trail here, only after a plain confirm. Export a backup first.',
       'One exception to nothing leaving the phone: optional Speak dictation.',
       'The browser speech service may send your voice to the browser maker.',
@@ -2105,7 +2107,10 @@ function guidePopup() {
       'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.',
       'Tip: open Radar once while online, then both apps walk offline together.',
       'The footer Offline pill carries an Open Radar once pill for exactly that warm-up.',
-      'If you tap a Verse seed offline before Radar is saved here, the verse still stands in the Trail Verse seed — nothing is lost, open Radar later.'
+      'If you tap a Verse seed offline before Radar is saved here, the verse still stands in the Trail Verse seed — nothing is lost, open Radar later.',
+      'Open Radar once opens a new tab — this Trail stays right here; close the Radar tab or switch back when done. Radar does not need to stay open.',
+      'iPhone note: Safari and a Home Screen copy keep separate saves. Pick one home for the Trail, or Export from one and Import into the other to move.',
+      'Updates: when a new Trail version arrives, a Trail updated banner offers Refresh — your saved place and journal stay.'
     ]],
     ['Make a request', [
       'Idea, problem, or question — two roads, pick either.',
@@ -2607,13 +2612,22 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
   });
   function mergeObj(cur, inc) {
     const out = Object.assign({}, inc, cur);
+    /* Round-trip dedupe (Gemini cons Dec 27, 2026): split each
+       side into its written segments and keep every distinct
+       segment once, so merging back and forth never multiplies
+       an "also written" block. */
+    const segments = t => String(t || '')
+      .split(/\n\n— also written on the other device:\n/)
+      .map(x => x.trim()).filter(Boolean);
     for (const k of Object.keys(inc || {})) {
       if (typeof cur[k] === 'string' && typeof inc[k] === 'string' &&
-          cur[k].trim() && inc[k].trim() && cur[k] !== inc[k] &&
-          !cur[k].includes(inc[k].trim())) {
-        /* Same milestone, different words on two devices: keep
-           both, labeled, so order and origin stay plain. */
-        out[k] = cur[k] + '\n\n— also written on the other device:\n' + inc[k];
+          cur[k].trim() && inc[k].trim() && cur[k] !== inc[k]) {
+        const mine = segments(cur[k]);
+        const extra = segments(inc[k]).filter(x => !mine.includes(x));
+        if (extra.length) {
+          out[k] = mine[0] + mine.slice(1).concat(extra)
+            .map(x => '\n\n— also written on the other device:\n' + x).join('');
+        }
       }
     }
     return out;
@@ -2629,13 +2643,20 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
                      'roadEncounters', 'remember', 'exchanges', 'gatheredGame', 'reflectionGrace']) {
       out[k] = mergeObj(cur[k] || {}, inc[k] || {});
     }
-    const seenJ = new Set(out.familyJournal.map(e => JSON.stringify(e)));
-    for (const e of inc.familyJournal) if (!seenJ.has(JSON.stringify(e))) out.familyJournal.push(e);
-    const seenC = new Set(out.chronicle.map(e => e.date + '|' + e.text));
-    for (const e of inc.chronicle) if (!seenC.has(e.date + '|' + e.text)) out.chronicle.push(e);
-    const byDate = (a, b) => String(a.date || '').localeCompare(String(b.date || ''));
-    out.familyJournal.sort(byDate);
-    out.chronicle.sort(byDate);
+    /* Clock-skew guard: order follows the road (milestone),
+       never the device clock — dates stay as written, so a
+       wrong clock cannot scramble the journal. Dedupe ignores
+       date, so round-trip merges never multiply entries. */
+    const jKey = e => (e && e.milestone) + '|' + String((e && e.text) || '').trim();
+    const seenJ = new Set(out.familyJournal.map(jKey));
+    for (const e of inc.familyJournal) if (!seenJ.has(jKey(e))) { seenJ.add(jKey(e)); out.familyJournal.push(e); }
+    out.familyJournal.sort((a, b) =>
+      ((a && a.milestone) || 0) - ((b && b.milestone) || 0));
+    const seenC = new Set(out.chronicle.map(e => e.kind + '|' + e.text));
+    for (const e of inc.chronicle) {
+      const k = e.kind + '|' + e.text;
+      if (!seenC.has(k)) { seenC.add(k); out.chronicle.push(e); }
+    }
     out.familyNames = [...new Set([...cur.familyNames, ...inc.familyNames])];
     return cleanState(out);
   }
@@ -2753,6 +2774,12 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     });
   });
   try {
+    const sizeEl = document.getElementById('trailStorageSize');
+    if (sizeEl) {
+      const kb = Math.max(1, Math.round(JSON.stringify(ROOT).length / 1024));
+      sizeEl.textContent = 'Saved on this device: about ' + kb + ' KB. ' +
+        'Journal words are what grow over 484 milestones — browsers allow only a few MB here, so Export backup now and then keeps a copy outside that limit.';
+    }
     const last = localStorage.getItem('trailLastBackup');
     if (last && status && !status.textContent) {
       status.textContent = 'Last backup exported on this device: ' + last + '.';
@@ -2863,7 +2890,33 @@ try {
   if ('requestIdleCallback' in window) requestIdleCallback(go, {timeout: 3000});
   else addEventListener('load', () => setTimeout(go, 800), {once: true});
 })();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  /* Update lag guard (Gemini cons Dec 27, 2026): check for a
+     new version on load and when returning online, and offer
+     Refresh in a banner instead of silently waiting for a
+     second reload. Saved place and journal are untouched. */
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const check = () => { try { reg.update(); } catch (e) {} };
+    check();
+    addEventListener('online', check);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') check();
+    });
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    const bar = document.getElementById('updateBanner');
+    if (bar) bar.hidden = false;
+  });
+  const refreshBtn = document.getElementById('updateRefreshBtn');
+  if (refreshBtn) refreshBtn.addEventListener('click', () => location.reload());
+  const laterBtn = document.getElementById('updateLaterBtn');
+  if (laterBtn) laterBtn.addEventListener('click', () => {
+    const bar = document.getElementById('updateBanner');
+    if (bar) bar.hidden = true;
+  });
+}
 /* Ask the browser to keep Trail data (eviction guard,
    Gemini cons Dec 27, 2026): best-effort only, browsers
    may still clear it — backup export stays the sure road. */

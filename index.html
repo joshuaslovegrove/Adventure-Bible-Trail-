@@ -13,6 +13,7 @@
 <script>/* Smooth switch: saved theme paints first frame, no flash. */
 try{var r=JSON.parse(localStorage.getItem('trail')||'{}');
 if(r.theme==='light')document.body.className='light';}catch(e){}</script>
+<div class="inapp-banner" id="updateBanner" hidden role="status">Trail updated — a new version is ready. Your saved place and journal stay. <button class="pill" id="updateRefreshBtn" type="button">Refresh</button> <button class="pill" id="updateLaterBtn" type="button">Later</button></div>
 <div class="inapp-banner" id="inAppBanner" hidden role="status">Opened inside another app — your trail place may not stick here. Tap ⋯ and choose <strong>Open in browser</strong> so progress and journal stay saved. <button class="pill" id="inAppBannerClose" type="button">Got it</button></div>
 <header>
   <h1>🧭 Adventure Bible Trail</h1>
@@ -38,10 +39,11 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
        points and actions in a popup. One choice at a time. -->
   <div class="footer-pills" role="group" aria-label="Trail information">
     <button class="pill footer-pill" type="button" data-footer-pill="scripture" aria-haspopup="dialog" aria-expanded="false">Scripture &amp; Radar</button>
-    <button class="pill footer-pill" type="button" data-footer-pill="data" aria-haspopup="dialog" aria-expanded="false">Your data &amp; voice</button>
+    <button class="pill footer-pill" type="button" data-footer-pill="data" aria-haspopup="dialog" aria-expanded="false" aria-label="Your data and voice — backup, import, start fresh">Your data &amp; voice</button>
     <button class="pill footer-pill" type="button" data-footer-pill="request" aria-haspopup="dialog" aria-expanded="false">Make a request</button>
     <button class="pill footer-pill" type="button" data-footer-pill="offline" aria-haspopup="dialog" aria-expanded="false">Offline</button>
   </div>
+  <p class="hint">Backup, Import, and Start fresh live in Your data &amp; voice.</p>
   <div id="footerBodies">
     <div class="footer-body" data-footer-body="scripture">
       <ul class="points">
@@ -60,6 +62,7 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <li>Anyone who opens the Trail on this device can read the journal here — there is no lock.</li>
         <li>Export backup offers full, password-encrypted, or progress-only (no journal words). Import can merge two devices or replace.</li>
         <li>Browsers can clear saved data after long non-use, especially Safari — export now and then.</li>
+        <li>Backup files land in Downloads — on iPhone, Files app, then Downloads.</li>
       </ul>
       <div class="pill-row">
         <button class="pill" id="backupExportBtn" type="button">Export backup</button>
@@ -68,6 +71,7 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <button class="pill" id="startFreshBtn" type="button">Start fresh</button>
       </div>
       <input type="file" id="backupFile" accept="application/json,.json" hidden>
+      <p class="hint" id="trailStorageSize"></p>
       <p class="hint" id="backupStatus" role="status"></p>
     </div>
     <div class="footer-body" data-footer-body="request">
@@ -88,6 +92,8 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
       <ul class="points">
         <li>Works offline after your first visit.</li>
         <li>The Radar jump needs a connection unless Radar is already saved here — open it once while online.</li>
+        <li>Open Radar once opens a new tab — this Trail stays here; close that tab or switch back. Radar does not need to stay open.</li>
+        <li>iPhone: Safari and a Home Screen copy keep separate saves — pick one home, or Export from one and Import into the other.</li>
       </ul>
       <div class="pill-row">
         <a class="pill" href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Open Radar once — save it for offline</a>

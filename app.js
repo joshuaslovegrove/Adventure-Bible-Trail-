@@ -2332,7 +2332,9 @@ function guidePopup() {
       'Grace with setbacks. But the journey always continues.',
       'Walk in order here. Read anywhere, anytime — the Era map door stands on every milestone; Scripture is never locked.',
       'The card names your place two ways: milestone in this era, and Trail stop of 484 — the next faithful step is this one stop, not the mountain.',
-      'Evening Camp has a Later road: your words save as you write, and the reflection waits without guilt.'
+      'Evening Camp has a Later road: your words save as you write, and the reflection waits without guilt.',
+      'Later is never a debt: no count of unfinished reflections stands anywhere, and returning to one is an offer, never a bill.',
+      'Reading ahead on the Era map never advances your trail progress — viewing and walking stay separate.'
     ]],
     ['Solo or family', [
       'Family mode is shared and needs no name.',
@@ -2527,7 +2529,9 @@ function guidePopup() {
       'Backup file names carry date, time, and whose trail, so two kids\' exports in one Downloads folder stay tellable apart.',
       'If saved data here is ever damaged (a crash mid-save), the Trail keeps the raw pieces, says so at the top, and points to Import backup — it never silently resets. A raw copy can be downloaded from that banner.',
       'Deleted a long reflection by accident? An Undo last edit pill appears under the note — one tap brings the words back.',
-      'A backup renamed by WhatsApp or email still opens here — pick the file anyway; the Trail reads what is inside, not the name.'
+      'A backup renamed by WhatsApp or email still opens here — pick the file anyway; the Trail reads what is inside, not the name.',
+      'Merge shows its work: after merging, a plain report names notes kept both, names merged or added, and further progress kept — nothing is quietly chosen away.',
+      'Test backup limit: a passed test proves the file opens here today, not that the password will be remembered or the file found years later.'
     ]],
     ['Whole-Bible map', [
       'All 66 books are loaded and playable.',
@@ -2537,6 +2541,15 @@ function guidePopup() {
       'Each book shows how many of its stops you have walked.',
       'Assistant manager Leroy playtests each era: what broke, confused, bored, and worked, plus one change.',
       'His calls shape what gets tuned.'
+    ]],
+    ['Exact text & provenance', [
+      'Quoted whole means one whole verse, word for word from the Berean Standard Bible — never part of a verse, never trimmed.',
+      'No ellipses or brackets are added to Scripture, and verse words are never altered for layout.',
+      'Every one of the 484 milestone verses is machine-checked byte for byte against the pinned BSB bundle (verify.mjs); the verse list checksum is a56340a7…4043.',
+      'Trail narration, prompts, and choices are our words, labeled as ours wherever they stand.',
+      'Milestones chosen by Joshua Lovegrove, revised Dec 27, 2026: every book walked, anchor verses that carry the story, difficult texts included and never sanded down — era boundaries and seed choices are interpretation, named as such.',
+      'No third parties: no analytics, no remote fonts, no embedded media — system fonts, one original icon, everything else written here or public domain.',
+      'Where checking stops, named plainly: the check proves the shipped verses match the pinned BSB bundle; it cannot prove a future edit — the checksum changes if a word does.'
     ]],
     ['Radar for Truth', [
       'The Trail and Radar for Truth read the same exact BSB text.',
@@ -2725,7 +2738,9 @@ function render() {
       sceneHTML(TRAIL[total - 1].era) +
       pointsHTML([
         'Grace with setbacks — the journey always continues.',
-        'Genesis to Revelation — 66 books, 484 milestones walked.'
+        'Genesis to Revelation — 66 books, 484 milestones walked.',
+        'Arrival, not termination: Walk the Trail again starts at Creation and keeps your journal, reflections, and Chronicle — the first journey is never erased.',
+        'Your Keepsake in Your data & voice gathers the whole journey\'s reflections to read, download, or print.'
       ]) +
       dots() +
       '<div class="seed-grid">' +
@@ -3178,6 +3193,34 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       .filter(x => x && typeof x.name === 'string' && x.name.trim())
       .map((x, j) => ({id: String(x.id || ('p' + (j + 1))), name: x.name.trim().slice(0, 24), state: cleanState(x.state)}));
     if (merge) {
+      /* Meta proof Dec 27, 2026: every merge resolution is
+         visible in plain words — kept both, added, further
+         progress — never a quiet choice. */
+      const diffNotes = (a, b) => {
+        let n = 0;
+        for (const k of ['journal', 'reflections']) {
+          const A = (a && a[k]) || {}, B = (b && b[k]) || {};
+          for (const key of Object.keys(B))
+            if (typeof A[key] === 'string' && typeof B[key] === 'string' &&
+                A[key].trim() && B[key].trim() && A[key] !== B[key] &&
+                !A[key].includes(B[key].trim())) n++;
+        }
+        return n;
+      };
+      let keptBoth = diffNotes(ROOT.family, root.family);
+      const namesMerged = [], namesAdded = [];
+      for (const inc of incomingProfiles) {
+        const mine = ROOT.profiles.find(x => x.name.toLowerCase() === inc.name.toLowerCase());
+        if (mine) { keptBoth += diffNotes(mine.state, inc.state); namesMerged.push(inc.name); }
+        else namesAdded.push(inc.name);
+      }
+      window.__trailMergeReport = [
+        'Kept both: ' + keptBoth + ' note' + (keptBoth === 1 ? '' : 's') +
+          ' written differently on the two devices stand together, labeled also written on the other device.',
+        namesMerged.length ? 'Names merged into their same name here: ' + namesMerged.join(', ') + '.' : 'No solo name collided.',
+        namesAdded.length ? 'Names added from the backup: ' + namesAdded.join(', ') + '.' : 'No new solo names were added.',
+        'Progress kept the further walk from either side; journal words from both sides are kept — nothing was quietly chosen away.'
+      ];
       ROOT.family = mergeState(ROOT.family, root.family);
       for (const inc of incomingProfiles) {
         const mine = ROOT.profiles.find(x => x.name.toLowerCase() === inc.name.toLowerCase());
@@ -3219,7 +3262,8 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
             (data.scope === 'progress' ? ' · progress only, no journal words' : '') + '.',
           'Family journal notes inside: ' + words + '. Milestones walked: ' +
             ((fam.done || []).length) + '.',
-          'Nothing on this device was changed — this was only a test.'
+          'Nothing on this device was changed — this was only a test.',
+          'Test limit, plainly: this proves the file opens here today. It cannot prove the password will be remembered, the file found in two years, or another browser restores it the same — keep the password apart from the file and test again now and then.'
         ]) +
         '<div class="pill-row final-row"><button class="pill primary" data-test-ok>Good — keep walking</button></div>',
         {onOpen: (bd, close) => bd.querySelector('[data-test-ok]').addEventListener('click', close)});
@@ -3233,7 +3277,8 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
           (data.scope === 'progress' ? ' · progress only, no journal words' : '') + '.',
         'Merge combines this backup with this device — words and progress from both sides are kept.',
         'Replace swaps this device to the backup alone.',
-        'Export a backup first if this device holds words you want to keep.'
+        'Export a backup first if this device holds words you want to keep.',
+        'An older backup merged in cannot overwrite newer words here — differing notes keep both, labeled.'
       ]) +
       '<div class="pill-row final-row"><button class="pill" data-backup-keep>Keep this device as is</button>' +
       '<button class="pill primary" data-backup-merge>Merge both</button>' +
@@ -3243,6 +3288,12 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     p.backdrop.querySelector('[data-backup-merge]').addEventListener('click', () => {
       applyRoot(root, true); p.close();
       if (status) status.textContent = 'Merged \u2713 — words and progress from both devices are on this trail.';
+      if (window.__trailMergeReport) {
+        const report = window.__trailMergeReport; window.__trailMergeReport = null;
+        openPopup('Merge done — what was kept', pointsHTML(report) +
+          '<div class="pill-row final-row"><button class="pill primary" data-merge-ok>Good — keep walking</button></div>',
+          {onOpen: (bd, close) => bd.querySelector('[data-merge-ok]').addEventListener('click', close)});
+      }
     });
     p.backdrop.querySelector('[data-backup-restore]').addEventListener('click', () => {
       p.close();

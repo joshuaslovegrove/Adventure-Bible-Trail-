@@ -5,6 +5,7 @@
    strings. With the Radar Genesis bundle it also byte-checks
    every milestone verse against the exact BSB text. */
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -63,7 +64,7 @@ ok('all deep-dive choices', allChoices === 484 * 3 && allShape,
 
 /* Exact BSB byte-check when a bundle path is given: pass the Radar
    genesis.js path; sibling book files byte-check all 484 verses. */
-const bundlePath = process.argv[2];
+const bundlePath = process.argv[2] || (existsSync(join(here, '..', 'radar-for-truth-standalone', 'data', 'books', 'genesis.js')) ? join(here, '..', 'radar-for-truth-standalone', 'data', 'books', 'genesis.js') : null);
 if (bundlePath) {
   if (!existsSync(bundlePath)) { ok('BSB bundle found', false, bundlePath); }
   else {
@@ -541,7 +542,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v45-visible-grace') &&
+  sw.includes('trail-v46-proof') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -632,7 +633,7 @@ ok('tab guards trail-v38',
   css.includes('text-size-adjust:100%'));
 ok('recovery guards trail-v39',
   readme.includes('trail-v39-recovery-guards') &&
-  sw.includes('trail-v45-visible-grace') &&
+  sw.includes('trail-v46-proof') &&
   app.includes('trailCorruptRaw') &&
   index.includes('id="corruptBanner"') &&
   app.includes('never') && app.includes('silently reset') &&
@@ -644,7 +645,7 @@ ok('recovery guards trail-v39',
   app.includes('Undo last edit'));
 ok('keepsake guards trail-v40',
   readme.includes('trail-v40-keepsake-guards') &&
-  sw.includes('trail-v45-visible-grace') && sw.includes('ignoreSearch:true') &&
+  sw.includes('trail-v46-proof') && sw.includes('ignoreSearch:true') &&
   index.includes('id="storageBanner"') && index.includes('blocking site storage') &&
   app.includes('trailMicBlocked') && app.includes('mic blocked') &&
   css.includes('color-scheme:dark') && index.includes('name="color-scheme"') &&
@@ -652,7 +653,7 @@ ok('keepsake guards trail-v40',
   app.includes('Back to current milestone'));
 ok('print access trail-v41',
   readme.includes('trail-v41-print-access') &&
-  sw.includes('trail-v45-visible-grace') && sw.includes('incomplete cache') &&
+  sw.includes('trail-v46-proof') && sw.includes('incomplete cache') &&
   sw.includes('caches.delete(C)') &&
   app.includes('data-keepsake-print') && app.includes('printing-keepsake') &&
   app.includes('keepsake-entry') &&
@@ -666,7 +667,7 @@ ok('print access trail-v41',
   index.includes('Names stay as you write them'));
 ok('reading guards trail-v42',
   readme.includes('trail-v42-reading-guards') &&
-  sw.includes('trail-v45-visible-grace') &&
+  sw.includes('trail-v46-proof') &&
   app.includes('TRAIL_PRONOUNCE') && app.includes('spokenText(spoken)') &&
   app.includes('printed BSB words never change') &&
   app.includes('orientationchange') && app.includes('reanchor') &&
@@ -675,7 +676,7 @@ ok('reading guards trail-v42',
   css.includes('overflow-x:hidden') && css.includes('@media(max-width:320px)'));
 ok('voice guards trail-v43',
   readme.includes('trail-v43-voice-guards') &&
-  sw.includes('trail-v45-visible-grace') &&
+  sw.includes('trail-v46-proof') &&
   app.includes('data-listen-pace') && app.includes('trailListenPace') &&
   app.includes('Gentle') && app.includes('pickListenVoice') &&
   app.includes('localService') && app.includes('No offline voice is ready') &&
@@ -685,7 +686,7 @@ ok('voice guards trail-v43',
   app.includes("setAttribute('autocomplete','off')"));
 ok('audio guards trail-v44',
   readme.includes('trail-v44-audio-guards') &&
-  sw.includes('trail-v45-visible-grace') &&
+  sw.includes('trail-v46-proof') &&
   app.includes('reconcileListenUI') && app.includes('listenWatchdog') &&
   app.includes('utter.onpause') && app.includes('utter.onresume') &&
   app.includes('▶ Resume') &&
@@ -693,11 +694,25 @@ ok('audio guards trail-v44',
   app.includes('Listen stopped when you left this tab') &&
   app.includes('never sits stuck on Stop over silence'));
 ok('visible grace trail-v45',
-  readme.includes('trail-v45-visible-grace') && sw.includes('trail-v45-visible-grace') &&
+  readme.includes('trail-v45-visible-grace') && sw.includes('trail-v46-proof') &&
   app.includes('in this era') && app.includes('Read anywhere — Era map') &&
   app.includes('Walk in order here. Read anywhere, anytime') &&
   app.includes('data-safety-line') && app.includes('trailBackupTested') &&
   app.includes('Exact BSB Scripture — quoted whole') &&
   app.includes('Later — keep walking, reflection waits'));
+ok('verse list checksum pinned',
+  createHash('sha256').update(all.map(m => m.ref + '\n' + m.verse).join('\n')).digest('hex') ===
+  'a56340a7175c88e784d4bb00bc4fbef48578f84ca344db2cd366f592ddea4043' &&
+  all.every(m => !m.verse.includes('…')));
+ok('proof trail-v46',
+  readme.includes('trail-v46-proof') && sw.includes('trail-v46-proof') &&
+  readme.includes('a56340a7175c88e784d4bb00bc4fbef48578f84ca344db2cd366f592ddea4043') &&
+  app.includes('Merge done — what was kept') && app.includes('nothing was quietly chosen away') &&
+  app.includes('Test limit, plainly') && app.includes('Exact text & provenance') &&
+  app.includes('Milestones chosen by Joshua Lovegrove, revised Dec 27, 2026') &&
+  app.includes('No third parties: no analytics, no remote fonts') &&
+  app.includes('Later is never a debt') &&
+  app.includes('Reading ahead on the Era map never advances') && app.includes('Arrival, not termination') &&
+  !/src="https?:/.test(index) && !index.includes('fonts.g'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

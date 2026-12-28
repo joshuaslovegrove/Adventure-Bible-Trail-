@@ -483,3 +483,24 @@
 - Plain progress-safety line: saved on this device, last backup date, backup tested or not, ready offline after first visit. No score, no nagging.
 - Voices separated: exact BSB labeled quoted whole; Trail narration and reflection prompts labeled our words.
 - Evening Camp Later road preserves words and never blocks the walk.
+
+## Proof under stress trail-v46-proof (Meta Dec 27, 2026)
+
+- Exact-BSB verification net published: quoted whole = one whole verse, no
+  ellipses/brackets added; all 484 verses machine-checked byte for byte
+  against the pinned BSB bundle (`node verify.mjs <radar genesis.js>`,
+  auto-found beside this repo when present). Verse-list SHA-256:
+  `a56340a7175c88e784d4bb00bc4fbef48578f84ca344db2cd366f592ddea4043`
+  (ref + verse, road order). Limit named: proves shipped verses match the
+  pinned bundle; any word change changes the checksum.
+- Merge conflicts visible: after Merge both, a plain report names notes
+  kept both, names merged/added, further progress kept. Older backup
+  cannot overwrite newer words. Test-backup limit named.
+- Provenance: milestones chosen by Joshua Lovegrove, revised Dec 27, 2026;
+  era boundaries/seed choices are interpretation; difficult texts included,
+  never sanded down. No third parties: no analytics, remote fonts, or
+  embedded media; system fonts, one original icon, public domain only.
+- Return paths: Later is never a debt (no unfinished count), reading ahead
+  never advances progress, Radar returns to the exact milestone.
+- Revelation: Walk again keeps journal, reflections, and Chronicle;
+  Keepsake gathers the journey. Arrival, not termination.

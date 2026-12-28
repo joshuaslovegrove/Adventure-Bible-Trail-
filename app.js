@@ -626,7 +626,7 @@ function mergeRootInto(other) {
   ROOT.family = mergeState(ROOT.family, other.family || {});
   for (const inc of (Array.isArray(other.profiles) ? other.profiles : [])) {
     if (!inc || typeof inc.name !== 'string' || !inc.name.trim()) continue;
-    const mine = ROOT.profiles.find(x => x.name.toLowerCase() === inc.name.trim().toLowerCase());
+    const mine = ROOT.profiles.find(x => x.name.trim().toLowerCase().replace(/\s+/g, ' ') === inc.name.trim().toLowerCase().replace(/\s+/g, ' '));
     if (mine) mine.state = mergeState(mine.state, inc.state);
     else ROOT.profiles.push({id: String(inc.id || ('p' + Date.now())),
       name: inc.name.trim().slice(0, 24), state: cleanState(inc.state)});
@@ -1003,7 +1003,7 @@ function rememberPopup(m) {
         ]) +
         '<p class="voice-label">Exact BSB Scripture — quoted whole</p><blockquote class="verse notranslate" translate="no">' + esc(m.verse) + '<br>' +
         '<span class="ref">— ' + esc(m.ref) + ' (BSB)</span></blockquote>' +
-        '<p class="hint">Exact BSB verse, quoted whole — Scripture.</p>' +
+        '<p class="hint">Exact BSB verse, quoted whole — Scripture. One whole verse; read around it anytime.</p>' +
         radarPill(m.ref, viewI) +
         '<div class="pill-row final-row"><button class="pill primary" data-remember-done>Keep walking →</button></div>';
       const done = body.querySelector('[data-remember-done]');
@@ -1940,6 +1940,7 @@ function journalPopup(m) {
       '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
       '<p>' + esc(m.journal) + '</p>' +
       voiceRowHTML('prompt', true) +
+      '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock.</p>' +
       '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
       esc(S.journal[viewI] || '') + '</textarea>' +
       pointsHTML(['Saved on this device as you write.'], 'hint') +
@@ -1963,7 +1964,8 @@ function journalPopup(m) {
     '<p class="hint">Trail family journal prompt — our words, not Scripture.</p>' +
     '<p>Talk together: ' + esc(m.journal) + '</p>' +
     voiceRowHTML('prompt', true) +
-    '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
+    '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock.</p>' +
+      '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
     esc(S.journal[journalI] || '') + '</textarea>' +
     whoAttributionHTML('Shared by', S.journalWho[journalI] || []) +
     pointsHTML([
@@ -2052,6 +2054,7 @@ function reflectionPopup(m) {
         : 'What do you remember from these four stops? Which verse stayed with you, and why?')) + '</p>' +
     paceHTML() +
     voiceRowHTML('reflection', true) +
+    '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock.</p>' +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
     (isFamily() ? whoAttributionHTML('Who remembered with us?', S.reflectionWho[viewI] || []) : '') +
@@ -2549,7 +2552,10 @@ function guidePopup() {
       'Trail narration, prompts, and choices are our words, labeled as ours wherever they stand.',
       'Milestones chosen by Joshua Lovegrove, revised Dec 27, 2026: every book walked, anchor verses that carry the story, difficult texts included and never sanded down — era boundaries and seed choices are interpretation, named as such.',
       'No third parties: no analytics, no remote fonts, no embedded media — system fonts, one original icon, everything else written here or public domain.',
-      'Where checking stops, named plainly: the check proves the shipped verses match the pinned BSB bundle; it cannot prove a future edit — the checksum changes if a word does.'
+      'Where checking stops, named plainly: the check proves the shipped verses match the pinned BSB bundle; it cannot prove a future edit — the checksum changes if a word does.',
+      'Check it without trusting the Trail: scripts/check-verses.mjs in the public repo is a standalone no-dependency checker — defined bytes (UTF-8, ref and verse in road order), checksum, and reference-by-reference byte check against a BSB bundle you supply.',
+      'One whole verse is still one verse: selection frames meaning, so every seed names it — read around it anytime. Headings and footnotes are not quoted; the words are the verse itself.',
+      'Encrypted backups are published too: PBKDF2-SHA256 310,000 rounds into AES-GCM-256, and scripts/decrypt-backup.mjs opens one outside the Trail with only the password.'
     ]],
     ['Radar for Truth', [
       'The Trail and Radar for Truth read the same exact BSB text.',
@@ -3188,7 +3194,71 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       });
     });
   });
+  /* Meta outside-proof Dec 27, 2026: preview before commit,
+     undo after, identity and deletion rules named. Names match
+     ignoring case and extra spaces; different spellings (Mom /
+     Mum) stay separate names — never guessed together. Merge
+     never uses the clock to choose words, so a wrong clock
+     cannot overwrite. Keeping both means an old backup brings
+     back notes or names deleted here — delete again after the
+     merge, or use Replace; that tension is named, not hidden. */
+  const nameKey = n => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  function mergePreviewLines(root) {
+    const incoming = (Array.isArray(root.profiles) ? root.profiles : [])
+      .filter(x => x && typeof x.name === 'string' && x.name.trim());
+    const diffNotes = (a, b) => {
+      let n = 0;
+      for (const k of ['journal', 'reflections']) {
+        const A = (a && a[k]) || {}, B = (b && b[k]) || {};
+        for (const key of Object.keys(B))
+          if (typeof A[key] === 'string' && typeof B[key] === 'string' &&
+              A[key].trim() && B[key].trim() && A[key] !== B[key] &&
+              !A[key].includes(B[key].trim())) n++;
+      }
+      return n;
+    };
+    let keptBoth = diffNotes(ROOT.family, root.family);
+    const merged = [], added = [];
+    for (const inc of incoming) {
+      const mine = ROOT.profiles.find(x => nameKey(x.name) === nameKey(inc.name));
+      if (mine) { keptBoth += diffNotes(mine.state, inc.state); merged.push(inc.name.trim()); }
+      else added.push(inc.name.trim());
+    }
+    return [
+      'Merge preview — nothing has changed yet:',
+      'Kept both: ' + keptBoth + ' note' + (keptBoth === 1 ? '' : 's') +
+        ' written differently on the two devices will stand together, labeled also written on the other device.',
+      merged.length ? 'Names merging into their same name here: ' + merged.join(', ') + '.' : 'No solo name collides.',
+      added.length ? 'Names that will be added: ' + added.join(', ') + '.' : 'No new solo names will be added.',
+      'Progress keeps the further walk from either side. The clock never chooses words, so a wrong clock cannot overwrite newer words.',
+      'Keeping both also means notes or names deleted here can return from an old backup — delete again after merging, or choose Replace.',
+      'After merging, an Undo this import road can put this device back exactly as it was.'
+    ];
+  }
+  function stashUndo() {
+    try { localStorage.setItem('trailPreImportUndo',
+      JSON.stringify({at: new Date().toISOString(), root: ROOT})); } catch (e) {}
+  }
+  function undoImport() {
+    try {
+      const raw = localStorage.getItem('trailPreImportUndo');
+      if (!raw) return false;
+      const rec = JSON.parse(raw);
+      if (!rec || !rec.root || typeof rec.root !== 'object') return false;
+      ROOT = rec.root;
+      ROOT.family = cleanState(ROOT.family);
+      if (!Array.isArray(ROOT.profiles)) ROOT.profiles = [];
+      ROOT.profiles = ROOT.profiles.filter(p => p && typeof p.name === 'string' && p.name.trim())
+        .map((p, j) => ({id: String(p.id || ('p' + (j + 1))), name: p.name.trim().slice(0, 24), state: cleanState(p.state)}));
+      if (!ROOT.profiles.some(x => x.id === ROOT.activeProfile))
+        ROOT.activeProfile = ROOT.profiles.length ? ROOT.profiles[0].id : null;
+      bindState(); viewI = S.i; forceNextSave = true; save(); render(); scrollTo(0, 0);
+      localStorage.removeItem('trailPreImportUndo');
+      return true;
+    } catch (e) { return false; }
+  }
   function applyRoot(root, merge) {
+    stashUndo();
     const incomingProfiles = (Array.isArray(root.profiles) ? root.profiles : [])
       .filter(x => x && typeof x.name === 'string' && x.name.trim())
       .map((x, j) => ({id: String(x.id || ('p' + (j + 1))), name: x.name.trim().slice(0, 24), state: cleanState(x.state)}));
@@ -3279,7 +3349,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
         'Replace swaps this device to the backup alone.',
         'Export a backup first if this device holds words you want to keep.',
         'An older backup merged in cannot overwrite newer words here — differing notes keep both, labeled.'
-      ]) +
+      ].concat(mergePreviewLines(root))) +
       '<div class="pill-row final-row"><button class="pill" data-backup-keep>Keep this device as is</button>' +
       '<button class="pill primary" data-backup-merge>Merge both</button>' +
       '<button class="pill" data-backup-restore>Replace with backup</button></div>');
@@ -3291,8 +3361,17 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       if (window.__trailMergeReport) {
         const report = window.__trailMergeReport; window.__trailMergeReport = null;
         openPopup('Merge done — what was kept', pointsHTML(report) +
-          '<div class="pill-row final-row"><button class="pill primary" data-merge-ok>Good — keep walking</button></div>',
-          {onOpen: (bd, close) => bd.querySelector('[data-merge-ok]').addEventListener('click', close)});
+          '<div class="pill-row final-row"><button class="pill" data-merge-undo>Undo this import</button>' +
+          '<button class="pill primary" data-merge-ok>Good — keep walking</button></div>',
+          {onOpen: (bd, close) => {
+            bd.querySelector('[data-merge-ok]').addEventListener('click', close);
+            bd.querySelector('[data-merge-undo]').addEventListener('click', () => {
+              close();
+              if (status) status.textContent = undoImport()
+                ? 'Import undone \u2713 — this device is back exactly as it was before.'
+                : 'Undo copy not found — nothing was changed by trying.';
+            });
+          }});
       }
     });
     p.backdrop.querySelector('[data-backup-restore]').addEventListener('click', () => {
@@ -3319,6 +3398,10 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
   if (testBtn) testBtn.addEventListener('click', () => { pendingTest = true; file.click(); });
   file.addEventListener('change', async () => {
     const f = file.files && file.files[0]; file.value = '';
+    if (f && f.size > 8388608) {
+      if (status) status.textContent = 'That file is far larger than any Trail backup — refused untouched. Nothing was changed.';
+      return;
+    }
     const wasTest = pendingTest;
     if (!f) return;
     let data = null;

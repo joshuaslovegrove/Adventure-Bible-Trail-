@@ -504,3 +504,25 @@
   never advances progress, Radar returns to the exact milestone.
 - Revelation: Walk again keeps journal, reflections, and Chronicle;
   Keepsake gathers the journey. Arrival, not termination.
+
+## Outside proof trail-v47-outside-proof (Meta Dec 27, 2026)
+
+- Provable outside the app: `scripts/check-verses.mjs` (standalone,
+  no dependencies) recomputes the verse-list checksum from defined
+  bytes (UTF-8, ref + verse in road order, no normalization) and,
+  given a BSB bundle, byte-checks all 484 verses
+  reference-by-reference. Seed cards name the context limit: one
+  whole verse; read around it anytime.
+- Encrypted backup format published (PBKDF2-SHA256 310,000 rounds,
+  AES-GCM-256, salt/iv/tag layout in the script header);
+  `scripts/decrypt-backup.mjs` opens one outside the Trail.
+- Merge rehearsal: preview before commit (kept both, names merged/
+  added, further progress), Undo this import restores the exact
+  pre-import device, names match ignoring case/extra spaces while
+  different spellings stay separate, the clock never chooses words,
+  and keeping both can resurrect deleted notes/names — named, with
+  delete-again or Replace as the roads. Oversized/hostile files are
+  refused untouched; imported words render escaped, never as markup.
+- Grace rehearsal: journal privacy stated before writing (anyone
+  using this device can open journals — no lock), on the journal
+  and Evening Camp surfaces themselves.

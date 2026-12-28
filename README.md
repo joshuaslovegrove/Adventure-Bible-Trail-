@@ -295,6 +295,11 @@
 
 ## Changelog
 
+- `trail-v44-audio-guards` (Dec 27, 2026) — Gemini friction on v43:
+  - Audio-session conflicts named and synced: a call, alarm, or another audio app taking the sound pauses or stops Listen and the pill says so plainly, with Resume or Listen to hear it again — never stuck on Stop over silence.
+  - Leaving the tab stops Listen cleanly; returning, and a slow watchdog while reading, reconcile the pill with what the browser voice is actually doing.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v43-voice-guards` (Dec 27, 2026) — Gemini friction on v42:
   - Listen pace: Gentle / Steady / Brisk beside every Listen pill, remembered on the device; changing pace mid-reading restarts at the new pace so the family hears it at once.
   - Listen prefers a voice that lives on the device for offline reading; no offline voice ready is named plainly instead of silent failure.

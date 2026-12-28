@@ -173,6 +173,9 @@ function pickListenVoice() {
 }
 let activeListenBtn = null;
 let activeListenToken = 0;
+let activeListenPaused = false;
+let activeListenStatus = null;
+let listenWatchdog = null;
 let activeRecognition = null;
 let activeSpeakBtn = null;
 /* Natural-process order (Dec 26, 2026): Listen first, then
@@ -203,12 +206,46 @@ function voiceRowHTML(listenLabel, withSpeak) {
 }
 function stopListening() {
   activeListenToken++;
+  activeListenPaused = false;
+  if (listenWatchdog) { clearInterval(listenWatchdog); listenWatchdog = null; }
   if (LISTEN_OK) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   if (activeListenBtn) {
     activeListenBtn.innerHTML = activeListenBtn.dataset.listenLabel || '▶ Listen';
     activeListenBtn = null;
   }
+  activeListenStatus = null;
 }
+/* trail-v44: a call, alarm, or another audio app can take the
+   sound mid-reading and leave the pill saying Stop over silence.
+   Leaving the tab stops Listen cleanly; coming back, and a slow
+   watchdog while reading, reconcile the pill with what the
+   browser voice is actually doing — never stuck playing. */
+function reconcileListenUI() {
+  if (!activeListenBtn || !LISTEN_OK) return;
+  const synth = window.speechSynthesis;
+  if (synth.speaking || synth.pending) return;
+  if (synth.paused) {
+    activeListenPaused = true;
+    activeListenBtn.textContent = '▶ Resume';
+    return;
+  }
+  const status = activeListenStatus;
+  stopListening();
+  if (status) status.textContent =
+    'Listen was interrupted — a call or another app may have taken the sound. Tap Listen to hear it again.';
+}
+document.addEventListener('visibilitychange', () => {
+  if (!activeListenBtn) return;
+  if (document.visibilityState === 'hidden') {
+    const status = activeListenStatus;
+    stopListening();
+    if (status) status.textContent =
+      'Listen stopped when you left this tab — tap Listen to hear it again.';
+  } else reconcileListenUI();
+});
+addEventListener('pagehide', () => { if (activeListenBtn) stopListening(); });
+addEventListener('pageshow', reconcileListenUI);
+addEventListener('focus', reconcileListenUI);
 function wireListen(backdrop, text) {
   const btn = backdrop.querySelector('[data-listen]');
   if (!btn || !LISTEN_OK) return;
@@ -231,23 +268,50 @@ function wireListen(backdrop, text) {
     }
     const done = () => {
       if (token !== activeListenToken) return;
+      if (listenWatchdog) { clearInterval(listenWatchdog); listenWatchdog = null; }
+      activeListenPaused = false;
       activeListenBtn = null;
+      activeListenStatus = null;
       btn.innerHTML = btn.dataset.listenLabel;
     };
     utter.onend = done;
+    utter.onpause = () => {
+      if (token !== activeListenToken) return;
+      activeListenPaused = true;
+      btn.textContent = '▶ Resume';
+      setStatus('Listen paused — a call or another app may have taken the sound. Tap Resume, or Stop and read here.');
+    };
+    utter.onresume = () => {
+      if (token !== activeListenToken) return;
+      activeListenPaused = false;
+      btn.textContent = '■ Stop';
+    };
     utter.onerror = e => {
       const code = e && e.error;
-      if (token === activeListenToken && code && code !== 'canceled' && code !== 'interrupted') {
+      if (token === activeListenToken && code === 'interrupted') {
+        setStatus('Listen was interrupted — a call or another app may have taken the sound. Tap Listen to hear it again.');
+      } else if (token === activeListenToken && code && code !== 'canceled') {
         setStatus('Listen could not speak here — the browser voice may be unavailable offline. Reading works here.');
       }
       done();
     };
     activeListenBtn = btn;
+    activeListenStatus = status;
+    activeListenPaused = false;
     btn.textContent = '■ Stop';
+    if (listenWatchdog) clearInterval(listenWatchdog);
+    listenWatchdog = setInterval(reconcileListenUI, 1000);
     try { window.speechSynthesis.speak(utter); }
     catch (e) { done(); }
   };
   btn.addEventListener('click', () => {
+    if (activeListenBtn === btn && activeListenPaused) {
+      try { window.speechSynthesis.resume(); } catch (e) {}
+      activeListenPaused = false;
+      btn.textContent = '■ Stop';
+      setTimeout(reconcileListenUI, 400); /* resume that never speaks resets the pill */
+      return;
+    }
     if (activeListenBtn === btn) { stopListening(); return; }
     start();
   });
@@ -2395,6 +2459,7 @@ function guidePopup() {
       'Pace beside Listen — Gentle, Steady, or Brisk — is remembered on this device; browser voices vary, so pick the pace your family can follow.',
       'Listen prefers a voice that lives on the device, so it can still read offline; if no offline voice is ready, it says so plainly and reading works here.',
       'Speak stops Listen first, so the microphone never writes the Trail’s own voice into your journal.',
+      'If a call, alarm, or another app takes the sound, Listen pauses or stops and the pill says so plainly — tap Resume or Listen to hear it again; it never sits stuck on Stop over silence.',
       'Hard biblical names are said plainly by Listen — a spoken help only; the printed BSB words never change.',
       'They read the story, verse, deep-dive choices, talk-together questions, and reflection prompt.',
       'Speak pills dictate into journal, reflection, and together-why notes.',

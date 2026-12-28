@@ -1278,7 +1278,7 @@ function openPopup(title, bodyHTML, opts) {
       '<h2>' + esc(title) + '</h2>' + bodyHTML +
     '</section>';
   $('#popupRoot').appendChild(backdrop);
-  const entry = {backdrop, returnFocus: document.activeElement, kind: opts.kind || null};
+  const entry = {backdrop, returnFocus: document.activeElement, kind: opts.kind || null, onClose: opts.onClose || null};
   if (entry.kind) openSeedKind = entry.kind;
   stack.push(entry);
   const close = () => closePopup(entry);
@@ -1293,7 +1293,7 @@ function closePopup(entry) {
   const idx = stack.indexOf(entry);
   if (idx === -1) return;
   stopVoice();
-  stack.splice(idx).forEach(e => e.backdrop.remove());
+  stack.splice(idx).forEach(e => { e.backdrop.remove(); if (e.onClose) e.onClose(); });
   if (!stack.length) {
     openSeedKind = null;
     try {
@@ -2059,7 +2059,7 @@ function guidePopup() {
       'Notes, solo names, and family names save on this device as you write.',
       'No account, no ads.',
       'Shared device, plainly: anyone who opens the Trail on this device can read the journal here — there is no lock.',
-      'Keep a backup copy: Export backup in the footer below saves progress and journals to a file you keep.',
+      'Keep a backup copy: the footer Your data & voice pill holds Export backup, saving progress and journals to a file you keep.',
       'Export offers three roads: full backup, password-encrypted backup, or progress only with no journal words.',
       'Encrypted backup: only your password opens it, and there is no reset road — keep the password somewhere safe, apart from the file.',
       'Progress only shares where you have walked without sharing private journal words.',
@@ -2100,12 +2100,12 @@ function guidePopup() {
       'Milestones, verses, and journal prompts are saved on this device.',
       'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.',
       'Tip: open Radar once while online, then both apps walk offline together.',
-      'The footer Offline section carries an Open Radar once pill for exactly that warm-up.',
+      'The footer Offline pill carries an Open Radar once pill for exactly that warm-up.',
       'If you tap a Verse seed offline before Radar is saved here, the verse still stands in the Trail Verse seed — nothing is lost, open Radar later.'
     ]],
     ['Make a request', [
       'Idea, problem, or question — two roads, pick either.',
-      'No account: tap Copy request starter in the footer below and fill it in — the starter carries the Trail link itself, so paste it wherever you can reach Joshua, even if a friend or church group shared the Trail with you.',
+      'No account: tap the footer Make a request pill, then Copy request starter, and fill it in — the starter carries the Trail link itself, so paste it wherever you can reach Joshua, even if a friend or church group shared the Trail with you.',
       'GitHub: request forms stand at github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose — GitHub asks for a free account, and requests there are public.',
       'Say the book and milestone, your phone, and what happened or what you wish for.',
       'Never post your journal or private details — a kid’s name is never needed.',
@@ -2441,6 +2441,31 @@ $('#profileBtn').addEventListener('click', () => { if (isFamily()) familyNamesPo
 $('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); chrome(); });
 $('#mapBtn').addEventListener('click', mapPopup);
 $('#guideBtn').addEventListener('click', guidePopup);
+/* Footer pills (Joshua Dec 27, 2026 10:20 PM screenshot):
+   Scripture & Radar, Your data & voice, Make a request, and
+   Offline rest behind pills. The real section body moves into
+   the popup and back home on close, so backup/request actions
+   and status lines keep working exactly as before. */
+document.querySelectorAll('[data-footer-pill]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = document.querySelector(
+      '[data-footer-body="' + btn.dataset.footerPill + '"]');
+    const holder = document.getElementById('footerBodies');
+    if (!body || !holder) return;
+    btn.setAttribute('aria-expanded', 'true');
+    const p = openPopup(btn.textContent.trim(),
+      '<div data-footer-slot></div>', {
+        onOpen: backdrop => {
+          backdrop.querySelector('[data-footer-slot]').appendChild(body);
+        },
+        onClose: () => {
+          holder.appendChild(body);
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    if (!p) btn.setAttribute('aria-expanded', 'false');
+  });
+});
 /* Request roads trail-v27 (Joshua Dec 26, 2026 ~12:20 PM):
    no-account copy starter first, GitHub issue forms
    second; privacy point in Guide topic and footer. */

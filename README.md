@@ -291,6 +291,11 @@
 
 ## Changelog
 
+- `trail-v33-footer-pills` (Dec 27, 2026) — Joshua's screenshot call:
+  - Footer sections Scripture & Radar, Your data & voice, Make a request, and Offline rest behind pills; each opens its points and actions in a popup.
+  - Backup, import, copy-link, and request actions move with their section and work as before; Close returns the section home.
+  - Verse text and saved keys untouched.
+
 - `trail-v32-backup-roads` (Dec 27, 2026) — Gemini cons round two:
   - Export offers full, password-encrypted (PBKDF2-SHA256 310,000 rounds, AES-GCM-256, no reset road), or progress-only with no journal words.
   - Import can merge two devices (words and progress from both kept) or replace.

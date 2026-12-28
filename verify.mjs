@@ -206,7 +206,7 @@ const labels = [
   ['speak listen guide topic', app, "['Speak & Listen',"],
   ['speak listen in README', readme, '**Speak & Listen** where appropriate, family and solo'],
   ['speak privacy in README', readme, "may send your voice to the browser maker"],
-  ['speak privacy in footer', index, 'optional Speak dictation may send your voice to the browser maker'],
+  ['speak privacy in footer', index, 'Optional Speak dictation may send your voice to the browser maker'],
 ];
 for (const [name, src, needle] of labels) ok(name, src.includes(needle));
 ok('all books loaded copy', app.includes('66 books · ') && app.includes('all playable now'));
@@ -429,14 +429,14 @@ ordered('guide topic groups process order',
    "['Trust & tools', [12, 13, 14]]", "['Roads out', [15, 16, 17, 18]]",
    'class="guide-heading"', 'data-topic="\' + j + \'"']);
 ordered('footer groups process order', index,
-  ['footer-heading">Scripture &amp; Radar', 'quoted exactly.',
-   'Radar for Truth</a>', 'Every Verse seed opens',
-   'Game design by Joshua Lovegrove',
-   'footer-heading">Your data &amp; voice', 'No account, no ads.',
+  ['data-footer-pill="scripture"', 'data-footer-pill="data"',
+   'data-footer-pill="request"', 'data-footer-pill="offline"',
+   'quoted exactly.', 'Radar for Truth</a>', 'Every Verse seed opens',
+   'Game design by Joshua Lovegrove', 'No account, no ads.',
    'stay on this device.',
-   'optional Speak dictation may send your voice to the browser maker',
+   'Optional Speak dictation may send your voice to the browser maker',
    'The Trail records no audio, and typing always works.',
-   'footer-heading">Offline', 'Works offline after your first visit.',
+   'Works offline after your first visit.',
    'The Radar jump needs a connection']);
 ok('footer duplicates trimmed, honesty kept',
   !index.includes('Family mode needs no name — family names are optional') &&
@@ -446,14 +446,14 @@ ok('footer duplicates trimmed, honesty kept',
 ok('group headings small left aligned',
   styles.includes('.seed-heading,.guide-heading{grid-column:1/-1') &&
   styles.includes('text-align:left;font-size:16px') &&
-  styles.includes('.footer-heading{') &&
-  styles.includes('.footer-group{max-width:560px'));
+  styles.includes('.footer-pills{display:grid') &&
+  styles.includes('.footer-body{display:none'));
 
 ok('request roads trail-v27',
   app.includes('Request roads trail-v27') &&
   app.includes("['Make a request',") &&
   app.includes('requestCopyBtn') &&
-  index.includes('footer-heading">Make a request') &&
+  index.includes('data-footer-pill="request"') &&
   index.includes('Adventure-Bible-Trail-/issues/new/choose') &&
   index.includes('Radar-for-Truth/issues/new/choose') &&
   readme.includes('trail-v27-requests') &&
@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v32-backup-roads') &&
+  sw.includes('trail-v33-footer-pills') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -560,5 +560,15 @@ ok('backup roads trail-v32',
   app.includes('navigator.storage.persist') &&
   app.includes('Resting points: one milestone') &&
   app.includes('starter carries the Trail link'));
+ok('footer pills trail-v33',
+  readme.includes('trail-v33-footer-pills') &&
+  index.includes('data-footer-pill="scripture"') &&
+  index.includes('data-footer-pill="data"') &&
+  index.includes('data-footer-pill="request"') &&
+  index.includes('data-footer-pill="offline"') &&
+  index.includes('data-footer-body="data"') &&
+  app.includes('data-footer-slot') &&
+  app.includes("btn.setAttribute('aria-expanded', 'true')") &&
+  !index.includes('footer-heading'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

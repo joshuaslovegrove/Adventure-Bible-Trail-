@@ -32,61 +32,67 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
   <button class="pill guide-pill" id="guideBtn">Guide · how the Trail works</button>
 </div>
 <footer>
-  <section class="footer-group">
-    <h2 class="footer-heading">Scripture &amp; Radar</h2>
-    <ul class="points">
-      <li>Scripture: Berean Standard Bible (BSB), public domain, quoted exactly.</li>
-      <li>Same BSB text as <a href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Radar for Truth</a>, Joshua's free Bible study app.</li>
-      <li>Every Verse seed opens its exact reference there.</li>
-      <li>Game design by Joshua Lovegrove; assistant manager &amp; playtester: Leroy.</li>
-    </ul>
-  </section>
-  <section class="footer-group">
-    <h2 class="footer-heading">Your data &amp; voice</h2>
-    <ul class="points">
-      <li>No account, no ads.</li>
-      <li>Solo names, family names, progress, and journal stay on this device.</li>
-      <li>optional Speak dictation may send your voice to the browser maker.</li>
-      <li>The Trail records no audio, and typing always works.</li>
-      <li>Anyone who opens the Trail on this device can read the journal here — there is no lock.</li>
-      <li>Export backup offers full, password-encrypted, or progress-only (no journal words). Import can merge two devices or replace.</li>
-      <li>Browsers can clear saved data after long non-use, especially Safari — export now and then.</li>
-    </ul>
-    <div class="pill-row">
-      <button class="pill" id="backupExportBtn" type="button">Export backup</button>
-      <button class="pill" id="backupImportBtn" type="button">Import backup</button>
-      <button class="pill" id="copyTrailLinkBtn" type="button">Copy Trail link</button>
+  <!-- Footer pills (Joshua Dec 27, 2026 10:20 PM): the standing
+       point sections rest behind pills; each pill opens its
+       points and actions in a popup. One choice at a time. -->
+  <div class="footer-pills" role="group" aria-label="Trail information">
+    <button class="pill footer-pill" type="button" data-footer-pill="scripture" aria-haspopup="dialog" aria-expanded="false">Scripture &amp; Radar</button>
+    <button class="pill footer-pill" type="button" data-footer-pill="data" aria-haspopup="dialog" aria-expanded="false">Your data &amp; voice</button>
+    <button class="pill footer-pill" type="button" data-footer-pill="request" aria-haspopup="dialog" aria-expanded="false">Make a request</button>
+    <button class="pill footer-pill" type="button" data-footer-pill="offline" aria-haspopup="dialog" aria-expanded="false">Offline</button>
+  </div>
+  <div id="footerBodies">
+    <div class="footer-body" data-footer-body="scripture">
+      <ul class="points">
+        <li>Scripture: Berean Standard Bible (BSB), public domain, quoted exactly.</li>
+        <li>Same BSB text as <a href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Radar for Truth</a>, Joshua's free Bible study app.</li>
+        <li>Every Verse seed opens its exact reference there.</li>
+        <li>Game design by Joshua Lovegrove; assistant manager &amp; playtester: Leroy.</li>
+      </ul>
     </div>
-    <input type="file" id="backupFile" accept="application/json,.json" hidden>
-    <p class="hint" id="backupStatus" role="status"></p>
-  </section>
-  <section class="footer-group">
-    <h2 class="footer-heading">Make a request</h2>
-    <ul class="points">
-      <li>Idea, problem, or question — two roads, pick either.</li>
-      <li>No account: copy the starter — it carries the Trail link — and paste it wherever you can reach Joshua.</li>
-      <li>GitHub forms need a free GitHub account; requests there are public.</li>
-      <li>Never post your journal or private details.</li>
-    </ul>
-    <div class="pill-row">
-      <button class="pill" id="requestCopyBtn" type="button">Copy request starter</button>
-      <a class="pill" href="https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose" target="_blank" rel="noopener">Trail request forms</a>
-      <a class="pill" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Radar request forms</a>
+    <div class="footer-body" data-footer-body="data">
+      <ul class="points">
+        <li>No account, no ads.</li>
+        <li>Solo names, family names, progress, and journal stay on this device.</li>
+        <li>Optional Speak dictation may send your voice to the browser maker.</li>
+        <li>The Trail records no audio, and typing always works.</li>
+        <li>Anyone who opens the Trail on this device can read the journal here — there is no lock.</li>
+        <li>Export backup offers full, password-encrypted, or progress-only (no journal words). Import can merge two devices or replace.</li>
+        <li>Browsers can clear saved data after long non-use, especially Safari — export now and then.</li>
+      </ul>
+      <div class="pill-row">
+        <button class="pill" id="backupExportBtn" type="button">Export backup</button>
+        <button class="pill" id="backupImportBtn" type="button">Import backup</button>
+        <button class="pill" id="copyTrailLinkBtn" type="button">Copy Trail link</button>
+      </div>
+      <input type="file" id="backupFile" accept="application/json,.json" hidden>
+      <p class="hint" id="backupStatus" role="status"></p>
     </div>
-    <p class="hint" id="requestCopyStatus" role="status"></p>
-  </section>
-  <section class="footer-group">
-    <h2 class="footer-heading">Offline</h2>
-    <ul class="points">
-      <li>Works offline after your first visit.</li>
-      <li>The Radar jump needs a connection unless Radar is already saved here — open it once while online.</li>
-    </ul>
-    <div class="pill-row">
-      <a class="pill" href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Open Radar once — save it for offline</a>
+    <div class="footer-body" data-footer-body="request">
+      <ul class="points">
+        <li>Idea, problem, or question — two roads, pick either.</li>
+        <li>No account: copy the starter — it carries the Trail link — and paste it wherever you can reach Joshua.</li>
+        <li>GitHub forms need a free GitHub account; requests there are public.</li>
+        <li>Never post your journal or private details.</li>
+      </ul>
+      <div class="pill-row">
+        <button class="pill" id="requestCopyBtn" type="button">Copy request starter</button>
+        <a class="pill" href="https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose" target="_blank" rel="noopener">Trail request forms</a>
+        <a class="pill" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Radar request forms</a>
+      </div>
+      <p class="hint" id="requestCopyStatus" role="status"></p>
     </div>
-    <ul class="points">
-    </ul>
-  </section>
+    <div class="footer-body" data-footer-body="offline">
+      <ul class="points">
+        <li>Works offline after your first visit.</li>
+        <li>The Radar jump needs a connection unless Radar is already saved here — open it once while online.</li>
+      </ul>
+      <div class="pill-row">
+        <a class="pill" href="https://joshuaslovegrove.github.io/Radar-for-Truth/" target="_blank" rel="noopener">Open Radar once — save it for offline</a>
+      </div>
+    </div>
+  </div>
+  <noscript><style>.footer-pills{display:none}.footer-body{display:block}</style></noscript>
 </footer>
 <div id="popupRoot"></div>
 <script src="data.js"></script>

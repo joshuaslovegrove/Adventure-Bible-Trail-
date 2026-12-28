@@ -1,4 +1,4 @@
-const C='trail-v52-bold-text';const F=['./','index.html','styles.css','app.js','data.js','books.js','map.js','manifest.webmanifest','icon.svg'];
+const C='trail-v53-first-step';const F=['./','index.html','styles.css','app.js','data.js','books.js','map.js','manifest.webmanifest','icon.svg'];
 /* trail-v44 (cache bump; v41 rule kept): a half-populated cache never activates. Every
    shell file is fetched and checked before this version takes
    over; if any fetch fails (spotty campground Wi-Fi, corrupted

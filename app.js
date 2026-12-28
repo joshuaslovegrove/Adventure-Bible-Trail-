@@ -1969,10 +1969,22 @@ function newHeartPopup(m) {
     });
   });
 }
+/* Whose words (trail-v53): on a shared device a solo writer
+   sees whose journal this is before writing, and how to switch
+   if it is not them. Family surfaces name shared words and
+   carry who-attribution already. */
+function whoseWordsHTML(kind) {
+  const prof = !isFamily() ? activeProfile() : null;
+  return prof
+    ? '<p class="hint">Writing in ' + esc(prof.name) + '’s ' + kind +
+      ' — if that is not you, switch names first (Who is walking?) so your words stay yours.</p>'
+    : '';
+}
 function journalPopup(m) {
   if (!isFamily()) {
     const p = openPopup('Trail journal',
       '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
+      whoseWordsHTML('journal') +
       '<p>' + esc(m.journal) + '</p>' +
       voiceRowHTML('prompt', true) +
       '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock. If a reflection touches sorrow or fear, talk with a trusted adult too — this journal cannot answer back.</p>' +
@@ -2094,6 +2106,7 @@ function reflectionPopup(m) {
         : 'What do you remember from these four stops? Which verse stayed with you, and why?')) + '</p>' +
     paceHTML() +
     voiceRowHTML('reflection', true) +
+    whoseWordsHTML('reflection') +
     '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock. If a reflection touches sorrow or fear, talk with a trusted adult too — this journal cannot answer back.</p>' +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
@@ -2854,9 +2867,10 @@ function render() {
       (() => { try { return localStorage.getItem('trailFirstWalkSeen') !== '1'; } catch (e) { return true; } })())
     ? '<section class="card first-walk"><h2>New here? Walk the first minute</h2>' +
       pointsHTML([
+        'First tap: ★ Start below — read Genesis 1:1 together, exact BSB, whole verse.',
+        'The Trail walks the whole Bible in 10 eras. Each milestone is one stop with one whole verse; Era map shows the whole road — read anywhere, anytime.',
         'No names to set up — family mode walks as you are; names can come later.',
         'Adding family names later joins this same trail — your place and first words stay exactly where they are.',
-        'Tap Verse and read Genesis 1:1 together — exact BSB, whole verse.',
         'Talk, choose, or write a line if you want. Nothing is wrong, nothing is punished.',
         'Save & continue moves to the next stop. One milestone and stop loses nothing.'
       ]) +

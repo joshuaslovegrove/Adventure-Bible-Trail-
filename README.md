@@ -640,3 +640,17 @@ human hands — the way checksums are published.
   keeping the semibold base) or off for regular letters.
   State in words plus check, aria-pressed; remembered on
   device and carried in backups. Same choice as Radar.
+
+## First step clarity trail-v53-first-step (Joshua, Dec 28, 2026)
+
+- ChatGPT's 8.8/10 Trail review, real friction only; no new
+  features. First-minute card now leads with the first tap
+  (★ Start, Genesis 1:1) and one plain progression line:
+  whole Bible in 10 eras, each milestone one stop with one
+  whole verse, Era map shows the whole road.
+- Whose words: solo journal and Evening Camp name whose
+  journal/reflection is open before writing, with the switch
+  road if it is not you. Family attribution already stood.
+- Backup choices already stood plain at point of choice
+  (Full / Encrypted / Progress only, one line each) and are
+  now pinned in verify. Verse text and saved keys untouched.

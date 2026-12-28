@@ -140,3 +140,6 @@ body{overflow-anchor:none}
   background:var(--card); padding:10px 0 4px;
   margin-bottom:0}
 html{scroll-padding-bottom:calc(var(--kb-inset) + 96px)}
+
+.inapp-banner{max-width:760px;margin:0 auto 10px;background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:14px 16px;text-align:center}
+.inapp-banner .pill{display:block;margin:10px auto 0}

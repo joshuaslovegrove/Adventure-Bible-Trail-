@@ -291,6 +291,15 @@
 
 ## Changelog
 
+- `trail-v34-gemini-cons` (Dec 27, 2026) — Gemini cons on v32, with v33 footer pills already answering footer crowding:
+  - Merge keeps same-milestone words from both devices labeled "also written on the other device"; family journal and Chronicle sort by date.
+  - Merge both is the primary import road; Replace asks a second plain confirm naming the wipe.
+  - Encrypted export names writing the password on paper kept apart, plus a Progress only second copy.
+  - In-app browser banner: opened inside Facebook/Messenger/etc., open in the real browser so the place sticks.
+  - Start fresh road in the footer data pill clears this device only after a plain confirm; export first named.
+  - Guide: reader asks before tapping, youngest first; Speak can fail offline, typing never does.
+  - Verse text and saved keys untouched; older saves and backups still restore.
+
 - `trail-v33-footer-pills` (Dec 27, 2026) — Joshua's screenshot call:
   - Footer sections Scripture & Radar, Your data & voice, Make a request, and Offline rest behind pills; each opens its points and actions in a popup.
   - Backup, import, copy-link, and request actions move with their section and work as before; Close returns the section home.

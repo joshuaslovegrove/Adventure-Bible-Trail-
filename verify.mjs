@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v33-footer-pills') &&
+  sw.includes('trail-v34-gemini-cons') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -570,5 +570,15 @@ ok('footer pills trail-v33',
   app.includes('data-footer-slot') &&
   app.includes("btn.setAttribute('aria-expanded', 'true')") &&
   !index.includes('footer-heading'));
+ok('gemini cons trail-v34',
+  readme.includes('trail-v34-gemini-cons') &&
+  app.includes('also written on the other device') &&
+  app.includes('Replace everything here?') &&
+  app.includes('data-replace-yes') &&
+  app.includes('Write the password on paper') &&
+  app.includes('inAppBanner') && index.includes('Open in browser') &&
+  index.includes('id="startFreshBtn"') && app.includes('Start fresh on this device?') &&
+  app.includes('youngest first, so nobody only listens') &&
+  app.includes('can fail offline at camp'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

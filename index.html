@@ -13,6 +13,7 @@
 <script>/* Smooth switch: saved theme paints first frame, no flash. */
 try{var r=JSON.parse(localStorage.getItem('trail')||'{}');
 if(r.theme==='light')document.body.className='light';}catch(e){}</script>
+<div class="inapp-banner" id="inAppBanner" hidden role="status">Opened inside another app — your trail place may not stick here. Tap ⋯ and choose <strong>Open in browser</strong> so progress and journal stay saved. <button class="pill" id="inAppBannerClose" type="button">Got it</button></div>
 <header>
   <h1>🧭 Adventure Bible Trail</h1>
   <p class="tag">Grace with setbacks. But the journey always continues.</p>
@@ -64,6 +65,7 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <button class="pill" id="backupExportBtn" type="button">Export backup</button>
         <button class="pill" id="backupImportBtn" type="button">Import backup</button>
         <button class="pill" id="copyTrailLinkBtn" type="button">Copy Trail link</button>
+        <button class="pill" id="startFreshBtn" type="button">Start fresh</button>
       </div>
       <input type="file" id="backupFile" accept="application/json,.json" hidden>
       <p class="hint" id="backupStatus" role="status"></p>

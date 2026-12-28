@@ -1908,6 +1908,7 @@ function guidePopup() {
       'Family mode is shared and needs no name.',
       'One device, taking turns: pass it around the table, or read aloud together.',
       'Bigger family? One reader holds the device and reads aloud; everyone else talks — no passing needed, fewer accidental taps.',
+      'Reader, ask before you tap: each person answers aloud in turn, youngest first, so nobody only listens.',
       'Pick one journal keeper for the sitting so shared words are written once, by agreement.',
       'Family names are optional, added with the Family names pill.',
       'Names only assign role turns and optionally sign shared entries.',
@@ -2053,7 +2054,8 @@ function guidePopup() {
       'The browser may ask for microphone permission.',
       'The Trail adds no permission of its own beyond the browser.',
       'Where Speak or Listen is not available, the pill says so plainly.',
-      'Reading or typing works instead — typing always works.'
+      'Reading or typing works instead — typing always works.',
+      'Speak may need a connection and can fail offline at camp or in a low-signal basement — typing never does; a note can also wait until you are home.'
     ]],
     ['Your journal', [
       'Notes, solo names, and family names save on this device as you write.',
@@ -2067,6 +2069,8 @@ function guidePopup() {
       'Anyone with a plain backup file can read it — keep it somewhere private.',
       'Browsers, especially Safari on iPhone, can clear saved data after long non-use — export now and then, and after a book is finished.',
       'Clearing browser data or losing the device without a backup loses the trail here.',
+      'Opened inside Facebook, Messenger, or another app? That storage can vanish when the app closes — open the Trail in your real browser so your place sticks.',
+      'Handing this device on? The footer Your data & voice pill holds Start fresh — it clears every trail here, only after a plain confirm. Export a backup first.',
       'One exception to nothing leaving the phone: optional Speak dictation.',
       'The browser speech service may send your voice to the browser maker.',
       'Typing always works instead.'
@@ -2570,7 +2574,9 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       const q = openPopup('Encrypted backup',
         pointsHTML([
           'Pick a password you will remember — without it, nobody can open this file, not even the Trail.',
-          'There is no reset road. Keep the password apart from the file.'
+          'There is no reset road. Keep the password apart from the file.',
+          'Write the password on paper kept apart from the file — a forgotten password loses this backup for good.',
+          'A second Progress only export keeps your place shareable even if this password is lost.'
         ]) +
         '<label>Password <input type="password" data-enc-pass autocomplete="new-password"></label>' +
         '<label>Password again <input type="password" data-enc-pass2 autocomplete="new-password"></label>' +
@@ -2603,8 +2609,11 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     const out = Object.assign({}, inc, cur);
     for (const k of Object.keys(inc || {})) {
       if (typeof cur[k] === 'string' && typeof inc[k] === 'string' &&
-          cur[k].trim() && inc[k].trim() && cur[k] !== inc[k]) {
-        out[k] = cur[k] + '\n' + inc[k];
+          cur[k].trim() && inc[k].trim() && cur[k] !== inc[k] &&
+          !cur[k].includes(inc[k].trim())) {
+        /* Same milestone, different words on two devices: keep
+           both, labeled, so order and origin stay plain. */
+        out[k] = cur[k] + '\n\n— also written on the other device:\n' + inc[k];
       }
     }
     return out;
@@ -2624,6 +2633,9 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     for (const e of inc.familyJournal) if (!seenJ.has(JSON.stringify(e))) out.familyJournal.push(e);
     const seenC = new Set(out.chronicle.map(e => e.date + '|' + e.text));
     for (const e of inc.chronicle) if (!seenC.has(e.date + '|' + e.text)) out.chronicle.push(e);
+    const byDate = (a, b) => String(a.date || '').localeCompare(String(b.date || ''));
+    out.familyJournal.sort(byDate);
+    out.chronicle.sort(byDate);
     out.familyNames = [...new Set([...cur.familyNames, ...inc.familyNames])];
     return cleanState(out);
   }
@@ -2668,8 +2680,8 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
         'Export a backup first if this device holds words you want to keep.'
       ]) +
       '<div class="pill-row final-row"><button class="pill" data-backup-keep>Keep this device as is</button>' +
-      '<button class="pill" data-backup-merge>Merge both</button>' +
-      '<button class="pill primary" data-backup-restore>Replace with backup</button></div>');
+      '<button class="pill primary" data-backup-merge>Merge both</button>' +
+      '<button class="pill" data-backup-restore>Replace with backup</button></div>');
     if (!p) return;
     p.backdrop.querySelector('[data-backup-keep]').addEventListener('click', p.close);
     p.backdrop.querySelector('[data-backup-merge]').addEventListener('click', () => {
@@ -2677,8 +2689,21 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       if (status) status.textContent = 'Merged \u2713 — words and progress from both devices are on this trail.';
     });
     p.backdrop.querySelector('[data-backup-restore]').addEventListener('click', () => {
-      applyRoot(root, false); p.close();
-      if (status) status.textContent = 'Backup restored \u2713 — welcome back to the trail.';
+      p.close();
+      const q = openPopup('Replace everything here?',
+        pointsHTML([
+          'Replace wipes this device\'s trail and journal words that are not in the backup.',
+          'Merge both keeps words from both sides — it is the safer road for two devices.',
+          'Export a backup first if this device holds words you want to keep.'
+        ]) +
+        '<div class="pill-row final-row"><button class="pill primary" data-replace-no>Keep this device as is</button>' +
+        '<button class="pill" data-replace-yes>Yes, replace everything</button></div>');
+      if (!q) return;
+      q.backdrop.querySelector('[data-replace-no]').addEventListener('click', q.close);
+      q.backdrop.querySelector('[data-replace-yes]').addEventListener('click', () => {
+        applyRoot(root, false); q.close();
+        if (status) status.textContent = 'Backup restored \u2713 — welcome back to the trail.';
+      });
     });
   }
   imp.addEventListener('click', () => file.click());
@@ -2706,6 +2731,26 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       return;
     }
     confirmRestore(data);
+  });
+  const fresh = document.getElementById('startFreshBtn');
+  if (fresh) fresh.addEventListener('click', () => {
+    const p = openPopup('Start fresh on this device?',
+      pointsHTML([
+        'This clears the family trail, every solo name, and every journal word on this device.',
+        'Nothing here can be brought back unless you exported a backup first.',
+        'Handing a shared device on? Export a backup, then start fresh.'
+      ]) +
+      '<div class="pill-row final-row"><button class="pill primary" data-fresh-no>Keep this trail</button>' +
+      '<button class="pill" data-fresh-yes>Yes, clear this device</button></div>');
+    if (!p) return;
+    p.backdrop.querySelector('[data-fresh-no]').addEventListener('click', p.close);
+    p.backdrop.querySelector('[data-fresh-yes]').addEventListener('click', () => {
+      ROOT = {mode: 'family', theme: ROOT.theme, family: freshState(),
+        profiles: [], activeProfile: null};
+      bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
+      p.close();
+      if (status) status.textContent = 'Fresh trail \u2713 — this device is cleared and ready.';
+    });
   });
   try {
     const last = localStorage.getItem('trailLastBackup');
@@ -2862,4 +2907,24 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   document.addEventListener('focusout', () =>
     setTimeout(measure, 120));
   measure();
+})();
+
+/* In-app browser banner (Gemini cons Dec 27, 2026): Facebook,
+   Messenger, Instagram and other app webviews keep storage in
+   a sandbox that can vanish when the app closes. Name it and
+   point to the real browser; dismissible, remembered. */
+(function inAppBanner() {
+  const bar = document.getElementById('inAppBanner');
+  if (!bar) return;
+  const ua = navigator.userAgent || '';
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Telegram|TikTok|Snapchat|; wv\)/.test(ua);
+  let seen = false;
+  try { seen = localStorage.getItem('trailInAppBannerSeen') === '1'; } catch (e) {}
+  if (!inApp || seen) return;
+  bar.hidden = false;
+  const btn = document.getElementById('inAppBannerClose');
+  if (btn) btn.addEventListener('click', () => {
+    bar.hidden = true;
+    try { localStorage.setItem('trailInAppBannerSeen', '1'); } catch (e) {}
+  });
 })();

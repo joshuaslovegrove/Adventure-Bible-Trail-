@@ -291,6 +291,16 @@
 
 ## Changelog
 
+- `trail-v39-recovery-guards` (Dec 27, 2026) — Gemini ultra-edge cases on v38:
+  - Corrupted saved data at boot: raw fragments are kept under their own key, a banner names the damage and offers Import backup or a raw-copy download — never a silent reset or blank screen.
+  - Note size warning weighs bytes too: emoji and accented letters count heavier than plain letters, and the hint names about how many KB the note holds.
+  - Rapid taps on two different controls inside 350ms count as one intended tap, so Advance plus Verse seed cannot race on a laggy device.
+  - Screen-reader announcements: silent status changes (backup, request reminder, tab merge, dictation) are mirrored into one polite live region.
+  - Reader View named: a plain article with no buttons means browser Reader View is on — turn it off in the address bar; nothing was lost.
+  - Backup file picker accepts renamed files (WhatsApp/email) — the Trail reads what is inside, not the name.
+  - Undo last edit: deleting a large piece of a note earns a one-tap Undo pill under that note.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v38-tab-guards` (Dec 27, 2026) — Gemini friction on v37:
   - Multi-tab: two Trail tabs merge words and progress on save; neither silently overwrites. A banner offers Bring both together.
   - Private/Incognito: a window that looks private (tiny storage quota or blocked writes) is named plainly — that storage wipes on close; walk in a normal window or export first.

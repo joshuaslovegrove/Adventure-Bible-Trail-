@@ -270,7 +270,27 @@ function cleanState(raw) {
   return s;
 }
 let ROOT;
-try { ROOT = JSON.parse(localStorage.getItem('trail')); } catch (e) { ROOT = null; }
+/* Corrupted-storage boot (Gemini cons Dec 27, 2026): a crash or
+   dead battery mid-write can truncate the saved trail. Never
+   silently reset: keep the raw fragments under their own key,
+   walk a fresh trail, and offer Import / raw-copy roads. */
+let trailCorruptRaw = null;
+try {
+  const rawTrail = localStorage.getItem('trail');
+  ROOT = rawTrail ? JSON.parse(rawTrail) : null;
+  if (rawTrail && (!ROOT || typeof ROOT !== 'object' || Array.isArray(ROOT))) {
+    trailCorruptRaw = rawTrail; ROOT = null;
+  }
+} catch (e) {
+  try { trailCorruptRaw = localStorage.getItem('trail'); } catch (_) {}
+  ROOT = null;
+}
+if (trailCorruptRaw) {
+  try {
+    if (!localStorage.getItem('trailCorruptRaw'))
+      localStorage.setItem('trailCorruptRaw', trailCorruptRaw);
+  } catch (e) {}
+}
 if (!ROOT || typeof ROOT !== 'object') ROOT = {};
 if (!ROOT.family && !Array.isArray(ROOT.profiles)) {
   /* Migrate the old single-save shape: its progress becomes the
@@ -2234,7 +2254,10 @@ function guidePopup() {
       'Two tabs open? The Trail merges both tabs\' words and progress on save — neither tab silently overwrites the other. One tab is still the calmer road.',
       'Private or Incognito window? That storage wipes when the window closes — walk in a normal window, or Export a backup before closing.',
       'Wrong device clock? Journal dates and backup file names follow the clock; the road order never does. If a date looks off, the Trail says so — fix the clock and export again.',
-      'Backup file names carry date, time, and whose trail, so two kids\' exports in one Downloads folder stay tellable apart.'
+      'Backup file names carry date, time, and whose trail, so two kids\' exports in one Downloads folder stay tellable apart.',
+      'If saved data here is ever damaged (a crash mid-save), the Trail keeps the raw pieces, says so at the top, and points to Import backup — it never silently resets. A raw copy can be downloaded from that banner.',
+      'Deleted a long reflection by accident? An Undo last edit pill appears under the note — one tap brings the words back.',
+      'A backup renamed by WhatsApp or email still opens here — pick the file anyway; the Trail reads what is inside, not the name.'
     ]],
     ['Whole-Bible map', [
       'All 66 books are loaded and playable.',
@@ -2273,7 +2296,8 @@ function guidePopup() {
       'Choosing Later is safe: this tab keeps walking on the version it loaded, all of one piece, and the new version waits for Refresh or your next visit.',
       'Read-aloud sitting: the footer Offline pill holds Keep screen awake, so the phone does not auto-lock while kids talk. Tap it off when done.',
       'A back-swipe while a window is open closes that window — it does not leave the Trail mid-reflection.',
-      'Scripture here is marked do-not-translate, so browser auto-translation cannot mangle the exact BSB wording.'
+      'Scripture here is marked do-not-translate, so browser auto-translation cannot mangle the exact BSB wording.',
+      'Looks like a plain article with no buttons? Your browser Reader View is on — turn Reader View off in the address bar and the Trail controls return. Nothing was lost.'
     ]],
     ['Make a request', [
       'Idea, problem, or question — two roads, pick either.',
@@ -3279,7 +3303,10 @@ document.addEventListener('input', e => {
   if (!t || t.tagName !== 'TEXTAREA') return;
   t.maxLength = 20000;
   let hint = t.parentElement && t.parentElement.querySelector('[data-entry-size]');
-  if (t.value.length < 4000) { if (hint) hint.remove(); return; }
+  /* Emoji and accented letters weigh more bytes than plain
+     letters, so warn by weight too, not letters alone. */
+  const noteBytes = (window.TextEncoder ? new TextEncoder().encode(t.value).length : unescape(encodeURIComponent(t.value)).length);
+  if (t.value.length < 4000 && noteBytes < 8000) { if (hint && !hint.textContent.startsWith('That paste')) hint.remove(); return; }
   if (!hint) {
     hint = document.createElement('p');
     hint.className = 'hint'; hint.setAttribute('data-entry-size', '');
@@ -3290,7 +3317,7 @@ document.addEventListener('input', e => {
   hint.textContent = (t.value.length >= 20000
     ? 'This note is full — 20,000 letters, the most one note holds. New typing will not be added here; start the rest at the next milestone. '
     : 'Long note — ') + t.value.length.toLocaleString() +
-    ' of 20,000 letters in this one note. It still saves as you write; ' +
+    ' of 20,000 letters in this one note (about ' + Math.max(1, Math.round(noteBytes / 1024)) + ' KB — emoji and accented letters weigh more). It still saves as you write; ' +
     'Export a backup now and then so a full device cannot surprise you.';
 });
 (function wakeLockRoad() {
@@ -3395,5 +3422,111 @@ document.addEventListener('input', e => {
   if (pclose) pclose.addEventListener('click', () => {
     pbar.hidden = true;
     try { sessionStorage.setItem('trailPrivateSeen', '1'); } catch (e) {}
+  });
+})();
+
+
+/* trail-v39 recovery guards (Gemini cons Dec 27, 2026):
+   corrupted-boot banner, rapid multi-tap lock, live
+   announcements, undo last edit. */
+(function recoveryGuards() {
+  /* Screen-reader announcements: silent inline status changes
+     (backup, request reminder, tab merge, dictation) are
+     mirrored into one polite live region. */
+  const announcer = document.getElementById('trailAnnouncer');
+  let announceTimer = null;
+  window.__trailAnnounce = msg => {
+    if (!announcer || !msg) return;
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => {
+      announcer.textContent = '';
+      setTimeout(() => { announcer.textContent = msg; }, 30);
+    }, 60);
+  };
+  if (window.MutationObserver) {
+    const seen = new WeakMap();
+    const mo = new MutationObserver(muts => {
+      for (const m of muts) {
+        const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+        if (!el || el.id === 'trailAnnouncer') continue;
+        const host = el.closest ? el.closest('[role="status"]') : null;
+        if (!host || host.id === 'supplies') continue;
+        const text = (host.textContent || '').trim();
+        if (text && seen.get(host) !== text) {
+          seen.set(host, text);
+          window.__trailAnnounce(text.slice(0, 240));
+        }
+      }
+    });
+    mo.observe(document.body, {childList: true, subtree: true, characterData: true});
+  }
+
+  /* Corrupted boot: raw fragments kept, Import road named. */
+  const cbar = document.getElementById('corruptBanner');
+  if (cbar && trailCorruptRaw) {
+    cbar.hidden = false;
+    window.__trailAnnounce('Saved trail data here looks damaged. The raw pieces are kept. Import a backup to restore.');
+    const impBtn = document.getElementById('corruptImportBtn');
+    if (impBtn) impBtn.addEventListener('click', () => {
+      const b = document.getElementById('backupImportBtn');
+      if (b) b.click();
+    });
+    const rawBtn = document.getElementById('corruptRawBtn');
+    if (rawBtn) rawBtn.addEventListener('click', () => {
+      const blob = new Blob([trailCorruptRaw], {type: 'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'adventure-bible-trail-raw-recovery.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+    const keepBtn = document.getElementById('corruptKeepBtn');
+    if (keepBtn) keepBtn.addEventListener('click', () => { cbar.hidden = true; });
+  }
+
+  /* Rapid multi-button taps: two different controls inside
+     350ms on a laggy device is one intended tap, not two. */
+  let lastTapAt = 0, lastTapEl = null;
+  document.addEventListener('click', e => {
+    const el = e.target && e.target.closest
+      ? e.target.closest('button, a.pill') : null;
+    if (!el) return;
+    const now = Date.now();
+    if (lastTapEl && el !== lastTapEl && now - lastTapAt < 350) {
+      e.preventDefault(); e.stopPropagation(); return;
+    }
+    lastTapAt = now; lastTapEl = el;
+  }, true);
+
+  /* Undo last edit: a big accidental deletion in a note earns
+     a one-tap Undo pill under that note. */
+  document.addEventListener('focusin', e => {
+    const t = e.target;
+    if (t && t.tagName === 'TEXTAREA') t.__trailPrev = t.value;
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (!t || t.tagName !== 'TEXTAREA') return;
+    const prev = typeof t.__trailPrev === 'string' ? t.__trailPrev : t.value;
+    if (prev.length - t.value.length > 30) {
+      let undo = t.parentElement && t.parentElement.querySelector('[data-undo-edit]');
+      if (!undo) {
+        undo = document.createElement('button');
+        undo.type = 'button'; undo.className = 'pill';
+        undo.setAttribute('data-undo-edit', '');
+        undo.textContent = 'Undo last edit — bring my words back';
+        t.insertAdjacentElement('afterend', undo);
+      }
+      const restore = prev;
+      undo.onclick = () => {
+        t.value = restore; t.__trailPrev = restore;
+        undo.remove();
+        t.dispatchEvent(new Event('input', {bubbles: true}));
+        window.__trailAnnounce('Words brought back.');
+        t.focus();
+      };
+      window.__trailAnnounce('A large piece was deleted. Undo last edit stands under the note.');
+    }
+    t.__trailPrev = t.value;
   });
 })();

@@ -167,3 +167,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .milestone-nav{grid-template-columns:1fr}
   .popup{padding:16px}
 }
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

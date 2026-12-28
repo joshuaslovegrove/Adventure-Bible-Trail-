@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v38-tab-guards') &&
+  sw.includes('trail-v39-recovery-guards') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -630,5 +630,17 @@ ok('tab guards trail-v38',
   index.includes('id="requestNote"') &&
   app.includes("clock may be wrong") &&
   css.includes('text-size-adjust:100%'));
+ok('recovery guards trail-v39',
+  readme.includes('trail-v39-recovery-guards') &&
+  sw.includes('trail-v39-recovery-guards') &&
+  app.includes('trailCorruptRaw') &&
+  index.includes('id="corruptBanner"') &&
+  app.includes('never') && app.includes('silently reset') &&
+  app.includes('TextEncoder') && app.includes('weigh more') &&
+  app.includes('lastTapEl') &&
+  index.includes('id="trailAnnouncer"') && app.includes('__trailAnnounce') &&
+  app.includes('Reader View') && index.includes('Reader View') &&
+  index.includes('accept=".json,application/json,text/plain,*/*"') &&
+  app.includes('Undo last edit'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

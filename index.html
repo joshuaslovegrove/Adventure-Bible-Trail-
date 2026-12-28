@@ -14,6 +14,8 @@
 <script>/* Smooth switch: saved theme paints first frame, no flash. */
 try{var r=JSON.parse(localStorage.getItem('trail')||'{}');
 if(r.theme==='light')document.body.className='light';}catch(e){}</script>
+<div class="sr-only" id="trailAnnouncer" aria-live="polite"></div>
+<div class="inapp-banner" id="corruptBanner" hidden role="alert">Saved trail data on this device looks damaged — a crash mid-save can do that. Nothing was silently reset: the raw pieces are kept here. Import a backup to restore your trail, or download the raw copy first. <button class="pill" id="corruptImportBtn" type="button">Import backup</button> <button class="pill" id="corruptRawBtn" type="button">Download raw copy</button> <button class="pill" id="corruptKeepBtn" type="button">Keep walking</button></div>
 <div class="inapp-banner" id="updateBanner" hidden role="status">Trail updated — a new version is ready. Your saved place and journal stay. <button class="pill" id="updateRefreshBtn" type="button">Refresh</button> <button class="pill" id="updateLaterBtn" type="button">Later</button></div>
 <div class="inapp-banner" id="tabBanner" hidden role="status">The Trail changed in another tab on this device. Bring both together so neither tab overwrites the other's words — merging also happens on your next save either way. <button class="pill" id="tabBannerMerge" type="button">Bring both together</button> <button class="pill" id="tabBannerKeep" type="button">Keep walking here</button></div>
 <div class="inapp-banner" id="privateBanner" hidden role="status">This window looks private or Incognito — that storage wipes when the window closes, trail and journal with it. Walk in a normal window, or Export a backup before closing. <button class="pill" id="privateBannerClose" type="button">Got it</button></div>
@@ -75,7 +77,7 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <button class="pill" id="backupTestBtn" type="button">Test backup file</button>
         <button class="pill" id="copyTrailLinkBtn" type="button">Copy Trail link</button>
       </div>
-      <input type="file" id="backupFile" accept="application/json,.json" hidden>
+      <input type="file" id="backupFile" accept=".json,application/json,text/plain,*/*" hidden>
       <p class="hint" id="trailStorageSize"></p>
       <p class="hint" id="backupStatus" role="status"></p>
       <div class="danger-zone">
@@ -110,6 +112,7 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <li>The Radar jump needs a connection unless Radar is already saved here — open it once while online.</li>
         <li>Open Radar once opens a new tab — this Trail stays here; close that tab or switch back. Radar does not need to stay open.</li>
         <li>iPhone: Safari and a Home Screen copy keep separate saves — pick one home, or Export from one and Import into the other.</li>
+        <li>Looks like a plain article with no buttons? Browser Reader View is on — turn it off in the address bar; nothing was lost.</li>
         <li>Read-aloud sitting? Keep screen awake holds the screen on while you talk — tap it off when done; it uses a little more battery.</li>
       </ul>
       <div class="pill-row">

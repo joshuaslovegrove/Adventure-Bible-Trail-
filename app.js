@@ -1896,10 +1896,15 @@ function guidePopup() {
       'Each milestone is a seed.',
       'Tap Story, Verse, Deep dive, or Journal — one pill at a time.',
       'Each pill breaks open, then closes back to the exact trail place you left.',
-      'Save & continue moves to the next milestone.'
+      'Save & continue moves to the next milestone.',
+      'The road runs Genesis to Revelation: 10 eras, 484 milestones, one continuous trail.',
+      'Era map shows every era and book, and how many of its stops you have walked.',
+      'There is no win condition and no game over — finishing is walking the whole Bible, at your pace.',
+      'Grace with setbacks. But the journey always continues.'
     ]],
     ['Solo or family', [
       'Family mode is shared and needs no name.',
+      'One device, taking turns: pass it around the table, or read aloud together.',
       'Family names are optional, added with the Family names pill.',
       'Names only assign role turns and optionally sign shared entries.',
       'One shared trail — never separate progress.',
@@ -2049,6 +2054,11 @@ function guidePopup() {
     ['Your journal', [
       'Notes, solo names, and family names save on this device as you write.',
       'No account, no ads.',
+      'Shared device, plainly: anyone who opens the Trail on this device can read the journal here — there is no lock.',
+      'Keep a backup copy: Export backup in the footer below saves progress and journals to a file you keep.',
+      'Import backup in the footer restores that file on this or a new device.',
+      'Anyone with the backup file can read it — keep it somewhere private.',
+      'Clearing browser data or losing the device without a backup loses the trail here.',
       'One exception to nothing leaving the phone: optional Speak dictation.',
       'The browser speech service may send your voice to the browser maker.',
       'Typing always works instead.'
@@ -2080,7 +2090,8 @@ function guidePopup() {
     ['Offline', [
       'The Trail works offline after your first visit.',
       'Milestones, verses, and journal prompts are saved on this device.',
-      'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.'
+      'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.',
+      'Tip: open Radar once while online, then both apps walk offline together.'
     ]],
     ['Make a request', [
       'Idea, problem, or question — two roads, pick either.',
@@ -2088,6 +2099,7 @@ function guidePopup() {
       'GitHub: request forms stand at github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose — GitHub asks for a free account, and requests there are public.',
       'Say the book and milestone, your phone, and what happened or what you wish for.',
       'Never post your journal or private details — a kid’s name is never needed.',
+      'Which form: a Trail problem or idea goes to the Trail forms; a word-study or Radar problem goes to the Radar forms.',
       'Radar for Truth requests stand at github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose.'
     ]]
   ];
@@ -2439,6 +2451,78 @@ $('#guideBtn').addEventListener('click', guidePopup);
     } catch (e) {
       if (status) status.textContent = starter;
     }
+  });
+})();
+/* Backup road (Gemini review Dec 27, 2026): progress and
+   journals lived only on this device with no way out.
+   Export writes one plain file the family keeps; import
+   restores it after a plain confirm. Anyone with the file
+   can read it — named in Guide and footer. */
+(function setupBackup() {
+  const exp = document.getElementById('backupExportBtn');
+  const imp = document.getElementById('backupImportBtn');
+  const file = document.getElementById('backupFile');
+  const status = document.getElementById('backupStatus');
+  const copyLink = document.getElementById('copyTrailLinkBtn');
+  if (copyLink) copyLink.addEventListener('click', async () => {
+    const url = 'https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/';
+    try { await navigator.clipboard.writeText(url);
+      if (status) status.textContent = 'Trail link copied \u2713 — paste it instead of typing it; the trailing hyphen is part of the address.';
+    } catch (e) { if (status) status.textContent = url; }
+  });
+  if (!exp || !imp || !file) return;
+  exp.addEventListener('click', () => {
+    save();
+    const payload = {app: 'adventure-bible-trail', kind: 'trail-backup',
+      exportedAt: new Date().toISOString(), root: ROOT};
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'adventure-bible-trail-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    if (status) status.textContent = 'Backup saved \u2713 — keep the file somewhere private; anyone with it can read the journal.';
+  });
+  imp.addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const f = file.files && file.files[0]; file.value = '';
+    if (!f) return;
+    let data = null;
+    try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
+    const root = data && data.app === 'adventure-bible-trail' && data.root && typeof data.root === 'object'
+      ? data.root : null;
+    if (!root || (!root.family && !Array.isArray(root.profiles))) {
+      if (status) status.textContent = 'That file is not a Trail backup — nothing was changed.';
+      return;
+    }
+    const names = Array.isArray(root.profiles) ? root.profiles.length : 0;
+    const when = typeof data.exportedAt === 'string' ? data.exportedAt.slice(0, 10) : 'unknown date';
+    const p = openPopup('Restore this backup?',
+      pointsHTML([
+        'Backup from ' + when + ' · ' + names + ' solo name' + (names === 1 ? '' : 's') + ' plus the family trail.',
+        'Restoring replaces the trail on this device with the backup.',
+        'Export a backup first if this device holds words you want to keep.'
+      ]) +
+      '<div class="pill-row final-row"><button class="pill" data-backup-keep>Keep this device as is</button>' +
+      '<button class="pill primary" data-backup-restore>Restore backup</button></div>');
+    if (!p) return;
+    p.backdrop.querySelector('[data-backup-keep]').addEventListener('click', p.close);
+    p.backdrop.querySelector('[data-backup-restore]').addEventListener('click', () => {
+      ROOT = {mode: root.mode === 'solo' ? 'solo' : 'family',
+        theme: root.theme === 'light' ? 'light' : 'dark',
+        family: cleanState(root.family),
+        profiles: (Array.isArray(root.profiles) ? root.profiles : [])
+          .filter(x => x && typeof x.name === 'string' && x.name.trim())
+          .map((x, j) => ({id: String(x.id || ('p' + (j + 1))), name: x.name.trim().slice(0, 24), state: cleanState(x.state)})),
+        activeProfile: root.activeProfile || null};
+      if (!ROOT.profiles.some(x => x.id === ROOT.activeProfile)) {
+        ROOT.activeProfile = ROOT.profiles.length ? ROOT.profiles[0].id : null;
+      }
+      if (ROOT.mode === 'solo' && !ROOT.profiles.length) ROOT.mode = 'family';
+      bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
+      p.close();
+      if (status) status.textContent = 'Backup restored \u2713 — welcome back to the trail.';
+    });
   });
 })();
 $('#topBtn').addEventListener('click', () => scrollTo({top: 0, behavior: 'smooth'}));

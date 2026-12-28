@@ -48,7 +48,16 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
       <li>Solo names, family names, progress, and journal stay on this device.</li>
       <li>optional Speak dictation may send your voice to the browser maker.</li>
       <li>The Trail records no audio, and typing always works.</li>
+      <li>Anyone who opens the Trail on this device can read the journal here — there is no lock.</li>
+      <li>Export backup keeps a copy of progress and journals in a file you hold; Import backup restores it.</li>
     </ul>
+    <div class="pill-row">
+      <button class="pill" id="backupExportBtn" type="button">Export backup</button>
+      <button class="pill" id="backupImportBtn" type="button">Import backup</button>
+      <button class="pill" id="copyTrailLinkBtn" type="button">Copy Trail link</button>
+    </div>
+    <input type="file" id="backupFile" accept="application/json,.json" hidden>
+    <p class="hint" id="backupStatus" role="status"></p>
   </section>
   <section class="footer-group">
     <h2 class="footer-heading">Make a request</h2>

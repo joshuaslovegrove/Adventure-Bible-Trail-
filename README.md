@@ -291,6 +291,11 @@
 
 ## Changelog
 
+- `trail-v31-backup-guide` (Dec 27, 2026) — Gemini review fixes:
+  - Backup road: Export backup / Import backup in the footer; plain file the family keeps, restore after a plain confirm, anyone-with-the-file warning named.
+  - Guide: how the road progresses and that there is no win condition; family one-device turns; shared-device journal named plainly; which request form; open Radar once online tip.
+  - Copy Trail link pill — paste instead of typing; the trailing hyphen is part of the address.
+  - Verse text and saved data keys untouched; older saves carry across.
 - `trail-v30-grace-enrichments` (Dec 27, 2026) — all remaining enrichments, harmful parts kept out:
   - Remember seed at every stop: kind recall, free hint, same gift right or missed, exact BSB verse with the answer.
   - Gather seed at every stop: optional, no timer, thistles simply left, +1 of each supply once per stop.

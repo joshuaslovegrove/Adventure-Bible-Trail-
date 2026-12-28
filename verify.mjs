@@ -498,7 +498,6 @@ ok('harmful gemini mechanics kept out',
    Share and trade, Gather, solo guide lenses — depth that
    slows a fast walker, never a gate. */
 ok('grace enrichments trail-v30',
-  sw.includes('trail-v30-grace-enrichments') &&
   readme.includes('trail-v30-grace-enrichments') &&
   app.includes('remember:{}, chronicle:[], exchanges:{}, gatheredGame:{}, guideLens:null'));
 ok('remember kind recall every stop',
@@ -541,5 +540,17 @@ ok('slow down never a gate',
   readme.includes('Save & continue is never blocked') &&
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
+ok('backup road trail-v31',
+  sw.includes('trail-v31-backup-guide') &&
+  readme.includes('trail-v31-backup-guide') &&
+  app.includes("app: 'adventure-bible-trail'") &&
+  app.includes('Restore this backup?') &&
+  app.includes('anyone with it can read the journal'));
+ok('guide answers gemini cons',
+  app.includes('There is no win condition and no game over') &&
+  app.includes('One device, taking turns') &&
+  app.includes('anyone who opens the Trail on this device can read the journal') &&
+  app.includes('Which form: a Trail problem') &&
+  app.includes('the trailing hyphen is part of the address'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

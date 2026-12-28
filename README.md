@@ -633,3 +633,10 @@ human hands — the way checksums are published.
   text semibold (600) in both themes, headings 800,
   pill supporting text lifted from normal to 600.
   Same call Joshua made for Radar the same night.
+
+## Bold text toggle trail-v52-bold-text (Joshua, Dec 27, 2026)
+
+- Header pill beside Dark/Light: Bold text on (default,
+  keeping the semibold base) or off for regular letters.
+  State in words plus check, aria-pressed; remembered on
+  device and carried in backups. Same choice as Radar.

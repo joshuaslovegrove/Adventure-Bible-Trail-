@@ -544,6 +544,7 @@ if (!ROOT.family && !Array.isArray(ROOT.profiles)) {
   const legacy = cleanState(ROOT);
   ROOT = {mode: ROOT.mode === 'solo' ? 'solo' : 'family',
     theme: ROOT.theme === 'light' ? 'light' : 'dark',
+    boldText: ROOT.boldText !== false,
     family: legacy, profiles: [], activeProfile: null};
   if (ROOT.mode === 'solo') {
     ROOT.profiles.push({id: 'p1', name: 'Traveler 1', state: cleanState(JSON.parse(JSON.stringify(legacy)))});
@@ -552,6 +553,8 @@ if (!ROOT.family && !Array.isArray(ROOT.profiles)) {
 }
 ROOT.mode = ROOT.mode === 'solo' ? 'solo' : 'family';
 ROOT.theme = ROOT.theme === 'light' ? 'light' : 'dark';
+/* Bold text v52: default bold, keeping v51 letters. */
+ROOT.boldText = ROOT.boldText !== false;
 ROOT.family = cleanState(ROOT.family);
 if (!Array.isArray(ROOT.profiles)) ROOT.profiles = [];
 ROOT.profiles = ROOT.profiles
@@ -567,6 +570,7 @@ function bindState() {
   S = ROOT.mode === 'solo' && activeProfile() ? activeProfile().state : ROOT.family;
   S.mode = ROOT.mode;
   S.theme = ROOT.theme;
+  S.boldText = ROOT.boldText;
 }
 /* Progress recovery (Joshua, Dec 25, 2026 ~5:21 PM: return
    reset him to milestone 1). The return parameter and the
@@ -663,14 +667,14 @@ bindState();
 let saveWarned = false;
 let saveSizeWarned = false;
 const save = () => {
-  ROOT.mode = S.mode; ROOT.theme = S.theme;
+  ROOT.mode = S.mode; ROOT.theme = S.theme; ROOT.boldText = S.boldText;
   if (!forceNextSave) {
     try {
       const stored = localStorage.getItem('trail');
       if (stored && stored !== lastSavedPayload &&
           stored !== JSON.stringify(ROOT)) {
         mergeRootInto(JSON.parse(stored));
-        ROOT.mode = S.mode; ROOT.theme = S.theme;
+        ROOT.mode = S.mode; ROOT.theme = S.theme; ROOT.boldText = S.boldText;
       }
     } catch (e) {}
   }
@@ -1751,7 +1755,14 @@ function chrome() {
     ? '👨‍👩‍👦 Family names' + (S.familyNames.length ? ' · ' + S.familyNames.length : '')
     : (prof ? '👤 ' + prof.name : '👤 Add a name');
   $('#themeBtn').textContent = S.theme === 'dark' ? '☀ Light' : '🌙 Dark';
-  document.body.className = S.theme === 'light' ? 'light' : '';
+  const boldBtn = $('#boldBtn');
+  boldBtn.textContent = S.boldText ? '𝐁 Bold text ✓' : 'B Bold text';
+  boldBtn.setAttribute('aria-pressed', S.boldText ? 'true' : 'false');
+  boldBtn.setAttribute('aria-label', S.boldText
+    ? 'Bold text on — tap for regular letters'
+    : 'Bold text off — tap for bolder letters');
+  document.body.className = (S.theme === 'light' ? 'light' : '') +
+    (S.boldText ? '' : ' regular-text');
   /* One wide status strip, not buttons: the milestone card
      below already carries book and milestone, so the header
      carries supplies only. */
@@ -3012,6 +3023,7 @@ $('#modeBtn').addEventListener('click', () => {
 });
 $('#profileBtn').addEventListener('click', () => { if (isFamily()) familyNamesPopup(); else profilePopup(); });
 $('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); chrome(); });
+$('#boldBtn').addEventListener('click', () => { S.boldText = !S.boldText; save(); chrome(); });
 $('#mapBtn').addEventListener('click', mapPopup);
 $('#guideBtn').addEventListener('click', guidePopup);
 /* Footer pills (Joshua Dec 27, 2026 10:20 PM screenshot):
@@ -3153,7 +3165,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
   function payloadFor(scope) {
     save();
     const root = scope === 'progress'
-      ? {mode: ROOT.mode, theme: ROOT.theme, family: stripWords(ROOT.family),
+      ? {mode: ROOT.mode, theme: ROOT.theme, boldText: ROOT.boldText, family: stripWords(ROOT.family),
          profiles: ROOT.profiles.map(x => ({id: x.id, name: x.name, state: stripWords(x.state)})),
          activeProfile: ROOT.activeProfile}
       : ROOT;
@@ -3372,6 +3384,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     } else {
       ROOT = {mode: root.mode === 'solo' ? 'solo' : 'family',
         theme: root.theme === 'light' ? 'light' : 'dark',
+        boldText: root.boldText !== false,
         family: cleanState(root.family), profiles: incomingProfiles,
         activeProfile: root.activeProfile || null};
     }
@@ -3567,7 +3580,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     if (!p) return;
     p.backdrop.querySelector('[data-fresh-no]').addEventListener('click', p.close);
     p.backdrop.querySelector('[data-fresh-yes]').addEventListener('click', () => {
-      ROOT = {mode: 'family', theme: ROOT.theme, family: freshState(),
+      ROOT = {mode: 'family', theme: ROOT.theme, boldText: ROOT.boldText, family: freshState(),
         profiles: [], activeProfile: null};
       bindState(); viewI = S.i; forceNextSave = true; save(); render(); scrollTo(0, 0);
       p.close();

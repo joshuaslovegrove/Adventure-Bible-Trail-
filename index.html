@@ -14,7 +14,8 @@
 <body class="notranslate" translate="no">
 <script>/* Smooth switch: saved theme paints first frame, no flash. */
 try{var r=JSON.parse(localStorage.getItem('trail')||'{}');
-if(r.theme==='light')document.body.className='light';}catch(e){}</script>
+if(r.theme==='light')document.body.className='light';
+if(r.boldText===false)document.body.classList.add('regular-text');}catch(e){}</script>
 <div class="sr-only" id="trailAnnouncer" aria-live="polite"></div>
 <div class="inapp-banner" id="corruptBanner" hidden role="alert">Saved trail data on this device looks damaged — a crash mid-save can do that. Nothing was silently reset: the raw pieces are kept here. Import a backup to restore your trail, or download the raw copy first. <button class="pill" id="corruptImportBtn" type="button">Import backup</button> <button class="pill" id="corruptRawBtn" type="button">Download raw copy</button> <button class="pill" id="corruptKeepBtn" type="button">Keep walking</button></div>
 <div class="inapp-banner" id="updateBanner" hidden role="status">Trail updated — a new version is ready. Your saved place and journal stay. <button class="pill" id="updateRefreshBtn" type="button">Refresh</button> <button class="pill" id="updateLaterBtn" type="button">Later</button></div>
@@ -30,6 +31,7 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
     <button class="pill" id="profileBtn" hidden></button>
     <button class="pill" id="mapBtn">🗺 Era map</button>
     <button class="pill" id="themeBtn"></button>
+    <button class="pill" id="boldBtn" type="button" aria-pressed="true"></button>
   </div>
   <div class="status-strip" id="supplies" role="status" aria-live="polite"></div>
 </header>

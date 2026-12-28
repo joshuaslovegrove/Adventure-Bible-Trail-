@@ -291,6 +291,17 @@
 
 ## Changelog
 
+- `trail-v38-tab-guards` (Dec 27, 2026) — Gemini friction on v37:
+  - Multi-tab: two Trail tabs merge words and progress on save; neither silently overwrites. A banner offers Bring both together.
+  - Private/Incognito: a window that looks private (tiny storage quota or blocked writes) is named plainly — that storage wipes on close; walk in a normal window or export first.
+  - Wrong device clock: last-backup dates that look off are named, export file names warn when the clock year is impossible; road order never follows the clock.
+  - Large system text: pills and points wrap and grow, narrow screens drop to one column — nothing clips at Dynamic Type or 150% scaling.
+  - Dictation punctuation: Speak adds a capital and closing full stop when the speech service drops them, and says so.
+  - Double-tap guard: Save & continue advances at most once per 900ms, so a bumpy ride cannot skip an unread milestone.
+  - Backup file names carry date, time, and whose trail, so family exports in one Downloads folder stay tellable; the saved file name is named on screen.
+  - Offline request note: spot a typo at camp, write it in the footer Make a request pill — it stays on device, rides the copied starter, and the Trail reminds you back online.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v37-handoff-guards` (Dec 27, 2026) — Gemini friction on v36:
   - First-minute to named play: adding family names joins the same trail with place and words kept; a solo name starts its own trail and the family trail waits untouched — named on the first-minute card, both name windows, and the Guide.
   - Keep screen awake re-acquires after tab switches and phone locks, and its label only claims the screen is held while a lock is actually held.

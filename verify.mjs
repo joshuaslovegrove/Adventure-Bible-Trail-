@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v37-handoff-guards') &&
+  sw.includes('trail-v38-tab-guards') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -602,7 +602,7 @@ ok('first walk trail-v36',
   index.includes('notranslate') && app.includes('verse notranslate') &&
   index.includes('id="wakeBtn"') && app.includes('wakeLock') &&
   app.includes('popstate') && app.includes('trailPopup') &&
-  !app.includes("msg + ' File: '"));
+  app.includes("msg + ' File: ' + name")); /* v38 names the saved file on purpose, in download() only */
 ok('handoff guards trail-v37',
   readme.includes('trail-v37-handoff-guards') &&
   app.includes('Adding family names later joins this same trail') &&
@@ -616,5 +616,19 @@ ok('handoff guards trail-v37',
   app.includes('Backup test passed') &&
   index.includes('id="backupTestBtn"') &&
   app.includes('keeps walking on the version it loaded'));
+ok('tab guards trail-v38',
+  readme.includes('trail-v38-tab-guards') &&
+  app.includes('mergeRootInto') &&
+  app.includes("addEventListener('storage'") &&
+  app.includes('Bring both together') === false &&
+  index.includes('id="tabBanner"') &&
+  index.includes('id="privateBanner"') &&
+  app.includes('looks private') === false &&
+  app.includes('capital and full stop put in') &&
+  app.includes('__trailLastAdvance') &&
+  app.includes('trailRequestNote') &&
+  index.includes('id="requestNote"') &&
+  app.includes("clock may be wrong") &&
+  css.includes('text-size-adjust:100%'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

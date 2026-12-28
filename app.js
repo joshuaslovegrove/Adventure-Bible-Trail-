@@ -156,10 +156,25 @@ function wireDictation(backdrop, textarea) {
       }
       finalText = finalText.trim();
       if (!finalText) return;
+      /* Dictation punctuation (Gemini cons Dec 27, 2026):
+         speech services often drop capitals and full stops,
+         leaving a child's reflection one long wall. Add a
+         capital and a closing full stop, and say so. */
+      let punctuated = false;
+      if (/^[a-z]/.test(finalText)) {
+        finalText = finalText[0].toUpperCase() + finalText.slice(1);
+        punctuated = true;
+      }
+      if (finalText.split(/\s+/).length > 2 && !/[.!?…]["'”’)]?$/.test(finalText)) {
+        finalText += '.';
+        punctuated = true;
+      }
       const before = textarea.value;
       textarea.value = before + (before && !/\s$/.test(before) ? ' ' : '') + finalText;
       textarea.dispatchEvent(new Event('input', {bubbles: true}));
-      setStatus('Heard you — words added to the note. Check them before saving.');
+      setStatus(punctuated
+        ? 'Heard you — words added, with a capital and full stop put in. Check them before saving.'
+        : 'Heard you — words added to the note. Check them before saving.');
     };
     rec.onerror = e => {
       const code = e && e.error;
@@ -310,13 +325,92 @@ function recoverProgress(st) {
   }
   return false;
 }
+function mergeObj(cur, inc) {
+  const out = Object.assign({}, inc, cur);
+  /* Round-trip dedupe (Gemini cons Dec 27, 2026): split each
+     side into its written segments and keep every distinct
+     segment once, so merging back and forth never multiplies
+     an "also written" block. */
+  const segments = t => String(t || '')
+    .split(/\n\n— also written on the other device:\n/)
+    .map(x => x.trim()).filter(Boolean);
+  for (const k of Object.keys(inc || {})) {
+    if (typeof cur[k] === 'string' && typeof inc[k] === 'string' &&
+        cur[k].trim() && inc[k].trim() && cur[k] !== inc[k]) {
+      const mine = segments(cur[k]);
+      const extra = segments(inc[k]).filter(x => !mine.includes(x));
+      if (extra.length) {
+        out[k] = mine[0] + mine.slice(1).concat(extra)
+          .map(x => '\n\n— also written on the other device:\n' + x).join('');
+      }
+    }
+  }
+  return out;
+}
+function mergeState(curRaw, incRaw) {
+  const cur = cleanState(curRaw), inc = cleanState(incRaw);
+  const out = cleanState(cur);
+  out.i = Math.max(cur.i || 0, inc.i || 0);
+  out.done = [...new Set([...(cur.done || []), ...(inc.done || [])])].sort((a, b) => a - b);
+  const further = (inc.i || 0) > (cur.i || 0) ? inc : cur;
+  for (const k of ['food', 'water', 'wonder', 'faith', 'hope', 'love', 'pace', 'guideLens']) out[k] = further[k];
+  for (const k of ['journal', 'reflections', 'togetherWhy', 'newHeart', 'gathered',
+                   'roadEncounters', 'remember', 'exchanges', 'gatheredGame', 'reflectionGrace']) {
+    out[k] = mergeObj(cur[k] || {}, inc[k] || {});
+  }
+  /* Clock-skew guard: order follows the road (milestone),
+     never the device clock — dates stay as written, so a
+     wrong clock cannot scramble the journal. Dedupe ignores
+     date, so round-trip merges never multiply entries. */
+  const jKey = e => (e && e.milestone) + '|' + String((e && e.text) || '').trim();
+  const seenJ = new Set(out.familyJournal.map(jKey));
+  for (const e of inc.familyJournal) if (!seenJ.has(jKey(e))) { seenJ.add(jKey(e)); out.familyJournal.push(e); }
+  out.familyJournal.sort((a, b) =>
+    ((a && a.milestone) || 0) - ((b && b.milestone) || 0));
+  const seenC = new Set(out.chronicle.map(e => e.kind + '|' + e.text));
+  for (const e of inc.chronicle) {
+    const k = e.kind + '|' + e.text;
+    if (!seenC.has(k)) { seenC.add(k); out.chronicle.push(e); }
+  }
+  out.familyNames = [...new Set([...cur.familyNames, ...inc.familyNames])];
+  return cleanState(out);
+}
+/* Multi-tab guard (Gemini cons Dec 27, 2026): the same Trail
+   open in two tabs must never silently overwrite. Before every
+   save, if another tab wrote since this tab last saved, its
+   words and progress merge in first — both sides kept. */
+function mergeRootInto(other) {
+  if (!other || typeof other !== 'object') return;
+  ROOT.family = mergeState(ROOT.family, other.family || {});
+  for (const inc of (Array.isArray(other.profiles) ? other.profiles : [])) {
+    if (!inc || typeof inc.name !== 'string' || !inc.name.trim()) continue;
+    const mine = ROOT.profiles.find(x => x.name.toLowerCase() === inc.name.trim().toLowerCase());
+    if (mine) mine.state = mergeState(mine.state, inc.state);
+    else ROOT.profiles.push({id: String(inc.id || ('p' + Date.now())),
+      name: inc.name.trim().slice(0, 24), state: cleanState(inc.state)});
+  }
+  bindState();
+}
+let lastSavedPayload = null;
+let forceNextSave = false;
 bindState();
 let saveWarned = false;
 let saveSizeWarned = false;
 const save = () => {
   ROOT.mode = S.mode; ROOT.theme = S.theme;
+  if (!forceNextSave) {
+    try {
+      const stored = localStorage.getItem('trail');
+      if (stored && stored !== lastSavedPayload &&
+          stored !== JSON.stringify(ROOT)) {
+        mergeRootInto(JSON.parse(stored));
+        ROOT.mode = S.mode; ROOT.theme = S.theme;
+      }
+    } catch (e) {}
+  }
+  forceNextSave = false;
   const payload = JSON.stringify(ROOT);
-  try { localStorage.setItem('trail', payload); }
+  try { localStorage.setItem('trail', payload); lastSavedPayload = payload; }
   catch (e) {
     /* Never lose a journal silently: if device storage is full
        or blocked, say so once, plainly (audit Dec 25, 2026). */
@@ -2110,7 +2204,8 @@ function guidePopup() {
       'The Trail adds no permission of its own beyond the browser.',
       'Where Speak or Listen is not available, the pill says so plainly.',
       'Reading or typing works instead — typing always works.',
-      'Speak may need a connection and can fail offline at camp or in a low-signal basement — typing never does; a note can also wait until you are home.'
+      'Speak may need a connection and can fail offline at camp or in a low-signal basement — typing never does; a note can also wait until you are home.',
+      'Dictation punctuation: Speak adds a capital and a closing full stop when the speech service drops them, and says so — check the words before saving.'
     ]],
     ['Your journal', [
       'Notes, solo names, and family names save on this device as you write.',
@@ -2135,7 +2230,11 @@ function guidePopup() {
       'A backup file that will not open says which trouble it is: damaged or unfinished file, or a password that did not open it. Trying a password again never harms the backup.',
       'One exception to nothing leaving the phone: optional Speak dictation.',
       'The browser speech service may send your voice to the browser maker.',
-      'Typing always works instead.'
+      'Typing always works instead.',
+      'Two tabs open? The Trail merges both tabs\' words and progress on save — neither tab silently overwrites the other. One tab is still the calmer road.',
+      'Private or Incognito window? That storage wipes when the window closes — walk in a normal window, or Export a backup before closing.',
+      'Wrong device clock? Journal dates and backup file names follow the clock; the road order never does. If a date looks off, the Trail says so — fix the clock and export again.',
+      'Backup file names carry date, time, and whose trail, so two kids\' exports in one Downloads folder stay tellable apart.'
     ]],
     ['Whole-Bible map', [
       'All 66 books are loaded and playable.',
@@ -2183,7 +2282,8 @@ function guidePopup() {
       'Say the book and milestone, your phone, and what happened or what you wish for.',
       'Never post your journal or private details — a kid’s name is never needed.',
       'Which form: a Trail problem or idea goes to the Trail forms; a word-study or Radar problem goes to the Radar forms.',
-      'Radar for Truth requests stand at github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose.'
+      'Radar for Truth requests stand at github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose.',
+      'Offline when you spot it? Write it in the saved request note in the footer Make a request pill — it stays on this device, rides the copied starter, and the Trail reminds you when you are back online.'
     ]]
   ];
   /* Topics grouped in process order; topic order and the
@@ -2478,6 +2578,12 @@ function render() {
     viewI = Math.max(0, viewI - 1); render(); scrollTo(0, 0);
   });
   $('#nextBtn').addEventListener('click', () => {
+    /* Double-tap guard (Gemini cons Dec 27, 2026): a bumpy
+       car ride or a passed tablet must not skip a milestone
+       the family has not read yet. One advance per 900ms. */
+    const nowTap = Date.now();
+    if (nowTap - (window.__trailLastAdvance || 0) < 900) return;
+    window.__trailLastAdvance = nowTap;
     /* Progress advances only at or past the saved frontier.
        Re-walking an earlier milestone just moves the view —
        no road cost, no progress change. */
@@ -2567,13 +2673,43 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
   const btn = document.getElementById('requestCopyBtn');
   const status = document.getElementById('requestCopyStatus');
   if (!btn) return;
-  const starter = 'Adventure Bible Trail request\n' +
+  const noteBox = document.getElementById('requestNote');
+  const noteClear = document.getElementById('requestNoteClear');
+  try {
+    const savedNote = localStorage.getItem('trailRequestNote');
+    if (noteBox && savedNote) noteBox.value = savedNote;
+    if (savedNote && status && navigator.onLine) status.textContent =
+      'You have a saved request note from offline — Copy request starter carries it now that you are back online.';
+  } catch (e) {}
+  if (noteBox) noteBox.addEventListener('input', () => {
+    try {
+      if (noteBox.value.trim()) localStorage.setItem('trailRequestNote', noteBox.value);
+      else localStorage.removeItem('trailRequestNote');
+    } catch (e) {}
+    if (status) status.textContent = noteBox.value.trim()
+      ? 'Note saved on this device \u2713 — it rides the copied starter when you are back online; copying other things cannot lose it.'
+      : '';
+  });
+  if (noteClear) noteClear.addEventListener('click', () => {
+    if (noteBox) noteBox.value = '';
+    try { localStorage.removeItem('trailRequestNote'); } catch (e) {}
+    if (status) status.textContent = 'Saved request note cleared.';
+  });
+  addEventListener('online', () => {
+    try {
+      if (status && localStorage.getItem('trailRequestNote')) status.textContent =
+        'Back online \u2713 — your saved request note is ready: Copy request starter carries it.';
+    } catch (e) {}
+  });
+  const starterBase = 'Adventure Bible Trail request\n' +
     'Trail: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/\n' +
     'Kind: idea / problem / question\n' +
     'Book and milestone:\n' +
     'Phone or computer:\n' +
     'What happened, or what I wish for:';
   btn.addEventListener('click', async () => {
+    const note = noteBox && noteBox.value.trim() ? '\n' + noteBox.value.trim() : '';
+    const starter = starterBase + note;
     try {
       await navigator.clipboard.writeText(starter);
       if (status) status.textContent =
@@ -2646,9 +2782,23 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     try { localStorage.setItem('trailLastBackup', new Date().toISOString().slice(0, 10)); } catch (e) {}
-    if (status) status.textContent = msg;
+    if (status) status.textContent = msg + ' File: ' + name +
+      (new Date().getFullYear() < 2024
+        ? ' Note: this device\'s clock looks wrong, so the date in the file name may be off — the backup itself is still good.'
+        : '');
   }
-  const stamp = () => new Date().toISOString().slice(0, 10);
+  /* Filename collisions (Gemini cons Dec 27, 2026): date,
+     time, and whose trail — two kids' devices or a solo and
+     family export in one Downloads folder stay tellable. */
+  const stamp = () => {
+    const t = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const who = ROOT.mode === 'solo' && activeProfile()
+      ? activeProfile().name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'solo'
+      : 'family';
+    return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) +
+      '-' + pad(t.getHours()) + pad(t.getMinutes()) + '-' + who;
+  };
   exp.addEventListener('click', () => {
     const p = openPopup('Export backup — pick one',
       pointsHTML([
@@ -2710,56 +2860,6 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       });
     });
   });
-  function mergeObj(cur, inc) {
-    const out = Object.assign({}, inc, cur);
-    /* Round-trip dedupe (Gemini cons Dec 27, 2026): split each
-       side into its written segments and keep every distinct
-       segment once, so merging back and forth never multiplies
-       an "also written" block. */
-    const segments = t => String(t || '')
-      .split(/\n\n— also written on the other device:\n/)
-      .map(x => x.trim()).filter(Boolean);
-    for (const k of Object.keys(inc || {})) {
-      if (typeof cur[k] === 'string' && typeof inc[k] === 'string' &&
-          cur[k].trim() && inc[k].trim() && cur[k] !== inc[k]) {
-        const mine = segments(cur[k]);
-        const extra = segments(inc[k]).filter(x => !mine.includes(x));
-        if (extra.length) {
-          out[k] = mine[0] + mine.slice(1).concat(extra)
-            .map(x => '\n\n— also written on the other device:\n' + x).join('');
-        }
-      }
-    }
-    return out;
-  }
-  function mergeState(curRaw, incRaw) {
-    const cur = cleanState(curRaw), inc = cleanState(incRaw);
-    const out = cleanState(cur);
-    out.i = Math.max(cur.i || 0, inc.i || 0);
-    out.done = [...new Set([...(cur.done || []), ...(inc.done || [])])].sort((a, b) => a - b);
-    const further = (inc.i || 0) > (cur.i || 0) ? inc : cur;
-    for (const k of ['food', 'water', 'wonder', 'faith', 'hope', 'love', 'pace', 'guideLens']) out[k] = further[k];
-    for (const k of ['journal', 'reflections', 'togetherWhy', 'newHeart', 'gathered',
-                     'roadEncounters', 'remember', 'exchanges', 'gatheredGame', 'reflectionGrace']) {
-      out[k] = mergeObj(cur[k] || {}, inc[k] || {});
-    }
-    /* Clock-skew guard: order follows the road (milestone),
-       never the device clock — dates stay as written, so a
-       wrong clock cannot scramble the journal. Dedupe ignores
-       date, so round-trip merges never multiply entries. */
-    const jKey = e => (e && e.milestone) + '|' + String((e && e.text) || '').trim();
-    const seenJ = new Set(out.familyJournal.map(jKey));
-    for (const e of inc.familyJournal) if (!seenJ.has(jKey(e))) { seenJ.add(jKey(e)); out.familyJournal.push(e); }
-    out.familyJournal.sort((a, b) =>
-      ((a && a.milestone) || 0) - ((b && b.milestone) || 0));
-    const seenC = new Set(out.chronicle.map(e => e.kind + '|' + e.text));
-    for (const e of inc.chronicle) {
-      const k = e.kind + '|' + e.text;
-      if (!seenC.has(k)) { seenC.add(k); out.chronicle.push(e); }
-    }
-    out.familyNames = [...new Set([...cur.familyNames, ...inc.familyNames])];
-    return cleanState(out);
-  }
   function applyRoot(root, merge) {
     const incomingProfiles = (Array.isArray(root.profiles) ? root.profiles : [])
       .filter(x => x && typeof x.name === 'string' && x.name.trim())
@@ -2781,7 +2881,9 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       ROOT.activeProfile = ROOT.profiles.length ? ROOT.profiles[0].id : null;
     }
     if (ROOT.mode === 'solo' && !ROOT.profiles.length) ROOT.mode = 'family';
-    bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
+    bindState(); viewI = S.i;
+    if (!merge) forceNextSave = true;
+    save(); render(); scrollTo(0, 0);
   }
   function confirmRestore(data) {
     const root = data && data.app === 'adventure-bible-trail' && data.root && typeof data.root === 'object'
@@ -2907,7 +3009,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     p.backdrop.querySelector('[data-fresh-yes]').addEventListener('click', () => {
       ROOT = {mode: 'family', theme: ROOT.theme, family: freshState(),
         profiles: [], activeProfile: null};
-      bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
+      bindState(); viewI = S.i; forceNextSave = true; save(); render(); scrollTo(0, 0);
       p.close();
       if (status) status.textContent = 'Fresh trail \u2713 — this device is cleared and ready.';
     });
@@ -2921,7 +3023,12 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     }
     const last = localStorage.getItem('trailLastBackup');
     if (last && status && !status.textContent) {
-      status.textContent = 'Last backup exported on this device: ' + last + '.';
+      const when = Date.parse(last);
+      const clockOff = !when || when > Date.now() + 86400000 ||
+        new Date(when).getFullYear() < 2024;
+      status.textContent = clockOff
+        ? 'Last backup date here looks off (' + last + ') — this device\'s clock may be wrong. The backup file itself is still good; check the clock, then export again so dates tell the truth.'
+        : 'Last backup exported on this device: ' + last + '.';
     }
   } catch (e) {}
 })();
@@ -3249,5 +3356,44 @@ document.addEventListener('input', e => {
   if (btn) btn.addEventListener('click', () => {
     bar.hidden = true;
     try { localStorage.setItem('trailInAppBannerSeen', '1'); } catch (e) {}
+  });
+})();
+
+/* Multi-tab + private-window guards (Gemini cons Dec 27, 2026). */
+(function tabGuards() {
+  const bar = document.getElementById('tabBanner');
+  addEventListener('storage', e => {
+    if (e.key !== 'trail' || !e.newValue || e.newValue === lastSavedPayload) return;
+    if (bar) bar.hidden = false;
+  });
+  const mergeBtn = document.getElementById('tabBannerMerge');
+  if (mergeBtn) mergeBtn.addEventListener('click', () => {
+    save(); viewI = Math.min(viewI, TRAIL.length - 1); render();
+    if (bar) bar.hidden = true;
+  });
+  const keepBtn = document.getElementById('tabBannerKeep');
+  if (keepBtn) keepBtn.addEventListener('click', () => { if (bar) bar.hidden = true; });
+  /* Private/Incognito amnesia: storage that wipes on close.
+     Heuristic only — tiny quota or blocked writes — and the
+     banner says "looks like", never claims certainty. */
+  const pbar = document.getElementById('privateBanner');
+  if (!pbar) return;
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('trailPrivateSeen') === '1'; } catch (e) {}
+  if (dismissed) return;
+  const show = () => { pbar.hidden = false; };
+  try {
+    localStorage.setItem('trailProbe', '1');
+    localStorage.removeItem('trailProbe');
+  } catch (e) { show(); }
+  if (navigator.storage && navigator.storage.estimate) {
+    navigator.storage.estimate().then(est => {
+      if (est && est.quota && est.quota < 120 * 1024 * 1024) show();
+    }).catch(() => {});
+  }
+  const pclose = document.getElementById('privateBannerClose');
+  if (pclose) pclose.addEventListener('click', () => {
+    pbar.hidden = true;
+    try { sessionStorage.setItem('trailPrivateSeen', '1'); } catch (e) {}
   });
 })();

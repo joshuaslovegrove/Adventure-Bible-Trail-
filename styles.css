@@ -150,3 +150,20 @@ html{scroll-padding-bottom:calc(var(--kb-inset) + 96px)}
 body{overscroll-behavior-x:none}
 .popup-backdrop{touch-action:pan-y;overscroll-behavior:contain}
 .first-walk{border:2px solid var(--acc,#c9a227)}
+
+/* trail-v38: large system text (Dynamic Type / 150% scaling)
+   must wrap, never clip — pills grow, grids shrink to one
+   column on narrow screens, dots wrap. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.pill,.points li,.hint,.tag{overflow-wrap:break-word}
+.pill{touch-action:manipulation}
+.seed-grid,.footer-pills,.header-controls,.gather-grid{min-width:0}
+.seed,.footer-pill,.header-controls .pill{min-width:0}
+.dot{flex:0 0 auto}
+.popup h2{overflow-wrap:break-word}
+@media(max-width:380px){
+  .footer-pills{grid-template-columns:1fr}
+  .seed-grid{grid-template-columns:1fr}
+  .milestone-nav{grid-template-columns:1fr}
+  .popup{padding:16px}
+}

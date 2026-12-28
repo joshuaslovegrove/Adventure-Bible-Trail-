@@ -15,6 +15,8 @@
 try{var r=JSON.parse(localStorage.getItem('trail')||'{}');
 if(r.theme==='light')document.body.className='light';}catch(e){}</script>
 <div class="inapp-banner" id="updateBanner" hidden role="status">Trail updated — a new version is ready. Your saved place and journal stay. <button class="pill" id="updateRefreshBtn" type="button">Refresh</button> <button class="pill" id="updateLaterBtn" type="button">Later</button></div>
+<div class="inapp-banner" id="tabBanner" hidden role="status">The Trail changed in another tab on this device. Bring both together so neither tab overwrites the other's words — merging also happens on your next save either way. <button class="pill" id="tabBannerMerge" type="button">Bring both together</button> <button class="pill" id="tabBannerKeep" type="button">Keep walking here</button></div>
+<div class="inapp-banner" id="privateBanner" hidden role="status">This window looks private or Incognito — that storage wipes when the window closes, trail and journal with it. Walk in a normal window, or Export a backup before closing. <button class="pill" id="privateBannerClose" type="button">Got it</button></div>
 <div class="inapp-banner" id="inAppBanner" hidden role="status">Opened inside another app — your trail place may not stick here. Tap ⋯ and choose <strong>Open in browser</strong> so progress and journal stay saved. <button class="pill" id="inAppBannerClose" type="button">Got it</button></div>
 <header>
   <h1>🧭 Adventure Bible Trail</h1>
@@ -63,6 +65,8 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <li>Anyone who opens the Trail on this device can read the journal here — there is no lock.</li>
         <li>Export backup offers full, password-encrypted, or progress-only (no journal words). Import can merge two devices or replace. Test backup file proves a saved backup opens, changing nothing.</li>
         <li>Browsers can clear saved data after long non-use, especially Safari — export now and then.</li>
+        <li>Private or Incognito windows wipe their storage on close — walk in a normal window, or export before closing.</li>
+        <li>Two tabs open merge their words on save; neither silently overwrites the other.</li>
         <li>Backup files land in Downloads — on iPhone, Files app, then Downloads.</li>
       </ul>
       <div class="pill-row">
@@ -85,7 +89,14 @@ if(r.theme==='light')document.body.className='light';}catch(e){}</script>
         <li>No account: copy the starter — it carries the Trail link — and paste it wherever you can reach Joshua.</li>
         <li>GitHub forms need a free GitHub account; requests there are public.</li>
         <li>Never post your journal or private details.</li>
+        <li>Offline when you spot something? Write it in the saved note below — it stays on this device and rides the copied starter when you are back online.</li>
       </ul>
+      <label>Saved request note (stays on this device)
+        <textarea id="requestNote" rows="3" placeholder="Book, milestone, what happened…"></textarea>
+      </label>
+      <div class="pill-row">
+        <button class="pill" id="requestNoteClear" type="button">Clear saved note</button>
+      </div>
       <div class="pill-row">
         <button class="pill" id="requestCopyBtn" type="button">Copy request starter</button>
         <a class="pill" href="https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose" target="_blank" rel="noopener">Trail request forms</a>

@@ -161,6 +161,10 @@
   - The Trail PWA adds no permission of its own beyond the browser.
 - Unsupported browsers get a plain note on the pill.
 - Reading and typing always work.
+- **Pace · Gentle / Steady / Brisk** beside Listen, remembered on the device — browser voices vary, so the family picks a pace it can follow.
+- Listen prefers an on-device voice so it can read offline; with no offline voice ready it says so plainly.
+- Speak stops Listen before opening the microphone, so the Trail never transcribes its own speaker into a journal.
+- Name fields refuse contact-card autofill — a walker's name is not an address book entry.
 
 ## Pills and Points
 
@@ -290,6 +294,13 @@
 - Original code and editorial text: MIT (see LICENSE).
 
 ## Changelog
+
+- `trail-v43-voice-guards` (Dec 27, 2026) — Gemini friction on v42:
+  - Listen pace: Gentle / Steady / Brisk beside every Listen pill, remembered on the device; changing pace mid-reading restarts at the new pace so the family hears it at once.
+  - Listen prefers a voice that lives on the device for offline reading; no offline voice ready is named plainly instead of silent failure.
+  - Speak stops Listen before the microphone opens (with a short breath for the speaker tail), so Scripture read aloud is never transcribed into the family journal.
+  - Solo and family name fields refuse contact-card autofill (autocomplete off, non-contact names, password-manager ignore markers).
+  - Verse text and saved keys untouched; older saves/backups still restore.
 
 - `trail-v42-reading-guards` (Dec 27, 2026) — Gemini friction on v41:
   - Hard biblical names are said plainly by Listen — a spoken respelling help only; the printed BSB words never change.

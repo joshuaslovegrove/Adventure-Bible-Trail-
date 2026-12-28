@@ -148,6 +148,29 @@ function spokenText(text){
   return String(text).replace(/[A-Za-z]+/g, w =>
     TRAIL_PRONOUNCE[w] || TRAIL_PRONOUNCE[w[0].toUpperCase()+w.slice(1)] || w);
 }
+/* trail-v43: Listen pace is the family's choice, remembered on
+   this device — browser voices vary from rapid to robotic, so
+   Gentle / Steady / Brisk stands beside every Listen pill. */
+const LISTEN_PACES = [
+  {id:'gentle', label:'Gentle', rate:0.82},
+  {id:'steady', label:'Steady', rate:0.95},
+  {id:'brisk', label:'Brisk', rate:1.08}
+];
+function listenPace() {
+  let id = 'steady';
+  try { id = localStorage.getItem('trailListenPace') || 'steady'; } catch (e) {}
+  return LISTEN_PACES.find(p => p.id === id) || LISTEN_PACES[1];
+}
+function pickListenVoice() {
+  /* Prefer a voice that lives on the device, so Listen still
+     can read offline at camp; a network voice is second choice. */
+  try {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const en = voices.filter(v => /^en/i.test(v.lang || ''));
+    return en.find(v => v.localService) || en.find(v => v.default) ||
+      en[0] || voices.find(v => v.localService) || null;
+  } catch (e) { return null; }
+}
 let activeListenBtn = null;
 let activeListenToken = 0;
 let activeRecognition = null;
@@ -161,7 +184,12 @@ function voiceRowHTML(listenLabel, withSpeak) {
         '<button class="pill" data-listen' + (LISTEN_OK ? '' : ' disabled') + '>▶ Listen' +
         (listenLabel === true ? '' : ' · ' + esc(listenLabel)) +
         (LISTEN_OK ? '' : '<small>not available in this browser — reading works here</small>') +
-        '</button></div>'
+        '</button>' +
+        (LISTEN_OK
+          ? '<button class="pill" data-listen-pace aria-label="Listen pace — tap to change">' +
+            'Pace · ' + listenPace().label + '</button>'
+          : '') +
+        '</div>'
       : '') +
     (withSpeak && SPEAK_OK ? pointsHTML(SPEAK_PRIVACY_POINTS.map(esc), 'hint') : '') +
     (withSpeak
@@ -185,8 +213,9 @@ function wireListen(backdrop, text) {
   const btn = backdrop.querySelector('[data-listen]');
   if (!btn || !LISTEN_OK) return;
   btn.dataset.listenLabel = btn.innerHTML;
-  btn.addEventListener('click', () => {
-    if (activeListenBtn === btn) { stopListening(); return; }
+  const status = backdrop.querySelector('[data-voice-status]');
+  const setStatus = msg => { if (status) status.textContent = msg; };
+  const start = () => {
     stopListening();
     stopDictation();
     const token = ++activeListenToken;
@@ -194,18 +223,41 @@ function wireListen(backdrop, text) {
     if (!spoken) return;
     const utter = new window.SpeechSynthesisUtterance(spokenText(spoken)); /* spoken respelling only; printed BSB unchanged */
     utter.lang = 'en-US';
-    utter.rate = 0.95;
+    utter.rate = listenPace().rate;
+    const voice = pickListenVoice();
+    if (voice) utter.voice = voice;
+    else if (!navigator.onLine) {
+      setStatus('No offline voice is ready in this browser — reading works here, and Listen may work once you are back online or a device voice is installed.');
+    }
     const done = () => {
       if (token !== activeListenToken) return;
       activeListenBtn = null;
       btn.innerHTML = btn.dataset.listenLabel;
     };
     utter.onend = done;
-    utter.onerror = done;
+    utter.onerror = e => {
+      const code = e && e.error;
+      if (token === activeListenToken && code && code !== 'canceled' && code !== 'interrupted') {
+        setStatus('Listen could not speak here — the browser voice may be unavailable offline. Reading works here.');
+      }
+      done();
+    };
     activeListenBtn = btn;
     btn.textContent = '■ Stop';
     try { window.speechSynthesis.speak(utter); }
     catch (e) { done(); }
+  };
+  btn.addEventListener('click', () => {
+    if (activeListenBtn === btn) { stopListening(); return; }
+    start();
+  });
+  const paceBtn = backdrop.querySelector('[data-listen-pace]');
+  if (paceBtn) paceBtn.addEventListener('click', () => {
+    const next = LISTEN_PACES[(LISTEN_PACES.indexOf(listenPace()) + 1) % LISTEN_PACES.length];
+    try { localStorage.setItem('trailListenPace', next.id); } catch (e) {}
+    paceBtn.textContent = 'Pace · ' + next.label;
+    setStatus('Listen pace: ' + next.label + ' — remembered on this device.');
+    if (activeListenBtn === btn) start(); /* hear the new pace at once */
   });
 }
 function stopDictation() {
@@ -227,6 +279,9 @@ function wireDictation(backdrop, textarea) {
   const setStatus = msg => { if (status) status.textContent = msg; };
   btn.addEventListener('click', () => {
     if (activeSpeakBtn === btn) { stopDictation(); setStatus('Stopped. Your words so far are in the note.'); return; }
+    /* trail-v43: Listen stops before Speak opens the mic, so the
+       device never transcribes its own speaker into the journal. */
+    const wasListening = !!activeListenBtn;
     stopListening();
     stopDictation();
     let rec;
@@ -239,7 +294,8 @@ function wireDictation(backdrop, textarea) {
     activeRecognition = rec;
     activeSpeakBtn = btn;
     btn.textContent = '■ Stop speaking';
-    setStatus('Listening… speak now. Tap Stop speaking when you are done. ' +
+    setStatus((wasListening ? 'Listen stopped, so Speak hears only you. ' : '') +
+      'Listening… speak now. Tap Stop speaking when you are done. ' +
       'Your browser may ask for microphone permission.');
     rec.onresult = e => {
       let finalText = '';
@@ -293,11 +349,17 @@ function wireDictation(backdrop, textarea) {
         }
       }
     };
-    try { rec.start(); }
-    catch (e) {
-      stopDictation();
-      setStatus('Speak could not start here — typing works.');
-    }
+    /* A short breath after Listen stops lets the speaker tail
+       die before the mic opens; tapping Stop in between wins. */
+    const begin = () => {
+      if (activeRecognition !== rec) return;
+      try { rec.start(); }
+      catch (e) {
+        stopDictation();
+        setStatus('Speak could not start here — typing works.');
+      }
+    };
+    if (wasListening) setTimeout(begin, 250); else begin();
   });
 }
 function stopVoice() { stopListening(); stopDictation(); }
@@ -1370,7 +1432,7 @@ function familyNamesPopup() {
           'Add names and the roles start taking turns by name.'
         ], 'hint')) +
     '<p class="teach">Add a family name</p>' +
-    '<input id="familyName" type="text" maxlength="24" autocomplete="off" ' +
+    '<input id="familyName" name="trail-family-walker" type="text" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" data-1p-ignore data-lpignore="true" ' +
     'placeholder="Type a name…" aria-label="New family name">' +
     '<div class="pill-row final-row"><button class="pill primary" data-add-family-name>Add name</button></div>' +
     '<p class="hint" data-family-name-note></p>');
@@ -2094,7 +2156,7 @@ function profilePopup() {
       '<small>Milestone ' + Math.min(prof.state.i + 1, total) + ' of ' + total +
       (prof.state.i >= total ? ' · Whole Bible complete 🎉' : '') + '</small></button>').join('') +
     '<p class="teach">Add a kid</p>' +
-    '<input id="profileName" type="text" maxlength="24" autocomplete="off" ' +
+    '<input id="profileName" name="trail-solo-walker" type="text" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" data-1p-ignore data-lpignore="true" ' +
     'placeholder="Type a name…" aria-label="New solo profile name">' +
     '<div class="pill-row"><button class="pill primary" data-add-profile>Add name &amp; walk</button></div>' +
     '<p class="hint" data-profile-note></p>' +
@@ -2330,6 +2392,9 @@ function guidePopup() {
     ]],
     ['Speak & Listen', [
       'Listen pills read aloud with your browser or device voice.',
+      'Pace beside Listen — Gentle, Steady, or Brisk — is remembered on this device; browser voices vary, so pick the pace your family can follow.',
+      'Listen prefers a voice that lives on the device, so it can still read offline; if no offline voice is ready, it says so plainly and reading works here.',
+      'Speak stops Listen first, so the microphone never writes the Trail’s own voice into your journal.',
       'Hard biblical names are said plainly by Listen — a spoken help only; the printed BSB words never change.',
       'They read the story, verse, deep-dive choices, talk-together questions, and reflection prompt.',
       'Speak pills dictate into journal, reflection, and together-why notes.',
@@ -3762,6 +3827,9 @@ document.addEventListener('input', e => {
     el.dataset.trailNameSafe='1';
     el.setAttribute('autocorrect','off');
     el.setAttribute('spellcheck','false');
+    /* trail-v43: no contact-card autofill over name fields —
+       a walker's name is not an address book entry. */
+    if(tag==='input')el.setAttribute('autocomplete','off');
     el.setAttribute('autocapitalize',(el.id==='profileName'||el.id==='familyName')?'words':'sentences');
   }
   document.querySelectorAll('textarea,input[type="text"]').forEach(nameSafe);

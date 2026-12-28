@@ -526,3 +526,36 @@
 - Grace rehearsal: journal privacy stated before writing (anyone
   using this device can open journals — no lock), on the journal
   and Evening Camp surfaces themselves.
+
+## Outward trail-v48-outward (Meta Dec 27, 2026)
+
+- Grace rehearsal finished in words: accessibility walk named in
+  Guide (reading order, focus return, large text, reduced motion,
+  forced colors, 56px targets, states in words never color alone);
+  update migration named (additive keys, journals never rewritten,
+  incomplete update never activates); browser eviction named as a
+  behavioral road — install if offered, back up before a long
+  pause, device copy is one copy, never the only copy.
+- Chain of custody published: Trail verses pulled from the Radar
+  BSB bundle, diffed verse by verse against bereanbible.com/bsb.txt
+  (source SHA-256
+  `2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96`,
+  Dec 23–26, 2026, 0 mismatches); no upstream release number was
+  recorded, so none is claimed. Self-verification ceiling named:
+  an independent checker run published elsewhere is invited, not
+  yet claimed. Archival road: download this repo as a zip and open
+  `index.html` from the unzipped folder — the Trail walks from
+  files, with backup import/export unchanged, if the host vanishes.
+- Undo scope guarded: Undo this import lives until used or the
+  next import replaces it; its snapshot sits on the device and
+  storage pressure could evict it. Walking or writing after an
+  import makes undo ask first, naming that new steps would roll
+  back too, with Keep walking as the primary road.
+- Hard places and reflection care: difficult texts included,
+  narration neither graphicizes nor sanitizes, prompts open to
+  correction by outside readers across traditions; journal and
+  Evening Camp surfaces name a trusted-adult road when a
+  reflection touches sorrow or fear — the journal cannot answer
+  back, and no surveillance is added.
+- Name note: Adventure Bible Trail is descriptive; no trademark
+  is claimed, and a name check stands before any print run.

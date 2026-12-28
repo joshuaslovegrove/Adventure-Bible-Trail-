@@ -1940,7 +1940,7 @@ function journalPopup(m) {
       '<p class="hint">Trail journal prompt — a Radar question, not Scripture.</p>' +
       '<p>' + esc(m.journal) + '</p>' +
       voiceRowHTML('prompt', true) +
-      '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock.</p>' +
+      '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock. If a reflection touches sorrow or fear, talk with a trusted adult too — this journal cannot answer back.</p>' +
       '<textarea id="note" placeholder="Write a line or two…" aria-label="Trail journal note">' +
       esc(S.journal[viewI] || '') + '</textarea>' +
       pointsHTML(['Saved on this device as you write.'], 'hint') +
@@ -1964,7 +1964,7 @@ function journalPopup(m) {
     '<p class="hint">Trail family journal prompt — our words, not Scripture.</p>' +
     '<p>Talk together: ' + esc(m.journal) + '</p>' +
     voiceRowHTML('prompt', true) +
-    '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock.</p>' +
+    '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock. If a reflection touches sorrow or fear, talk with a trusted adult too — this journal cannot answer back.</p>' +
       '<textarea id="note" placeholder="Write the family’s line or two…" aria-label="Family journal note">' +
     esc(S.journal[journalI] || '') + '</textarea>' +
     whoAttributionHTML('Shared by', S.journalWho[journalI] || []) +
@@ -2054,7 +2054,7 @@ function reflectionPopup(m) {
         : 'What do you remember from these four stops? Which verse stayed with you, and why?')) + '</p>' +
     paceHTML() +
     voiceRowHTML('reflection', true) +
-    '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock.</p>' +
+    '<p class="hint">Before you write: journals on this device can be opened by anyone using this device — there is no lock. If a reflection touches sorrow or fear, talk with a trusted adult too — this journal cannot answer back.</p>' +
     '<textarea id="reflectionNote" placeholder="Write a line or two… (optional)" aria-label="Trail reflection note">' +
     esc(S.reflections[viewI] || '') + '</textarea>' +
     (isFamily() ? whoAttributionHTML('Who remembered with us?', S.reflectionWho[viewI] || []) : '') +
@@ -2337,7 +2337,8 @@ function guidePopup() {
       'The card names your place two ways: milestone in this era, and Trail stop of 484 — the next faithful step is this one stop, not the mountain.',
       'Evening Camp has a Later road: your words save as you write, and the reflection waits without guilt.',
       'Later is never a debt: no count of unfinished reflections stands anywhere, and returning to one is an offer, never a bill.',
-      'Reading ahead on the Era map never advances your trail progress — viewing and walking stay separate.'
+      'Reading ahead on the Era map never advances your trail progress — viewing and walking stay separate.',
+      'Walking with low vision or a screen reader: seeds stand in reading order, closing a window returns focus to its pill, large system text grows pills instead of clipping them, reduced-motion and forced-colors settings are respected, tap targets are 56px, and saved, tested, and offline states are named in words, never color alone.'
     ]],
     ['Solo or family', [
       'Family mode is shared and needs no name.',
@@ -2534,7 +2535,9 @@ function guidePopup() {
       'Deleted a long reflection by accident? An Undo last edit pill appears under the note — one tap brings the words back.',
       'A backup renamed by WhatsApp or email still opens here — pick the file anyway; the Trail reads what is inside, not the name.',
       'Merge shows its work: after merging, a plain report names notes kept both, names merged or added, and further progress kept — nothing is quietly chosen away.',
-      'Test backup limit: a passed test proves the file opens here today, not that the password will be remembered or the file found years later.'
+      'Test backup limit: a passed test proves the file opens here today, not that the password will be remembered or the file found years later.',
+      'Device copy is one copy, never the only copy: install the Trail if your browser offers it, export a backup before a long pause, and keep that file somewhere else — a browser can evict an unused site however careful the Trail is.',
+      'Undo this import lives until you use it or the next import replaces it; its snapshot sits on this device, so storage pressure could evict it — export a backup for a copy that outlives the device. Undoing after walking further asks first, because those new steps would roll back too.'
     ]],
     ['Whole-Bible map', [
       'All 66 books are loaded and playable.',
@@ -2555,7 +2558,11 @@ function guidePopup() {
       'Where checking stops, named plainly: the check proves the shipped verses match the pinned BSB bundle; it cannot prove a future edit — the checksum changes if a word does.',
       'Check it without trusting the Trail: scripts/check-verses.mjs in the public repo is a standalone no-dependency checker — defined bytes (UTF-8, ref and verse in road order), checksum, and reference-by-reference byte check against a BSB bundle you supply.',
       'One whole verse is still one verse: selection frames meaning, so every seed names it — read around it anytime. Headings and footnotes are not quoted; the words are the verse itself.',
-      'Encrypted backups are published too: PBKDF2-SHA256 310,000 rounds into AES-GCM-256, and scripts/decrypt-backup.mjs opens one outside the Trail with only the password.'
+      'Encrypted backups are published too: PBKDF2-SHA256 310,000 rounds into AES-GCM-256, and scripts/decrypt-backup.mjs opens one outside the Trail with only the password.',
+      'Chain of custody, plainly: Trail verses were pulled from the Radar BSB bundle, itself diffed verse by verse against bereanbible.com/bsb.txt (source SHA-256 2ac3af1d…ca96, diffed Dec 23–26, 2026, 0 mismatches); no upstream release number was recorded, so none is claimed.',
+      'Self-verification has a ceiling: checker and data live in the same repo. An independent person running scripts/check-verses.mjs and publishing the result somewhere Joshua does not control breaks that ceiling — that witness is invited, not yet claimed.',
+      'Hard places: difficult texts stand included, narration neither graphicizes nor sanitizes, and prompts are Trail words open to correction — outside readers across traditions are the audit no checker can run.',
+      'Name note: Adventure Bible Trail is a descriptive name; no trademark is claimed here, and a name check stands before any print keepsake run.'
     ]],
     ['Radar for Truth', [
       'The Trail and Radar for Truth read the same exact BSB text.',
@@ -2586,7 +2593,9 @@ function guidePopup() {
       'Read-aloud sitting: the footer Offline pill holds Keep screen awake, so the phone does not auto-lock while kids talk. Tap it off when done.',
       'A back-swipe while a window is open closes that window — it does not leave the Trail mid-reflection.',
       'Scripture here is marked do-not-translate, so browser auto-translation cannot mangle the exact BSB wording.',
-      'Looks like a plain article with no buttons? Your browser Reader View is on — turn Reader View off in the address bar and the Trail controls return. Nothing was lost.'
+      'Looks like a plain article with no buttons? Your browser Reader View is on — turn Reader View off in the address bar and the Trail controls return. Nothing was lost.',
+      'Updating mid-era: new versions carry old progress forward with additive saved keys — journals and words are never rewritten by an update, and an incomplete update never activates, so the old version keeps walking whole.',
+      'Before a long pause, export a backup: an unused site can be evicted by the browser, and the device copy should never be the only copy.'
     ]],
     ['Make a request', [
       'Idea, problem, or question — two roads, pick either.',
@@ -3232,12 +3241,29 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
       added.length ? 'Names that will be added: ' + added.join(', ') + '.' : 'No new solo names will be added.',
       'Progress keeps the further walk from either side. The clock never chooses words, so a wrong clock cannot overwrite newer words.',
       'Keeping both also means notes or names deleted here can return from an old backup — delete again after merging, or choose Replace.',
-      'After merging, an Undo this import road can put this device back exactly as it was.'
+      'After merging, an Undo this import road can put this device back exactly as it was. Undo lives until used or the next import replaces it; walking further first makes undo ask, since new steps would roll back too.'
     ];
   }
   function stashUndo() {
     try { localStorage.setItem('trailPreImportUndo',
       JSON.stringify({at: new Date().toISOString(), root: ROOT})); } catch (e) {}
+  }
+  /* Meta outward Dec 27, 2026: undo scope named and guarded.
+     Undo lives until used or the next import replaces it; if
+     the family walked further after importing, undo asks
+     first because those new steps would roll back too. */
+  function markUndoPostState() {
+    try {
+      const rec = JSON.parse(localStorage.getItem('trailPreImportUndo') || 'null');
+      if (rec) { rec.post = JSON.stringify(ROOT);
+        localStorage.setItem('trailPreImportUndo', JSON.stringify(rec)); }
+    } catch (e) {}
+  }
+  function undoWouldRollBackNewSteps() {
+    try {
+      const rec = JSON.parse(localStorage.getItem('trailPreImportUndo') || 'null');
+      return !!(rec && rec.post && rec.post !== JSON.stringify(ROOT));
+    } catch (e) { return false; }
   }
   function undoImport() {
     try {
@@ -3309,7 +3335,7 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
     if (ROOT.mode === 'solo' && !ROOT.profiles.length) ROOT.mode = 'family';
     bindState(); viewI = S.i;
     if (!merge) forceNextSave = true;
-    save(); render(); scrollTo(0, 0);
+    save(); markUndoPostState(); render(); scrollTo(0, 0);
   }
   function confirmRestore(data) {
     const root = data && data.app === 'adventure-bible-trail' && data.root && typeof data.root === 'object'
@@ -3367,9 +3393,21 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
             bd.querySelector('[data-merge-ok]').addEventListener('click', close);
             bd.querySelector('[data-merge-undo]').addEventListener('click', () => {
               close();
-              if (status) status.textContent = undoImport()
+              const doUndo = () => { if (status) status.textContent = undoImport()
                 ? 'Import undone \u2713 — this device is back exactly as it was before.'
-                : 'Undo copy not found — nothing was changed by trying.';
+                : 'Undo copy not found — nothing was changed by trying.'; };
+              if (!undoWouldRollBackNewSteps()) { doUndo(); return; }
+              const q = openPopup('Undo would roll back new steps',
+                pointsHTML([
+                  'You walked or wrote after this import.',
+                  'Undo restores the exact pre-import device, so those new steps and words would roll back too.',
+                  'Export a backup first if you want to keep them.'
+                ]) +
+                '<div class="pill-row final-row"><button class="pill primary" data-undo-no>Keep walking as is</button>' +
+                '<button class="pill" data-undo-yes>Yes, undo anyway</button></div>');
+              if (!q) return;
+              q.backdrop.querySelector('[data-undo-no]').addEventListener('click', q.close);
+              q.backdrop.querySelector('[data-undo-yes]').addEventListener('click', () => { q.close(); doUndo(); });
             });
           }});
       }
@@ -3396,6 +3434,24 @@ document.querySelectorAll('[data-footer-pill]').forEach(btn => {
   imp.addEventListener('click', () => { pendingTest = false; file.click(); });
   const testBtn = document.getElementById('backupTestBtn');
   if (testBtn) testBtn.addEventListener('click', () => { pendingTest = true; file.click(); });
+  const undoBtn = document.getElementById('backupUndoBtn');
+  if (undoBtn) undoBtn.addEventListener('click', () => {
+    const doUndo = () => { if (status) status.textContent = undoImport()
+      ? 'Import undone \u2713 — this device is back exactly as it was before.'
+      : 'No undo copy stands here — nothing was changed by trying. Undo lives until used or the next import replaces it.'; };
+    if (!undoWouldRollBackNewSteps()) { doUndo(); return; }
+    const q = openPopup('Undo would roll back new steps',
+      pointsHTML([
+        'You walked or wrote after this import.',
+        'Undo restores the exact pre-import device, so those new steps and words would roll back too.',
+        'Export a backup first if you want to keep them.'
+      ]) +
+      '<div class="pill-row final-row"><button class="pill primary" data-undo-no>Keep walking as is</button>' +
+      '<button class="pill" data-undo-yes>Yes, undo anyway</button></div>');
+    if (!q) return;
+    q.backdrop.querySelector('[data-undo-no]').addEventListener('click', q.close);
+    q.backdrop.querySelector('[data-undo-yes]').addEventListener('click', () => { q.close(); doUndo(); });
+  });
   file.addEventListener('change', async () => {
     const f = file.files && file.files[0]; file.value = '';
     if (f && f.size > 8388608) {

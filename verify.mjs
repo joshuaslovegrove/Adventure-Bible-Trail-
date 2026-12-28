@@ -542,7 +542,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v47-outside-proof') &&
+  sw.includes('trail-v48-outward') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -633,7 +633,7 @@ ok('tab guards trail-v38',
   css.includes('text-size-adjust:100%'));
 ok('recovery guards trail-v39',
   readme.includes('trail-v39-recovery-guards') &&
-  sw.includes('trail-v47-outside-proof') &&
+  sw.includes('trail-v48-outward') &&
   app.includes('trailCorruptRaw') &&
   index.includes('id="corruptBanner"') &&
   app.includes('never') && app.includes('silently reset') &&
@@ -645,7 +645,7 @@ ok('recovery guards trail-v39',
   app.includes('Undo last edit'));
 ok('keepsake guards trail-v40',
   readme.includes('trail-v40-keepsake-guards') &&
-  sw.includes('trail-v47-outside-proof') && sw.includes('ignoreSearch:true') &&
+  sw.includes('trail-v48-outward') && sw.includes('ignoreSearch:true') &&
   index.includes('id="storageBanner"') && index.includes('blocking site storage') &&
   app.includes('trailMicBlocked') && app.includes('mic blocked') &&
   css.includes('color-scheme:dark') && index.includes('name="color-scheme"') &&
@@ -653,7 +653,7 @@ ok('keepsake guards trail-v40',
   app.includes('Back to current milestone'));
 ok('print access trail-v41',
   readme.includes('trail-v41-print-access') &&
-  sw.includes('trail-v47-outside-proof') && sw.includes('incomplete cache') &&
+  sw.includes('trail-v48-outward') && sw.includes('incomplete cache') &&
   sw.includes('caches.delete(C)') &&
   app.includes('data-keepsake-print') && app.includes('printing-keepsake') &&
   app.includes('keepsake-entry') &&
@@ -667,7 +667,7 @@ ok('print access trail-v41',
   index.includes('Names stay as you write them'));
 ok('reading guards trail-v42',
   readme.includes('trail-v42-reading-guards') &&
-  sw.includes('trail-v47-outside-proof') &&
+  sw.includes('trail-v48-outward') &&
   app.includes('TRAIL_PRONOUNCE') && app.includes('spokenText(spoken)') &&
   app.includes('printed BSB words never change') &&
   app.includes('orientationchange') && app.includes('reanchor') &&
@@ -676,7 +676,7 @@ ok('reading guards trail-v42',
   css.includes('overflow-x:hidden') && css.includes('@media(max-width:320px)'));
 ok('voice guards trail-v43',
   readme.includes('trail-v43-voice-guards') &&
-  sw.includes('trail-v47-outside-proof') &&
+  sw.includes('trail-v48-outward') &&
   app.includes('data-listen-pace') && app.includes('trailListenPace') &&
   app.includes('Gentle') && app.includes('pickListenVoice') &&
   app.includes('localService') && app.includes('No offline voice is ready') &&
@@ -686,7 +686,7 @@ ok('voice guards trail-v43',
   app.includes("setAttribute('autocomplete','off')"));
 ok('audio guards trail-v44',
   readme.includes('trail-v44-audio-guards') &&
-  sw.includes('trail-v47-outside-proof') &&
+  sw.includes('trail-v48-outward') &&
   app.includes('reconcileListenUI') && app.includes('listenWatchdog') &&
   app.includes('utter.onpause') && app.includes('utter.onresume') &&
   app.includes('▶ Resume') &&
@@ -694,7 +694,7 @@ ok('audio guards trail-v44',
   app.includes('Listen stopped when you left this tab') &&
   app.includes('never sits stuck on Stop over silence'));
 ok('visible grace trail-v45',
-  readme.includes('trail-v45-visible-grace') && sw.includes('trail-v47-outside-proof') &&
+  readme.includes('trail-v45-visible-grace') && sw.includes('trail-v48-outward') &&
   app.includes('in this era') && app.includes('Read anywhere — Era map') &&
   app.includes('Walk in order here. Read anywhere, anytime') &&
   app.includes('data-safety-line') && app.includes('trailBackupTested') &&
@@ -705,7 +705,7 @@ ok('verse list checksum pinned',
   'a56340a7175c88e784d4bb00bc4fbef48578f84ca344db2cd366f592ddea4043' &&
   all.every(m => !m.verse.includes('…')));
 ok('proof trail-v46',
-  readme.includes('trail-v46-proof') && sw.includes('trail-v47-outside-proof') &&
+  readme.includes('trail-v46-proof') && sw.includes('trail-v48-outward') &&
   readme.includes('a56340a7175c88e784d4bb00bc4fbef48578f84ca344db2cd366f592ddea4043') &&
   app.includes('Merge done — what was kept') && app.includes('nothing was quietly chosen away') &&
   app.includes('Test limit, plainly') && app.includes('Exact text & provenance') &&
@@ -716,7 +716,7 @@ ok('proof trail-v46',
   !/src="https?:/.test(index) && !index.includes('fonts.g'));
 
 ok('outside proof trail-v47',
-  readme.includes('trail-v47-outside-proof') && sw.includes('trail-v47-outside-proof') &&
+  readme.includes('trail-v47-outside-proof') && sw.includes('trail-v48-outward') &&
   app.includes('Merge preview — nothing has changed yet') &&
   app.includes('Undo this import') && app.includes('trailPreImportUndo') &&
   app.includes('The clock never chooses words') &&
@@ -727,5 +727,13 @@ ok('outside proof trail-v47',
   app.includes('scripts/check-verses.mjs') && app.includes('scripts/decrypt-backup.mjs') &&
   read('scripts/check-verses.mjs').includes('a56340a7175c88e784d4bb00bc4fbef48578f84ca344db2cd366f592ddea4043') &&
   read('scripts/decrypt-backup.mjs').includes('310000'));
+ok('outward trail-v48',
+  readme.includes('trail-v48-outward') && sw.includes('trail-v48-outward') &&
+  app.includes('never the only copy') && app.includes('Chain of custody, plainly') &&
+  app.includes('Self-verification has a ceiling') &&
+  app.includes('talk with a trusted adult') &&
+  app.includes('Undo would roll back new steps') && app.includes('undoWouldRollBackNewSteps') &&
+  app.includes('no trademark is claimed') &&
+  app.includes('56px, and saved, tested, and offline states are named in words'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

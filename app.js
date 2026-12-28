@@ -1900,11 +1900,15 @@ function guidePopup() {
       'The road runs Genesis to Revelation: 10 eras, 484 milestones, one continuous trail.',
       'Era map shows every era and book, and how many of its stops you have walked.',
       'There is no win condition and no game over — finishing is walking the whole Bible, at your pace.',
+      'Resting points: one milestone is a few minutes; four milestones reach an Evening Camp, about one family sitting; a finished book is a natural place to rest.',
+      'Short on time? Walk one milestone and stop — your place is kept, nothing is lost.',
       'Grace with setbacks. But the journey always continues.'
     ]],
     ['Solo or family', [
       'Family mode is shared and needs no name.',
       'One device, taking turns: pass it around the table, or read aloud together.',
+      'Bigger family? One reader holds the device and reads aloud; everyone else talks — no passing needed, fewer accidental taps.',
+      'Pick one journal keeper for the sitting so shared words are written once, by agreement.',
       'Family names are optional, added with the Family names pill.',
       'Names only assign role turns and optionally sign shared entries.',
       'One shared trail — never separate progress.',
@@ -2056,8 +2060,12 @@ function guidePopup() {
       'No account, no ads.',
       'Shared device, plainly: anyone who opens the Trail on this device can read the journal here — there is no lock.',
       'Keep a backup copy: Export backup in the footer below saves progress and journals to a file you keep.',
-      'Import backup in the footer restores that file on this or a new device.',
-      'Anyone with the backup file can read it — keep it somewhere private.',
+      'Export offers three roads: full backup, password-encrypted backup, or progress only with no journal words.',
+      'Encrypted backup: only your password opens it, and there is no reset road — keep the password somewhere safe, apart from the file.',
+      'Progress only shares where you have walked without sharing private journal words.',
+      'Import backup restores that file on this or a new device — replace this trail, or merge two devices\' words and progress together.',
+      'Anyone with a plain backup file can read it — keep it somewhere private.',
+      'Browsers, especially Safari on iPhone, can clear saved data after long non-use — export now and then, and after a book is finished.',
       'Clearing browser data or losing the device without a backup loses the trail here.',
       'One exception to nothing leaving the phone: optional Speak dictation.',
       'The browser speech service may send your voice to the browser maker.',
@@ -2091,11 +2099,13 @@ function guidePopup() {
       'The Trail works offline after your first visit.',
       'Milestones, verses, and journal prompts are saved on this device.',
       'The Open in Radar jump needs a connection unless Radar is already downloaded on this device.',
-      'Tip: open Radar once while online, then both apps walk offline together.'
+      'Tip: open Radar once while online, then both apps walk offline together.',
+      'The footer Offline section carries an Open Radar once pill for exactly that warm-up.',
+      'If you tap a Verse seed offline before Radar is saved here, the verse still stands in the Trail Verse seed — nothing is lost, open Radar later.'
     ]],
     ['Make a request', [
       'Idea, problem, or question — two roads, pick either.',
-      'No account: tap Copy request starter in the footer below, fill it in, and paste it where Joshua shared the Trail — Facebook, a text, or an email.',
+      'No account: tap Copy request starter in the footer below and fill it in — the starter carries the Trail link itself, so paste it wherever you can reach Joshua, even if a friend or church group shared the Trail with you.',
       'GitHub: request forms stand at github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose — GitHub asks for a free account, and requests there are public.',
       'Say the book and milestone, your phone, and what happened or what you wish for.',
       'Never post your journal or private details — a kid’s name is never needed.',
@@ -2439,6 +2449,7 @@ $('#guideBtn').addEventListener('click', guidePopup);
   const status = document.getElementById('requestCopyStatus');
   if (!btn) return;
   const starter = 'Adventure Bible Trail request\n' +
+    'Trail: https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/\n' +
     'Kind: idea / problem / question\n' +
     'Book and milestone:\n' +
     'Phone or computer:\n' +
@@ -2447,7 +2458,7 @@ $('#guideBtn').addEventListener('click', guidePopup);
     try {
       await navigator.clipboard.writeText(starter);
       if (status) status.textContent =
-        'Copied \u2713 — fill it in and paste it where Joshua shared the Trail.';
+        'Copied \u2713 — fill it in and paste it wherever you can reach Joshua; the starter carries the Trail link.';
     } catch (e) {
       if (status) status.textContent = starter;
     }
@@ -2471,24 +2482,150 @@ $('#guideBtn').addEventListener('click', guidePopup);
     } catch (e) { if (status) status.textContent = url; }
   });
   if (!exp || !imp || !file) return;
-  exp.addEventListener('click', () => {
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  async function deriveKey(password, salt) {
+    const base = await crypto.subtle.importKey('raw',
+      new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      {name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256'},
+      base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+  }
+  function stripWords(state) {
+    const c = cleanState(JSON.parse(JSON.stringify(state)));
+    c.journal = {}; c.reflections = {}; c.familyJournal = [];
+    c.togetherWhy = {}; c.chronicle = [];
+    c.talkWho = {}; c.reflectionWho = {}; c.journalWho = {}; c.newHeartWho = {};
+    return c;
+  }
+  function payloadFor(scope) {
     save();
-    const payload = {app: 'adventure-bible-trail', kind: 'trail-backup',
-      exportedAt: new Date().toISOString(), root: ROOT};
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+    const root = scope === 'progress'
+      ? {mode: ROOT.mode, theme: ROOT.theme, family: stripWords(ROOT.family),
+         profiles: ROOT.profiles.map(x => ({id: x.id, name: x.name, state: stripWords(x.state)})),
+         activeProfile: ROOT.activeProfile}
+      : ROOT;
+    return {app: 'adventure-bible-trail', kind: 'trail-backup', scope,
+      exportedAt: new Date().toISOString(), root};
+  }
+  function download(obj, name, msg) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'adventure-bible-trail-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    if (status) status.textContent = 'Backup saved \u2713 — keep the file somewhere private; anyone with it can read the journal.';
+    try { localStorage.setItem('trailLastBackup', new Date().toISOString().slice(0, 10)); } catch (e) {}
+    if (status) status.textContent = msg;
+  }
+  const stamp = () => new Date().toISOString().slice(0, 10);
+  exp.addEventListener('click', () => {
+    const p = openPopup('Export backup — pick one',
+      pointsHTML([
+        'Full backup: progress and journal words, plain file — anyone with it can read it.',
+        'Encrypted backup: same words, locked with a password only you know. No reset road.',
+        'Progress only: where you have walked, no journal words — safe to share a checkpoint.'
+      ]) +
+      '<div class="pill-row final-row">' +
+      '<button class="pill" data-exp-full>Full backup</button>' +
+      '<button class="pill primary" data-exp-enc>Encrypted backup</button>' +
+      '<button class="pill" data-exp-prog>Progress only</button></div>');
+    if (!p) return;
+    p.backdrop.querySelector('[data-exp-full]').addEventListener('click', () => {
+      download(payloadFor('full'), 'adventure-bible-trail-backup-' + stamp() + '.json',
+        'Backup saved \u2713 — keep the file somewhere private; anyone with it can read the journal.');
+      p.close();
+    });
+    p.backdrop.querySelector('[data-exp-prog]').addEventListener('click', () => {
+      download(payloadFor('progress'), 'adventure-bible-trail-progress-' + stamp() + '.json',
+        'Progress saved \u2713 — no journal words in this file.');
+      p.close();
+    });
+    p.backdrop.querySelector('[data-exp-enc]').addEventListener('click', () => {
+      p.close();
+      const q = openPopup('Encrypted backup',
+        pointsHTML([
+          'Pick a password you will remember — without it, nobody can open this file, not even the Trail.',
+          'There is no reset road. Keep the password apart from the file.'
+        ]) +
+        '<label>Password <input type="password" data-enc-pass autocomplete="new-password"></label>' +
+        '<label>Password again <input type="password" data-enc-pass2 autocomplete="new-password"></label>' +
+        '<p class="hint" data-enc-status role="status"></p>' +
+        '<div class="pill-row final-row"><button class="pill primary" data-enc-go>Save encrypted backup</button></div>');
+      if (!q) return;
+      q.backdrop.querySelector('[data-enc-go]').addEventListener('click', async () => {
+        const pw = q.backdrop.querySelector('[data-enc-pass]').value;
+        const pw2 = q.backdrop.querySelector('[data-enc-pass2]').value;
+        const st = q.backdrop.querySelector('[data-enc-status]');
+        if (!pw || pw !== pw2) { st.textContent = 'Passwords do not match — nothing saved yet.'; return; }
+        try {
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveKey(pw, salt);
+          const cipher = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key,
+            new TextEncoder().encode(JSON.stringify(payloadFor('full'))));
+          download({app: 'adventure-bible-trail', kind: 'trail-backup-encrypted',
+            exportedAt: new Date().toISOString(),
+            kdf: 'PBKDF2-SHA256-310000', cipher: 'AES-GCM-256',
+            salt: b64(salt), iv: b64(iv), data: b64(cipher)},
+            'adventure-bible-trail-backup-encrypted-' + stamp() + '.json',
+            'Encrypted backup saved \u2713 — only your password opens it. Keep password and file apart.');
+          q.close();
+        } catch (e) { st.textContent = 'Encryption is not available in this browser — use Full backup instead.'; }
+      });
+    });
   });
-  imp.addEventListener('click', () => file.click());
-  file.addEventListener('change', async () => {
-    const f = file.files && file.files[0]; file.value = '';
-    if (!f) return;
-    let data = null;
-    try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
+  function mergeObj(cur, inc) {
+    const out = Object.assign({}, inc, cur);
+    for (const k of Object.keys(inc || {})) {
+      if (typeof cur[k] === 'string' && typeof inc[k] === 'string' &&
+          cur[k].trim() && inc[k].trim() && cur[k] !== inc[k]) {
+        out[k] = cur[k] + '\n' + inc[k];
+      }
+    }
+    return out;
+  }
+  function mergeState(curRaw, incRaw) {
+    const cur = cleanState(curRaw), inc = cleanState(incRaw);
+    const out = cleanState(cur);
+    out.i = Math.max(cur.i || 0, inc.i || 0);
+    out.done = [...new Set([...(cur.done || []), ...(inc.done || [])])].sort((a, b) => a - b);
+    const further = (inc.i || 0) > (cur.i || 0) ? inc : cur;
+    for (const k of ['food', 'water', 'wonder', 'faith', 'hope', 'love', 'pace', 'guideLens']) out[k] = further[k];
+    for (const k of ['journal', 'reflections', 'togetherWhy', 'newHeart', 'gathered',
+                     'roadEncounters', 'remember', 'exchanges', 'gatheredGame', 'reflectionGrace']) {
+      out[k] = mergeObj(cur[k] || {}, inc[k] || {});
+    }
+    const seenJ = new Set(out.familyJournal.map(e => JSON.stringify(e)));
+    for (const e of inc.familyJournal) if (!seenJ.has(JSON.stringify(e))) out.familyJournal.push(e);
+    const seenC = new Set(out.chronicle.map(e => e.date + '|' + e.text));
+    for (const e of inc.chronicle) if (!seenC.has(e.date + '|' + e.text)) out.chronicle.push(e);
+    out.familyNames = [...new Set([...cur.familyNames, ...inc.familyNames])];
+    return cleanState(out);
+  }
+  function applyRoot(root, merge) {
+    const incomingProfiles = (Array.isArray(root.profiles) ? root.profiles : [])
+      .filter(x => x && typeof x.name === 'string' && x.name.trim())
+      .map((x, j) => ({id: String(x.id || ('p' + (j + 1))), name: x.name.trim().slice(0, 24), state: cleanState(x.state)}));
+    if (merge) {
+      ROOT.family = mergeState(ROOT.family, root.family);
+      for (const inc of incomingProfiles) {
+        const mine = ROOT.profiles.find(x => x.name.toLowerCase() === inc.name.toLowerCase());
+        if (mine) mine.state = mergeState(mine.state, inc.state);
+        else ROOT.profiles.push(inc);
+      }
+    } else {
+      ROOT = {mode: root.mode === 'solo' ? 'solo' : 'family',
+        theme: root.theme === 'light' ? 'light' : 'dark',
+        family: cleanState(root.family), profiles: incomingProfiles,
+        activeProfile: root.activeProfile || null};
+    }
+    if (!ROOT.profiles.some(x => x.id === ROOT.activeProfile)) {
+      ROOT.activeProfile = ROOT.profiles.length ? ROOT.profiles[0].id : null;
+    }
+    if (ROOT.mode === 'solo' && !ROOT.profiles.length) ROOT.mode = 'family';
+    bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
+  }
+  function confirmRestore(data) {
     const root = data && data.app === 'adventure-bible-trail' && data.root && typeof data.root === 'object'
       ? data.root : null;
     if (!root || (!root.family && !Array.isArray(root.profiles))) {
@@ -2499,31 +2636,58 @@ $('#guideBtn').addEventListener('click', guidePopup);
     const when = typeof data.exportedAt === 'string' ? data.exportedAt.slice(0, 10) : 'unknown date';
     const p = openPopup('Restore this backup?',
       pointsHTML([
-        'Backup from ' + when + ' · ' + names + ' solo name' + (names === 1 ? '' : 's') + ' plus the family trail.',
-        'Restoring replaces the trail on this device with the backup.',
+        'Backup from ' + when + ' · ' + names + ' solo name' + (names === 1 ? '' : 's') + ' plus the family trail' +
+          (data.scope === 'progress' ? ' · progress only, no journal words' : '') + '.',
+        'Merge combines this backup with this device — words and progress from both sides are kept.',
+        'Replace swaps this device to the backup alone.',
         'Export a backup first if this device holds words you want to keep.'
       ]) +
       '<div class="pill-row final-row"><button class="pill" data-backup-keep>Keep this device as is</button>' +
-      '<button class="pill primary" data-backup-restore>Restore backup</button></div>');
+      '<button class="pill" data-backup-merge>Merge both</button>' +
+      '<button class="pill primary" data-backup-restore>Replace with backup</button></div>');
     if (!p) return;
     p.backdrop.querySelector('[data-backup-keep]').addEventListener('click', p.close);
+    p.backdrop.querySelector('[data-backup-merge]').addEventListener('click', () => {
+      applyRoot(root, true); p.close();
+      if (status) status.textContent = 'Merged \u2713 — words and progress from both devices are on this trail.';
+    });
     p.backdrop.querySelector('[data-backup-restore]').addEventListener('click', () => {
-      ROOT = {mode: root.mode === 'solo' ? 'solo' : 'family',
-        theme: root.theme === 'light' ? 'light' : 'dark',
-        family: cleanState(root.family),
-        profiles: (Array.isArray(root.profiles) ? root.profiles : [])
-          .filter(x => x && typeof x.name === 'string' && x.name.trim())
-          .map((x, j) => ({id: String(x.id || ('p' + (j + 1))), name: x.name.trim().slice(0, 24), state: cleanState(x.state)})),
-        activeProfile: root.activeProfile || null};
-      if (!ROOT.profiles.some(x => x.id === ROOT.activeProfile)) {
-        ROOT.activeProfile = ROOT.profiles.length ? ROOT.profiles[0].id : null;
-      }
-      if (ROOT.mode === 'solo' && !ROOT.profiles.length) ROOT.mode = 'family';
-      bindState(); viewI = S.i; save(); render(); scrollTo(0, 0);
-      p.close();
+      applyRoot(root, false); p.close();
       if (status) status.textContent = 'Backup restored \u2713 — welcome back to the trail.';
     });
+  }
+  imp.addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const f = file.files && file.files[0]; file.value = '';
+    if (!f) return;
+    let data = null;
+    try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
+    if (data && data.kind === 'trail-backup-encrypted') {
+      const q = openPopup('Encrypted backup',
+        pointsHTML(['This backup is locked. Enter its password to open it — nothing changes until you confirm the restore.']) +
+        '<label>Password <input type="password" data-dec-pass autocomplete="current-password"></label>' +
+        '<p class="hint" data-dec-status role="status"></p>' +
+        '<div class="pill-row final-row"><button class="pill primary" data-dec-go>Unlock backup</button></div>');
+      if (!q) return;
+      q.backdrop.querySelector('[data-dec-go]').addEventListener('click', async () => {
+        const st = q.backdrop.querySelector('[data-dec-status]');
+        try {
+          const key = await deriveKey(q.backdrop.querySelector('[data-dec-pass]').value, unb64(data.salt));
+          const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(data.iv)}, key, unb64(data.data));
+          const inner = JSON.parse(new TextDecoder().decode(plain));
+          q.close(); confirmRestore(inner);
+        } catch (e) { st.textContent = 'That password did not open this backup — nothing was changed.'; }
+      });
+      return;
+    }
+    confirmRestore(data);
   });
+  try {
+    const last = localStorage.getItem('trailLastBackup');
+    if (last && status && !status.textContent) {
+      status.textContent = 'Last backup exported on this device: ' + last + '.';
+    }
+  } catch (e) {}
 })();
 $('#topBtn').addEventListener('click', () => scrollTo({top: 0, behavior: 'smooth'}));
 addEventListener('scroll', () => { $('#topDock').hidden = scrollY <= 600; }, {passive: true});
@@ -2630,6 +2794,10 @@ try {
   else addEventListener('load', () => setTimeout(go, 800), {once: true});
 })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+/* Ask the browser to keep Trail data (eviction guard,
+   Gemini cons Dec 27, 2026): best-effort only, browsers
+   may still clear it — backup export stays the sure road. */
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
 /* Keyboard-range pills: measure keyboard-covered
    layout height via visualViewport -> --kb-inset.

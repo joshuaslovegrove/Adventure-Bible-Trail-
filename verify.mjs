@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v31-backup-guide') &&
+  sw.includes('trail-v32-backup-roads') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -552,5 +552,13 @@ ok('guide answers gemini cons',
   app.includes('anyone who opens the Trail on this device can read the journal') &&
   app.includes('Which form: a Trail problem') &&
   app.includes('the trailing hyphen is part of the address'));
+ok('backup roads trail-v32',
+  readme.includes('trail-v32-backup-roads') &&
+  app.includes('trail-backup-encrypted') &&
+  app.includes('Progress only') &&
+  app.includes('Merge both') &&
+  app.includes('navigator.storage.persist') &&
+  app.includes('Resting points: one milestone') &&
+  app.includes('starter carries the Trail link'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

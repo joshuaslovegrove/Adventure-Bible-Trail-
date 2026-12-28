@@ -291,6 +291,13 @@
 
 ## Changelog
 
+- `trail-v32-backup-roads` (Dec 27, 2026) — Gemini cons round two:
+  - Export offers full, password-encrypted (PBKDF2-SHA256 310,000 rounds, AES-GCM-256, no reset road), or progress-only with no journal words.
+  - Import can merge two devices (words and progress from both kept) or replace.
+  - Pacing resting points named; bigger-family one-reader road; request starter carries the Trail link for second-hand shares.
+  - Open Radar once pill in footer; persistent-storage request plus eviction warning and last-backup date.
+  - Verse text and saved keys untouched; older saves and plain v31 backups still restore.
+
 - `trail-v31-backup-guide` (Dec 27, 2026) — Gemini review fixes:
   - Backup road: Export backup / Import backup in the footer; plain file the family keeps, restore after a plain confirm, anyone-with-the-file warning named.
   - Guide: how the road progresses and that there is no win condition; family one-device turns; shared-device journal named plainly; which request form; open Radar once online tip.

@@ -291,6 +291,15 @@
 
 ## Changelog
 
+- `trail-v40-keepsake-guards` (Dec 27, 2026) — Gemini friction on v39:
+  - Query-tagged shared links (?fbclid=…) still hit the offline cache — the service worker matches ignoring search parameters.
+  - Hard-blocked site storage is named at boot: walk and read here, but words cannot save until site data is allowed or a backup is exported.
+  - Blocked microphone is named plainly with the browser-settings road; typing stays ready and words so far are kept.
+  - Dark low-glare theme is the resting default for bedtime sittings, with color-scheme declared both ways.
+  - Keepsake in Your data & voice gathers reflections milestone by milestone into a plain reading copy — download (.txt), copy, or print. A keepsake, not a backup.
+  - Era map carries Back to current milestone, so browsing past eras never loses where the walk stands.
+  - Verse text and saved keys untouched; older saves/backups still restore.
+
 - `trail-v39-recovery-guards` (Dec 27, 2026) — Gemini ultra-edge cases on v38:
   - Corrupted saved data at boot: raw fragments are kept under their own key, a banner names the damage and offers Import backup or a raw-copy download — never a silent reset or blank screen.
   - Note size warning weighs bytes too: emoji and accented letters count heavier than plain letters, and the hint names about how many KB the note holds.

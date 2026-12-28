@@ -201,7 +201,7 @@ const labels = [
   ['dictation autosaves via input event', app, "textarea.dispatchEvent(new Event('input'"],
   ['speak unsupported fallback', app, 'not available in this browser — typing works here'],
   ['listen unsupported fallback', app, 'not available in this browser — reading works here'],
-  ['mic permission honest status', app, 'Microphone permission was not given — typing works here'],
+  ['mic permission honest status', app, 'Microphone access is blocked in this browser'],
   ['voice stops on popup close', app, 'stopVoice();\n  stack.splice'],
   ['speak listen guide topic', app, "['Speak & Listen',"],
   ['speak listen in README', readme, '**Speak & Listen** where appropriate, family and solo'],
@@ -541,7 +541,7 @@ ok('slow down never a gate',
   !/best score|difficulty multiplier|health loss/i.test(
     sliceOf(app, '/* ---------- Remaining enrichments', '/* ---------- Family depth')));
 ok('backup road trail-v31',
-  sw.includes('trail-v39-recovery-guards') &&
+  sw.includes('trail-v40-keepsake-guards') &&
   readme.includes('trail-v31-backup-guide') &&
   app.includes("app: 'adventure-bible-trail'") &&
   app.includes('Restore this backup?') &&
@@ -632,7 +632,7 @@ ok('tab guards trail-v38',
   css.includes('text-size-adjust:100%'));
 ok('recovery guards trail-v39',
   readme.includes('trail-v39-recovery-guards') &&
-  sw.includes('trail-v39-recovery-guards') &&
+  sw.includes('trail-v40-keepsake-guards') &&
   app.includes('trailCorruptRaw') &&
   index.includes('id="corruptBanner"') &&
   app.includes('never') && app.includes('silently reset') &&
@@ -642,5 +642,13 @@ ok('recovery guards trail-v39',
   app.includes('Reader View') && index.includes('Reader View') &&
   index.includes('accept=".json,application/json,text/plain,*/*"') &&
   app.includes('Undo last edit'));
+ok('keepsake guards trail-v40',
+  readme.includes('trail-v40-keepsake-guards') &&
+  sw.includes('trail-v40-keepsake-guards') && sw.includes('ignoreSearch:true') &&
+  index.includes('id="storageBanner"') && index.includes('blocking site storage') &&
+  app.includes('trailMicBlocked') && app.includes('mic blocked') &&
+  css.includes('color-scheme:dark') && index.includes('name="color-scheme"') &&
+  index.includes('id="keepsakeBtn"') && app.includes('adventure-bible-trail-keepsake.txt') &&
+  app.includes('Back to current milestone'));
 console.log(fails ? 'EXIT:1 (' + fails + ' failures)' : 'EXIT:0');
 process.exit(fails ? 1 : 0);

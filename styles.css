@@ -5,8 +5,8 @@
    Choices inside a popup are pilled, one nested level only.
    Popups exist only to remove scrolling. Guide/Top dock in flow
    or on an opaque band — nothing floats over text. */
-:root{--bg:#171310;--card:#241d17;--ink:#f5ead9;--mut:#cbb99e;--acc:#e0a458;--on-acc:#2b1c08;--line:#6b5638;--band:#171310}
-body.light{--bg:#f7f0e1;--card:#fffaf0;--ink:#2b2118;--mut:#6b5638;--acc:#9a5b14;--on-acc:#fffaf0;--line:#c9b18c;--band:#f7f0e1}
+:root{color-scheme:dark;--bg:#171310;--card:#241d17;--ink:#f5ead9;--mut:#cbb99e;--acc:#e0a458;--on-acc:#2b1c08;--line:#6b5638;--band:#171310}
+body.light{color-scheme:light;--bg:#f7f0e1;--card:#fffaf0;--ink:#2b2118;--mut:#6b5638;--acc:#9a5b14;--on-acc:#fffaf0;--line:#c9b18c;--band:#f7f0e1}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 Georgia,serif;padding:12px 16px 0}
 header,main,footer,.top-dock,.guide-dock{max-width:760px;margin:auto}

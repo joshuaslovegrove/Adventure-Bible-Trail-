@@ -178,8 +178,12 @@ function wireDictation(backdrop, textarea) {
     };
     rec.onerror = e => {
       const code = e && e.error;
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        try { sessionStorage.setItem('trailMicBlocked','1'); } catch(_){}
+        btn.innerHTML = '🎙 Speak<small>mic blocked — typing ready</small>';
+      }
       setStatus(code === 'not-allowed' || code === 'service-not-allowed'
-        ? 'Microphone permission was not given — typing works here.'
+        ? 'Microphone access is blocked in this browser — Speak cannot hear until you allow the mic in browser settings. Typing works here, and your words so far are kept.'
         : code === 'no-speech'
           ? 'No speech heard — try Speak again, or type instead.'
           : code === 'network'
@@ -1889,9 +1893,11 @@ function mapPopup() {
       'The journey turns inward; supplies shift to Faith, Hope, and Love.',
       'Every stop carries a New Heart seed.'
     ], 'hint') +
+    '<button class="pill choice primary" data-back-current>📍 Back to current milestone<small>milestone ' + Math.min(S.i+1,total) + ' of ' + total + ' — where your walk stands</small></button>' +
     '<button class="pill choice" data-open-stones>🪨 Stones of remembrance<small>one stone per book walked · verses never locked</small></button>' +
     '<button class="pill choice" data-open-chronicle>📜 Trail Chronicle<small>your private timeline on this device</small></button>');
   if (!p) return;
+  p.backdrop.querySelector('[data-back-current]').addEventListener('click', () => { viewI = Math.min(S.i, TRAIL.length-1); p.close(); render(); scrollTo(0,0); });
   p.backdrop.querySelector('[data-open-stones]').addEventListener('click', stonesPopup);
   p.backdrop.querySelector('[data-open-chronicle]').addEventListener('click', chroniclePopup);
   p.backdrop.querySelectorAll('[data-era]').forEach(btn => {
@@ -2225,7 +2231,10 @@ function guidePopup() {
       'Where Speak or Listen is not available, the pill says so plainly.',
       'Reading or typing works instead — typing always works.',
       'Speak may need a connection and can fail offline at camp or in a low-signal basement — typing never does; a note can also wait until you are home.',
-      'Dictation punctuation: Speak adds a capital and a closing full stop when the speech service drops them, and says so — check the words before saving.'
+      'Dictation punctuation: Speak adds a capital and a closing full stop when the speech service drops them, and says so — check the words before saving.',
+      'If the mic was blocked, Speak says so plainly and typing stays ready — allow the mic in browser settings to dictate again.',
+      'Bedtime sittings: the Trail rests in a dark, low-glare theme by default; the header theme pill switches it.',
+      'Keepsake in Your data & voice gathers your reflections into one plain reading copy to download, copy, or print.'
     ]],
     ['Your journal', [
       'Notes, solo names, and family names save on this device as you write.',
@@ -3425,6 +3434,61 @@ document.addEventListener('input', e => {
   });
 })();
 
+
+
+/* trail-v40 keepsake guards (Gemini cons Dec 27, 2026):
+   query-tagged links hit cache (sw ignoreSearch), hard-blocked
+   storage named at boot, mic-blocked remembered, dark low-glare
+   default with color-scheme, human-readable keepsake, and
+   Back to current milestone in the Era map. */
+(function keepsakeGuards(){
+  try{ localStorage.setItem('trailProbe','1'); localStorage.removeItem('trailProbe'); }
+  catch(e){
+    const bar=document.getElementById('storageBanner');
+    if(bar){ bar.hidden=false;
+      const c=document.getElementById('storageBannerClose');
+      if(c)c.addEventListener('click',()=>{bar.hidden=true;});
+    }
+  }
+  const btn=document.getElementById('keepsakeBtn');
+  if(!btn) return;
+  btn.addEventListener('click',()=>{
+    const lines=['Adventure Bible Trail — Keepsake','Grace with setbacks. But the journey always continues.',''];
+    let count=0;
+    TRAIL.forEach((m,j)=>{
+      const note=(S.journal[j]||'').trim(), refl=(S.reflections[j]||'').trim(), why=(S.togetherWhy[j]||'').trim();
+      if(!note&&!refl&&!why) return;
+      count++;
+      lines.push(m.book+' — milestone '+(j+1)+' of 484 · '+m.ref);
+      if(note)lines.push('Journal: '+note);
+      if(refl)lines.push('Evening Camp: '+refl);
+      if(why)lines.push('Together: '+why);
+      lines.push('');
+    });
+    (S.familyJournal||[]).forEach(e=>{ if(e&&e.text){count++;lines.push('Family journal'+(e.date?' · '+e.date:'')+': '+e.text,'');} });
+    if(!count)lines.push('No reflections saved yet — walk a milestone and write a line, and it will stand here.');
+    const text=lines.join('\n');
+    const p=openPopup('📜 Keepsake — read our reflections',
+      pointsHTML(['A plain reading copy of your saved words, milestone by milestone.','This is a keepsake, not a backup — Export backup is the restore road.','Download it as a text file, copy it, or print this page from your browser.'],'hint')+
+      '<pre class="keepsake" style="white-space:pre-wrap;text-align:left;font:inherit">'+esc(text)+'</pre>'+
+      '<p class="hint" data-keepsake-status role="status"></p>'+
+      '<div class="pill-row final-row"><button class="pill" data-keepsake-download>Download keepsake (.txt)</button><button class="pill" data-keepsake-copy>Copy keepsake</button><button class="pill primary" data-keepsake-done>Back to the road</button></div>');
+    if(!p)return;
+    p.backdrop.querySelector('[data-keepsake-done]').addEventListener('click',p.close);
+    p.backdrop.querySelector('[data-keepsake-download]').addEventListener('click',()=>{
+      const blob=new Blob([text],{type:'text/plain'});const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download='adventure-bible-trail-keepsake.txt';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      p.backdrop.querySelector('[data-keepsake-status]').textContent='Keepsake downloaded ✓ — plain text, readable anywhere.';
+    });
+    p.backdrop.querySelector('[data-keepsake-copy]').addEventListener('click',async()=>{
+      const st=p.backdrop.querySelector('[data-keepsake-status]');
+      try{await navigator.clipboard.writeText(text);st.textContent='Copied ✓';}
+      catch(e){st.textContent='Copy was blocked here — Download keepsake instead.';}
+    });
+  });
+})();
 
 /* trail-v39 recovery guards (Gemini cons Dec 27, 2026):
    corrupted-boot banner, rapid multi-tap lock, live

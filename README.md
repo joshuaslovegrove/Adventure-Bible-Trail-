@@ -654,3 +654,20 @@ human hands — the way checksums are published.
 - Backup choices already stood plain at point of choice
   (Full / Encrypted / Progress only, one line each) and are
   now pinned in verify. Verse text and saved keys untouched.
+
+## Guide map trail-v54-guide-map (Joshua, Dec 28, 2026)
+
+- Trail pros/cons review, real friction only. Most cons
+  asked for what the rules refuse — stronger resource
+  loops, streaks/retention, richer gamification,
+  multi-device sync, dramatic narration, more art — none
+  built. Guide discovery was the real gap: the Guide
+  intro now maps what is inside in one plain line (how to
+  walk, grace rules, stones & chronicle, coverage map,
+  backup for your journal), replacing "Pick one topic"
+  so density does not grow.
+- Free navigation checked in source: the Read anywhere —
+  Era map door and "Read anywhere, anytime — Scripture
+  is never locked" already stand on every milestone card;
+  now pinned in verify. Verse text and saved keys
+  untouched.

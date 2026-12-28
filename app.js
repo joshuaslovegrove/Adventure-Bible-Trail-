@@ -2685,7 +2685,7 @@ function guidePopup() {
   ];
   const p = openPopup('Guide — how the Trail works',
     pointsHTML([
-      'Pick one topic.',
+      'Inside: how to walk, grace rules, stones & chronicle, coverage map, and backup for your journal — pick one topic.',
       'Close returns you to the trail, exactly as you left it.'
     ], 'hint') +
     groups.map(g => '<h3 class="guide-heading">' + esc(g[0]) + '</h3>' +
